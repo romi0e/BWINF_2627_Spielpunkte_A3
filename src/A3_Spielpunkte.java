@@ -8,17 +8,41 @@ public class A3_Spielpunkte {
     int[] pointsPerRound = {2,3,5,6};
     int winPoints = 7;
 
+    ArrayList<int[]> allBitArrays = new ArrayList<>(); 
+    allBitArrays = intToBitArrays(pointsPerRound); 
+    
+    // hier wird jetzt alles einmal pro Bit Array gemacht 
 
-    for(int i= 0; i <=  (int)Math.pow(2,pointsPerRound.length); i++){
-        ArrayList<int[]> test = new ArrayList<>();
-        test = intToBitArrays(pointsPerRound);
-        for(int j= 0 ; j <= pointsPerRound.length - 1 ; j++ ){
-            int[] tests = test.get(i);
-            System.out.print(tests[j]);
+    for(int[] bitArray : allBitArrays){
+        Boolean firstOne = false; 
+        Boolean[] playthrough = new Boolean[pointsPerRound.length]; 
+
+        for(int i= pointsPerRound.length-1; i >= 0; i--){
+            if(bitArray[i] == 1){
+                firstOne = true; 
+            }
+            if(bitArray[i] == 1 && firstOne == true){
+                playthrough[i]= true;  
+            } else if (bitArray[i] == 0 && firstOne == true){
+                playthrough[i]= false;
+            } else {
+                playthrough[i]= null;
+            }
+
+        }
+
+        if(!firstOne){
+            continue; 
+        }
+        
+        for(int i = 0 ; i < playthrough.length; i++){
+            System.out.print(playthrough[i] + " ");
         }
         System.out.println(" ");
+        // hier geht es weiter 
+
     }
-    
+ 
 
     }
       
@@ -32,13 +56,12 @@ public class A3_Spielpunkte {
                 inversePlaythrough[j] = num % 2;
                 num = num / 2; 
             }
-            if( inversePlaythrough != null){
             allBitArrays.add(inversePlaythrough);
             }
-        }
-        return allBitArrays; 
-        /* 
-    }
+        return allBitArrays;
+    } 
+    
+    /* 
 
     private static int sumOfPlayedRounds(Boolean[] playedRounds){
 
@@ -55,7 +78,9 @@ public class A3_Spielpunkte {
     private static int[] redundantRound(ArrayList<Integer> pointsToWin){
 
     }
+
 */
-    }
+
 }
+
 
