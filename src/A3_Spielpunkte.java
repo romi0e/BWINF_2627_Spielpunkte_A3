@@ -34,11 +34,7 @@ public class A3_Spielpunkte {
         if(!firstOne){
             continue; 
         }
-        
-        for(int i = 0 ; i < playthrough.length; i++){
-            System.out.print(playthrough[i] + " ");
-        }
-        System.out.println(" ");
+       
         // hier geht es weiter 
 
     }
@@ -61,14 +57,28 @@ public class A3_Spielpunkte {
         return allBitArrays;
     } 
     
-    /* 
+    
 
-    private static int sumOfPlayedRounds(Boolean[] playedRounds){
-
+    private static int sumOfPlayedRounds(Boolean[] playedRounds, int[] pointsPerRound){
+        int sumOfPlayedRounds=0; 
+        for(int i= 0 ; i<pointsPerRound.length ; i++ ){
+            if(playedRounds[i]){
+                sumOfPlayedRounds += pointsPerRound[i];
+            }
+        }
+        return sumOfPlayedRounds; 
     }
 
-    private static int[] remainingRounds(Boolean[] playedRounds){
-
+    private static int[] remainingRoundsPoints(Boolean[] playedRounds, int[] pointsPerRound){
+        int[] remainingRoundsPoints = new int[pointsPerRound.length];
+        for(int i=0 ; i < pointsPerRound.length ; i++ ){
+            if(playedRounds[i] == null){
+                remainingRoundsPoints[i] = pointsPerRound[i];
+            } else {
+                remainingRoundsPoints[i] = 0; 
+            }
+        }
+        return remainingRoundsPoints; 
     }
 
     private static int[] pointsToWinDPtm(int sum, ArrayList<Integer> roundsLeft, int winPoints){
@@ -79,7 +89,7 @@ public class A3_Spielpunkte {
 
     }
 
-*/
+
 
 }
 
