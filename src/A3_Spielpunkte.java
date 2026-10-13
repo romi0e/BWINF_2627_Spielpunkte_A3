@@ -16,16 +16,16 @@ public class A3_Spielpunkte {
         Boolean[] playthrough = new Boolean[pointsPerRound.length];
 
         Boolean firstOneFound = false;
-        for(int i= pointsPerRound.length-1; i >= 0; i--){
+        for(int i = pointsPerRound.length-1; i >= 0; i--){
             if(bitArray[i] == 1){
                 firstOneFound = true; 
             }
             if(bitArray[i] == 1 && firstOneFound == true){
-                playthrough[i]= true;  
+                playthrough[i] = true;  
             } else if (bitArray[i] == 0 && firstOneFound == true){
-                playthrough[i]= false;
+                playthrough[i] = false;
             } else {
-                playthrough[i]= null;
+                playthrough[i] = null;
             }
 
         }
