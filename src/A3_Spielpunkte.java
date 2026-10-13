@@ -146,9 +146,9 @@ public class A3_Spielpunkte {
 
     // gibt int[] mit der Runde die für den Verlauf unnötig war
 
-    private static int[] redundantRound(ArrayList<Integer> pointsToWin, int winPoints, int achievedSum){
+    private static int[] redundantRound(ArrayList<Integer> pointsToWin, int winPoints, int sumWonRounds){
         int rest; 
-        int sum = achievedSum; 
+        int sum = sumWonRounds; 
         int[] redundantRound = new int[pointsToWin.size()];
 
         for(int i=0; i< pointsToWin.size(); i++){
@@ -163,7 +163,7 @@ public class A3_Spielpunkte {
                 redundantRound[i]=0;
             }
         } 
-        return redundantRound; 
+        return redundantRound;
     }
 
 
