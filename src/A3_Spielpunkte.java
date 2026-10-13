@@ -113,7 +113,7 @@ public class A3_Spielpunkte {
         return remainingRoundsPoints; 
     }
 
-    private static ArrayList<ArrayList<Integer>> pointsToWinDPtm(int existingSum, ArrayList<Integer> remainingRounds, int winPoints){
+    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int existingSum, ArrayList<Integer> remainingRounds, int winPoints){
         
         ArrayList<ArrayList<Integer>> solution = new ArrayList<>();
 
