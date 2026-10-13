@@ -13,9 +13,9 @@ public class A3_Spielpunkte {
     // hier wird jetzt alles einmal pro Bit Array gemacht 
 
     for(int[] bitArray : allBitArrays){
-        Boolean firstOneFound = false;
         Boolean[] playthrough = new Boolean[pointsPerRound.length];
 
+        Boolean firstOneFound = false;
         for(int i= pointsPerRound.length-1; i >= 0; i--){
             if(bitArray[i] == 1){
                 firstOneFound = true; 
