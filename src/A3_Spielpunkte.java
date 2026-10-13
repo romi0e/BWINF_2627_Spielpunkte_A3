@@ -8,27 +8,32 @@ public class A3_Spielpunkte {
     int[] pointsPerRound = {1,2,3};
     int winPoints = 4;
 
-    ArrayList<int[]> allBitArrays = intToBitArrays(pointsPerRound);
+    for (int round = 0; round < rounds; round++){
+        ArrayList<int[]> BitArrays = intToBitArrays(round);
+
+        for (int[] bitArray : BitArrays){
+            Boolean[] playthrough = new Boolean[pointsPerRound.length];
+
+            for (int i = 0; i > bitArray.length; i++){
+                if (bitArray[i] == 1){
+                    playthrough[i] = true;
+                } else if (bitArray[i] == 0){
+                    playthrough[i] = false;
+                }
+            }
+            for (int i = bitArray.length-1; i > pointsPerRound.length; i++){
+                playthrough[i] = null;
+            }
+            
+        }
+    }
+
+    
     
     // hier wird jetzt alles einmal pro Bit Array gemacht 
 
-    for(int[] bitArray : allBitArrays){
-        Boolean[] playthrough = new Boolean[pointsPerRound.length];
-
-        Boolean firstOneFound = false;
-        for(int i = pointsPerRound.length-1; i >= 0; i--){
-            if(bitArray[i] == 1){
-                firstOneFound = true; 
-            }
-            if(bitArray[i] == 1 && firstOneFound == true){
-                playthrough[i] = true;  
-            } else if (bitArray[i] == 0 && firstOneFound == true){
-                playthrough[i] = false;
-            } else {
-                playthrough[i] = null;
-            }
-
-        }
+    for(int[] bitArray : BitArrays){
+        
         
         
         // Aus Bool Array die restlichen Rundenpunkte als Arraylist für den Dp ausgeben (Das geht sicherlich cleaner)
@@ -65,7 +70,7 @@ public class A3_Spielpunkte {
     }
       
     private static ArrayList<int[]> intToBitArrays(int digits){
-        ArrayList<int[]> allBitArrays = new ArrayList<>();
+        ArrayList<int[]> BitArrays = new ArrayList<>();
         for(int i = 0 ; i < (int)Math.pow(2,digits); i++){
             int num = i; 
             int[] bitArray = new int[digits];
@@ -74,9 +79,9 @@ public class A3_Spielpunkte {
                 bitArray[j] = num % 2;
                 num = num / 2; 
             }
-            allBitArrays.add(bitArray);
+            BitArrays.add(bitArray);
             }
-        return allBitArrays;
+        return BitArrays;
     } 
     
 
