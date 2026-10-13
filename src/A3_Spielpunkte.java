@@ -8,8 +8,7 @@ public class A3_Spielpunkte {
     int[] pointsPerRound = {1,2,3};
     int winPoints = 4;
 
-    ArrayList<int[]> allBitArrays = new ArrayList<>(); 
-    allBitArrays = intToBitArrays(pointsPerRound); 
+    ArrayList<int[]> allBitArrays = intToBitArrays(pointsPerRound);
     
     // hier wird jetzt alles einmal pro Bit Array gemacht 
 
