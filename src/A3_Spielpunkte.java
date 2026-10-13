@@ -86,15 +86,15 @@ public class A3_Spielpunkte {
     
 
     private static int sumOfWonRounds(Boolean[] playedRounds, int[] pointsPerRound){
-        int sumOfPlayedRounds=0; 
+        int sumOfWonRounds=0; 
         for(int i= 0 ; i<pointsPerRound.length ; i++ ){
             if(playedRounds[i] == null){
                 continue;
             } else if(playedRounds[i]){
-                sumOfPlayedRounds += pointsPerRound[i];
+                sumOfWonRounds += pointsPerRound[i];
             }
         }
-        return sumOfPlayedRounds; 
+        return sumOfWonRounds; 
     }
 
     private static int[] remainingRoundsPoints(Boolean[] playedRounds, int[] pointsPerRound){
