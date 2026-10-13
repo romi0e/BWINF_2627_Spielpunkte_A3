@@ -29,9 +29,7 @@ public class A3_Spielpunkte {
             }
 
         }
-        if(!firstOneFound){
-            continue; 
-        }
+        
         
         // Aus Bool Array die restlichen Rundenpunkte als Arraylist für den Dp ausgeben (Das geht sicherlich cleaner)
         
