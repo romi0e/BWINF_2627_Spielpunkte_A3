@@ -33,9 +33,32 @@ public class A3_Spielpunkte {
         if(!firstOne){
             continue; 
         }
-       
-        // hier geht es weiter 
+        
+        // Aus Bool Array die restlichen Rundenpunkte als Arraylist für den Dp ausgeben (Das geht sicherlich cleaner)
+        
+        int[] remainingRounds = remainingRoundsPoints(playthrough, pointsPerRound);
+        ArrayList<Integer> remainingDPtm = new ArrayList<>();
+        for(int i : remainingRounds){
+            remainingDPtm.add(i);
+        }
 
+        // existing sum für jeden Verlauf vorm DP: 
+
+        int achievedSum = sumOfPlayedRounds(playthrough, pointsPerRound);
+
+        // dp: 
+
+        ArrayList<ArrayList<Integer>> remainingPlaythroughs = new ArrayList<>(pointsToWinDPtm(achievedSum, remainingDPtm, winPoints));
+
+        // test von dp Array
+
+        for(ArrayList<Integer> i : remainingPlaythroughs){
+            for(Integer j : i){
+                System.out.print(j);
+            }
+            System.out.println(" ");
+        }
+       
     }
  
 
@@ -60,7 +83,9 @@ public class A3_Spielpunkte {
     private static int sumOfPlayedRounds(Boolean[] playedRounds, int[] pointsPerRound){
         int sumOfPlayedRounds=0; 
         for(int i= 0 ; i<pointsPerRound.length ; i++ ){
-            if(playedRounds[i]){
+            if(playedRounds[i] == null){
+                continue;
+            } else if(playedRounds[i]){
                 sumOfPlayedRounds += pointsPerRound[i];
             }
         }
@@ -79,14 +104,40 @@ public class A3_Spielpunkte {
         return remainingRoundsPoints; 
     }
 
-    private static int[] pointsToWinDPtm(int sum, ArrayList<Integer> roundsLeft, int winPoints){
+    private static ArrayList<ArrayList<Integer>> pointsToWinDPtm(int existingSum, ArrayList<Integer> remainingRounds, int winPoints){
+        
+        ArrayList<ArrayList<Integer>> solution = new ArrayList<>();
 
-        return null; 
+        for(int i=0 ; i < remainingRounds.size() ; i++){
+             ArrayList<Integer> pointsToWin = new ArrayList<>();
+
+            for(int k=0 ; k < remainingRounds.size(); k++){
+                pointsToWin.add(0);
+            }
+
+                if(remainingRounds.get(i) == 0){
+                    continue; 
+                } else if(existingSum + remainingRounds.get(i) >= winPoints){
+                    pointsToWin.set(i, remainingRounds.get(i));
+                    solution.add(new ArrayList<Integer>(pointsToWin));
+                } else {
+                    int hilfe = remainingRounds.get(i);
+                    ArrayList<Integer> leftover = new ArrayList<>(remainingRounds);
+                    for(int k= 0; k<=i ; k++){
+                        leftover.set(k,0);
+                    }
+                    for(ArrayList<Integer> sub : pointsToWinDPtm(existingSum + hilfe, leftover, winPoints)){
+                        sub.set(i,hilfe);
+                        solution.add(sub);
+                    }
+                }
+        }
+        return solution; 
     }
 
-    // muss in main noch in ein int[] hinzugefügt werden ? , ?? 
+    // miau miau miau 
 
-    private static int[] redundantRound(int[] pointsToWin, int winPoints){
+    private static int[] redundantRound(ArrayList<ArrayList<Integer>> pointsToWin, int winPoints){
         int rest; 
         int sum = 0; 
        
