@@ -46,16 +46,16 @@ public class A3_Spielpunkte {
 
         // existing sum für jeden Verlauf vorm DP: 
 
-        int achievedSum = sumOfWonRounds(playthrough, pointsPerRound);
+        int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
         // dp: 
 
-        ArrayList<ArrayList<Integer>> remainingPlaythroughs = new ArrayList<>(pointsToWinDPtm(achievedSum, remainingDPtm, winPoints));
+        ArrayList<ArrayList<Integer>> remainingPlaythroughs = new ArrayList<>(pointsToWinDPtm(sumOfWonRounds, remainingDPtm, winPoints));
 
         // Calculation of the redundand round with following connection with the round where it started of
 
         for(ArrayList<Integer> i : remainingPlaythroughs){
-            int[] redundandRound = redundantRound(i, winPoints, achievedSum);
+            int[] redundandRound = redundantRound(i, winPoints, sumOfWonRounds);
             
             for(int j : redundandRound){
                 System.out.print(j);
