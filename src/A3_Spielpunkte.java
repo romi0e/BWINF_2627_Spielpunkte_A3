@@ -73,7 +73,7 @@ public class A3_Spielpunkte {
             int[] inversePlaythrough = new int[pointsPerRound.length];
 
             for(int j = 0; j < pointsPerRound.length; j++){
-                inversePlaythrough[pointsPerRound.length-1-j] = num % 2;
+                inversePlaythrough[j] = num % 2;
                 num = num / 2; 
             }
             allBitArrays.add(inversePlaythrough);
