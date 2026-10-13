@@ -24,7 +24,7 @@ public class A3_Spielpunkte {
             for (int i = bitArray.length-1; i > pointsPerRound.length; i++){
                 playthrough[i] = null;
             }
-            
+
         }
     }
 
@@ -46,7 +46,7 @@ public class A3_Spielpunkte {
 
         // existing sum für jeden Verlauf vorm DP: 
 
-        int achievedSum = sumOfPlayedRounds(playthrough, pointsPerRound);
+        int achievedSum = sumOfWonRounds(playthrough, pointsPerRound);
 
         // dp: 
 
@@ -85,7 +85,7 @@ public class A3_Spielpunkte {
     } 
     
 
-    private static int sumOfPlayedRounds(Boolean[] playedRounds, int[] pointsPerRound){
+    private static int sumOfWonRounds(Boolean[] playedRounds, int[] pointsPerRound){
         int sumOfPlayedRounds=0; 
         for(int i= 0 ; i<pointsPerRound.length ; i++ ){
             if(playedRounds[i] == null){
