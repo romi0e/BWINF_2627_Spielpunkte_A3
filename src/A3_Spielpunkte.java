@@ -66,17 +66,17 @@ public class A3_Spielpunkte {
 
     }
       
-    private static ArrayList<int[]> intToBitArrays(int[] pointsPerRound){
+    private static ArrayList<int[]> intToBitArrays(int digits){
         ArrayList<int[]> allBitArrays = new ArrayList<>();
-        for(int i = 0 ; i < (int)Math.pow(2,pointsPerRound.length); i++){
+        for(int i = 0 ; i < (int)Math.pow(2,digits); i++){
             int num = i; 
-            int[] inversePlaythrough = new int[pointsPerRound.length];
+            int[] bitArray = new int[digits];
 
-            for(int j = 0; j < pointsPerRound.length; j++){
-                inversePlaythrough[j] = num % 2;
+            for(int j = 0; j < digits; j++){
+                bitArray[j] = num % 2;
                 num = num / 2; 
             }
-            allBitArrays.add(inversePlaythrough);
+            allBitArrays.add(bitArray);
             }
         return allBitArrays;
     } 
