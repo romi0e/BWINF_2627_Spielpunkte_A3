@@ -50,7 +50,7 @@ public class A3_Spielpunkte {
 
         // dp: 
 
-        ArrayList<ArrayList<Integer>> remainingPlaythroughs = new ArrayList<>(pointsToWinDPtm(sumOfWonRounds, remainingDPtm, winPoints));
+        ArrayList<ArrayList<Integer>> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, remainingDPtm, winPoints);
 
         // Calculation of the redundand round with following connection with the round where it started of
 
