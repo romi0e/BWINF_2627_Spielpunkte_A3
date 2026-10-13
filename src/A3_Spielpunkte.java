@@ -25,6 +25,11 @@ public class A3_Spielpunkte {
                 playthrough[i] = null;
             }
 
+            int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
+
+            ArrayList<PlaythroughEnd> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, round, winPoints);
+
+
         }
     }
 
@@ -46,12 +51,11 @@ public class A3_Spielpunkte {
 
         // existing sum für jeden Verlauf vorm DP: 
 
-        int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
+        
 
         // dp: 
 
-        ArrayList<ArrayList<Integer>> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, remainingDPtm, winPoints);
-
+        
         // Calculation of the redundand round with following connection with the round where it started of
 
         for(ArrayList<Integer> i : remainingPlaythroughs){
