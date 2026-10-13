@@ -30,7 +30,6 @@ public class A3_Spielpunkte {
             }
 
         }
-
         if(!firstOne){
             continue; 
         }
@@ -44,19 +43,18 @@ public class A3_Spielpunkte {
       
     private static ArrayList<int[]> intToBitArrays(int[] pointsPerRound){
         ArrayList<int[]> allBitArrays = new ArrayList<>();
-        for(int i = 0 ; i <= (int)Math.pow(2,pointsPerRound.length); i++){
+        for(int i = 0 ; i < (int)Math.pow(2,pointsPerRound.length); i++){
             int num = i; 
             int[] inversePlaythrough = new int[pointsPerRound.length];
 
-            for(int j = pointsPerRound.length - 1; j >= 0; j--){
-                inversePlaythrough[j] = num % 2;
+            for(int j = 0; j < pointsPerRound.length; j++){
+                inversePlaythrough[pointsPerRound.length-1-j] = num % 2;
                 num = num / 2; 
             }
             allBitArrays.add(inversePlaythrough);
             }
         return allBitArrays;
     } 
-    
     
 
     private static int sumOfPlayedRounds(Boolean[] playedRounds, int[] pointsPerRound){
@@ -83,10 +81,19 @@ public class A3_Spielpunkte {
 
     private static int[] pointsToWinDPtm(int sum, ArrayList<Integer> roundsLeft, int winPoints){
 
+        return null; 
     }
 
-    private static int[] redundantRound(ArrayList<Integer> pointsToWin){
+    // muss in main noch in ein int[] hinzugefügt werden ? , ?? 
 
+    private static int[] redundantRound(int[] pointsToWin, int winPoints){
+        int rest; 
+        int sum = 0; 
+       
+
+
+        rest = sum - winPoints; 
+        return null; 
     }
 
 
