@@ -5,8 +5,8 @@ public class A3_Spielpunkte {
     
     // Eingelesene Werte
     int rounds; 
-    int[] pointsPerRound = {2,3,5,6};
-    int winPoints = 7;
+    int[] pointsPerRound = {1,2,3};
+    int winPoints = 4;
 
     ArrayList<int[]> allBitArrays = new ArrayList<>(); 
     allBitArrays = intToBitArrays(pointsPerRound); 
@@ -50,11 +50,14 @@ public class A3_Spielpunkte {
 
         ArrayList<ArrayList<Integer>> remainingPlaythroughs = new ArrayList<>(pointsToWinDPtm(achievedSum, remainingDPtm, winPoints));
 
-        // test von dp Array
+        // Calculation of the redundand round with following connection with the round where it started of
 
         for(ArrayList<Integer> i : remainingPlaythroughs){
-            for(Integer j : i){
+            int[] redundandRound = redundantRound(i, winPoints, achievedSum);
+            
+            for(int j : redundandRound){
                 System.out.print(j);
+
             }
             System.out.println(" ");
         }
