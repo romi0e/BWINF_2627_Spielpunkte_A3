@@ -12,7 +12,9 @@ public class A3_Spielpunkte {
         ArrayList<int[]> bitArrays = intToBitArrays(round);
 
         for (int[] bitArray : bitArrays){
+
             Boolean[] playthrough = playthroughState(bitArray, rounds);
+
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             ArrayList<PlaythroughEnd> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, round, winPoints);
 
@@ -95,17 +97,6 @@ public class A3_Spielpunkte {
         return sumOfWonRounds; 
     }
 
-    private static int[] remainingRoundsPoints(Boolean[] playedRounds, int[] pointsPerRound){
-        int[] remainingRoundsPoints = new int[pointsPerRound.length];
-        for(int i=0 ; i < pointsPerRound.length ; i++ ){
-            if(playedRounds[i] == null){
-                remainingRoundsPoints[i] = pointsPerRound[i];
-            } else {
-                remainingRoundsPoints[i] = 0; 
-            }
-        }
-        return remainingRoundsPoints; 
-    }
 
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int existingSum, ArrayList<Integer> remainingRounds, int winPoints){
         
@@ -138,7 +129,6 @@ public class A3_Spielpunkte {
         return solution; 
     }
 
-    // gibt int[] mit der Runde die für den Verlauf unnötig war
 
     private static int[] redundantRound(ArrayList<Integer> pointsToWin, int winPoints, int sumWonRounds){
         int rest; 
