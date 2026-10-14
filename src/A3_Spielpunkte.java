@@ -71,9 +71,8 @@ public class A3_Spielpunkte {
     }
 
 
-    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int existingSum, Boolean[] playthrough, int rounds ,int winPoints){
-        
-        ArrayList<ArrayList<Integer>> solution = new ArrayList<>();
+    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, Boolean[] playthrough, int rounds ,int winPoints){
+        ArrayList<PlaythroughEnd> solution = new ArrayList<>();
 
         for(int i=0 ; i < remainingRounds.size() ; i++){
              ArrayList<Integer> pointsToWin = new ArrayList<>();
