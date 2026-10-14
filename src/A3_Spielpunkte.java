@@ -9,43 +9,27 @@ public class A3_Spielpunkte {
     int winPoints = 4;
 
     for (int round = 0; round < rounds; round++){
-        ArrayList<int[]> BitArrays = intToBitArrays(round);
+        ArrayList<int[]> bitArrays = intToBitArrays(round);
 
-        for (int[] bitArray : BitArrays){
-            
-
-            }
-
+        for (int[] bitArray : bitArrays){
+            Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
-
             ArrayList<PlaythroughEnd> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, round, winPoints);
 
 
-        }
-    }
-
-    
-    
-    // hier wird jetzt alles einmal pro Bit Array gemacht 
-
-    for(int[] bitArray : BitArrays){
+             // Aus Bool Array die restlichen Rundenpunkte als Arraylist für den Dp ausgeben (Das geht sicherlich cleaner)
         
-        
-        
-        // Aus Bool Array die restlichen Rundenpunkte als Arraylist für den Dp ausgeben (Das geht sicherlich cleaner)
-        
-        int[] remainingRounds = remainingRoundsPoints(playthrough, pointsPerRound);
-        ArrayList<Integer> remainingDPtm = new ArrayList<>();
-        for(int i : remainingRounds){
+            int[] remainingRounds = remainingRoundsPoints(playthrough, pointsPerRound);
+            ArrayList<Integer> remainingDPtm = new ArrayList<>();
+            for(int i : remainingRounds){
             remainingDPtm.add(i);
+            }
+
+            
+
+            }
         }
-
-        // existing sum für jeden Verlauf vorm DP: 
-
-        
-
-        // dp: 
-
+    
         
         // Calculation of the redundand round with following connection with the round where it started of
 
@@ -62,9 +46,12 @@ public class A3_Spielpunkte {
     }
  
 
-    }
 
-    private static Boolean[] playthroughs(int[] bitArray, int rounds){
+
+
+    
+
+    private static Boolean[] playthroughState(int[] bitArray, int rounds){
             Boolean[] playthrough = new Boolean[rounds];
 
             for (int i = 0; i > bitArray.length; i++){
