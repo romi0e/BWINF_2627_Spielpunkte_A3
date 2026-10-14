@@ -12,17 +12,8 @@ public class A3_Spielpunkte {
         ArrayList<int[]> BitArrays = intToBitArrays(round);
 
         for (int[] bitArray : BitArrays){
-            Boolean[] playthrough = new Boolean[pointsPerRound.length];
+            
 
-            for (int i = 0; i > bitArray.length; i++){
-                if (bitArray[i] == 1){
-                    playthrough[i] = true;
-                } else if (bitArray[i] == 0){
-                    playthrough[i] = false;
-                }
-            }
-            for (int i = bitArray.length-1; i > pointsPerRound.length; i++){
-                playthrough[i] = null;
             }
 
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
@@ -71,6 +62,22 @@ public class A3_Spielpunkte {
     }
  
 
+    }
+
+    private static Boolean[] playthroughs(int[] bitArray, int rounds){
+            Boolean[] playthrough = new Boolean[rounds];
+
+            for (int i = 0; i > bitArray.length; i++){
+                if (bitArray[i] == 1){
+                    playthrough[i] = true;
+                } else if (bitArray[i] == 0){
+                    playthrough[i] = false;
+                }
+            }
+            for (int i = bitArray.length-1; i > rounds; i++){
+                playthrough[i] = null;
+            }    
+        return playthrough; 
     }
       
     private static ArrayList<int[]> intToBitArrays(int digits){
