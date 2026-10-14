@@ -123,6 +123,15 @@ public class A3_Spielpunkte {
         return redundantRound;
     }
 
+    private static int overshot(int[] pointsPerRound, ArrayList<Integer> roundsToWin, int winPoints){
+        int overshot;
+        int sum=0; 
+        for (int round : roundsToWin){
+            sum += pointsPerRound[round];
+        }
+        overshot = sum - winPoints;
+        return overshot; 
+    }
 
 
 }
