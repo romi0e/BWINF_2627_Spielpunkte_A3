@@ -16,7 +16,7 @@ public class A3_Spielpunkte {
             Boolean[] playthrough = playthroughState(bitArray, rounds);
 
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
-            ArrayList<PlaythroughEnd> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, round, winPoints);
+            //ArrayList<PlaythroughEnd> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, round, winPoints);
 
     
         
@@ -71,28 +71,28 @@ public class A3_Spielpunkte {
     }
 
 
-    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, Boolean[] playthrough, int rounds ,int winPoints){
+    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, Boolean[] playthrough, int[] pointsPerRound, int rounds ,int winPoints){
         ArrayList<PlaythroughEnd> solution = new ArrayList<>();
 
-        for(int i=0 ; i < remainingRounds.size() ; i++){
+        for(int i=0 ; i < rounds ; i++){
              ArrayList<Integer> pointsToWin = new ArrayList<>();
 
-            for(int k=0 ; k < remainingRounds.size(); k++){
+            for(int k=0 ; k < rounds ; k++){
                 pointsToWin.add(0);
             }
 
-                if(remainingRounds.get(i) == 0){
+                if(playthrough != null){
                     continue; 
-                } else if(existingSum + remainingRounds.get(i) >= winPoints){
-                    pointsToWin.set(i, remainingRounds.get(i));
+                } else if(sumOfWonRounds + pointsPerRound[i] >= winPoints){
+                    pointsToWin.set(i, pointsPerRound[i]);
                     solution.add(new ArrayList<Integer>(pointsToWin));
                 } else {
-                    int hilfe = remainingRounds.get(i);
+                    int hilfe = pointsPerRound[i];
                     ArrayList<Integer> leftover = new ArrayList<>(remainingRounds);
                     for(int k= 0; k<=i ; k++){
                         leftover.set(k,0);
                     }
-                    for(ArrayList<Integer> sub : pointsToWinDPtm(existingSum + hilfe, leftover, winPoints)){
+                    for(ArrayList<Integer> sub : pointsToWinDPtm(sumOfWonRounds + hilfe, leftover, winPoints)){
                         sub.set(i,hilfe);
                         solution.add(sub);
                     }
