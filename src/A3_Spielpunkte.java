@@ -71,23 +71,29 @@ public class A3_Spielpunkte {
     }
 
 
-    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, Boolean[] playthrough, int[] pointsPerRound, int rounds ,int winPoints){
+    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, Boolean[] playthrough, int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> solution = new ArrayList<>();
 
-        for(int i=0 ; i < rounds ; i++){
+        for (int i=0 ; i < pointsPerRound.length ; i++){
             ArrayList roundsUsed = new ArrayList<>();
-            ArrayList pointsToWin = new ArrayList<>();
+            ArrayList roundsToWin = new ArrayList<>();
+            
 
-            for(int k=0 ; k < rounds ; k++){
-                pointsToWin.add(0);
-            }
+                if (playthrough[i] != null && playthrough[i] == true){
+                    roundsUsed.add(i);
+                } else if (playthrough[i] != null && playthrough[i] == false){
+                    continue;
+                } else if (sumOfWonRounds + pointsPerRound[i] >= winPoints){
+                    roundsToWin.add(i);
+                    roundsUsed.add(i);
+                    solution.add(new PlaythroughEnd(overshot(pointsPerRound, roundsToWin, winPoints), roundsUsed));
 
-                if(playthrough != null){
-                    continue; 
-                } else if(sumOfWonRounds + pointsPerRound[i] >= winPoints){
-                    pointsToWin.set(i, pointsPerRound[i]);
-                    solution.add(new ArrayList<Integer>(pointsToWin));
+                    // redundant round ausrechnen und in eine 2. ArrayList, damit die indizes alignen
                 } else {
+
+
+
+
                     int hilfe = pointsPerRound[i];
                     ArrayList<Integer> leftover = new ArrayList<>(remainingRounds);
                     for(int k= 0; k<=i ; k++){
