@@ -75,7 +75,8 @@ public class A3_Spielpunkte {
         ArrayList<PlaythroughEnd> solution = new ArrayList<>();
 
         for(int i=0 ; i < rounds ; i++){
-             ArrayList<Integer> pointsToWin = new ArrayList<>();
+            ArrayList roundsUsed = new ArrayList<>();
+            ArrayList pointsToWin = new ArrayList<>();
 
             for(int k=0 ; k < rounds ; k++){
                 pointsToWin.add(0);
