@@ -18,40 +18,13 @@ public class A3_Spielpunkte {
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             ArrayList<PlaythroughEnd> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, round, winPoints);
 
-
-             // Aus Bool Array die restlichen Rundenpunkte als Arraylist für den Dp ausgeben (Das geht sicherlich cleaner)
-        
-            int[] remainingRounds = remainingRoundsPoints(playthrough, pointsPerRound);
-            ArrayList<Integer> remainingDPtm = new ArrayList<>();
-            for(int i : remainingRounds){
-            remainingDPtm.add(i);
-            }
-
-            
-
-            }
-        }
     
         
-        // Calculation of the redundand round with following connection with the round where it started of
-
-        for(ArrayList<Integer> i : remainingPlaythroughs){
-            int[] redundandRound = redundantRound(i, winPoints, sumOfWonRounds);
-            
-            for(int j : redundandRound){
-                System.out.print(j);
-
-            }
-            System.out.println(" ");
-        }
-       
+        } 
     }
- 
+}
 
 
-
-
-    
 
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
             Boolean[] playthrough = new Boolean[rounds];
