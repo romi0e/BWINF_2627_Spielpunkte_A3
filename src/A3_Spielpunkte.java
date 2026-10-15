@@ -16,15 +16,14 @@ public class A3_Spielpunkte {
             Boolean[] playthrough = playthroughState(bitArray, rounds);
 
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
-            //ArrayList<PlaythroughEnd> remainingPlaythroughs = pointsToWinDPtm(sumOfWonRounds, round, winPoints);
+            
+            //dp pro durchlaufende Runde damit currentround = i
 
     
         
         } 
     }
 }
-
-
 
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
             Boolean[] playthrough = new Boolean[rounds];
@@ -56,7 +55,6 @@ public class A3_Spielpunkte {
             }
         return BitArrays;
     } 
-    
 
     private static int sumOfWonRounds(Boolean[] playthrough, int[] pointsPerRound){
         int sumOfWonRounds = 0; 
@@ -69,7 +67,6 @@ public class A3_Spielpunkte {
         }
         return sumOfWonRounds; 
     }
-
 
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int currentRoundIndex, int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> solution = new ArrayList<>();
@@ -129,9 +126,7 @@ public class A3_Spielpunkte {
         }
         return overshot; 
     }
-
-
-
+    
 }
 
 
