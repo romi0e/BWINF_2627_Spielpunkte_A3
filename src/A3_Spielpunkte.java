@@ -76,7 +76,7 @@ public class A3_Spielpunkte {
 
         for (int i=0 ; i < pointsPerRound.length ; i++){
             ArrayList<Integer> roundsUsed = new ArrayList<>();
-            ArrayList<Integer> roundsToWin = new ArrayList<>();
+            // used Rounds soll indizes der Runden, die summiert werden speichern
             
 
         
@@ -130,16 +130,19 @@ public class A3_Spielpunkte {
         return redundantRound;
     }
 
-    private static int overshot(int[] pointsPerRound, int winPoints){
-        int overshot;
-        
-
-
+    private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints){
+        int overshot=0;
+        int sum=0; 
+        for (int round : usedRounds){
+            sum += pointsPerRound[usedRounds.get(round)];
         overshot = sum - winPoints;
+        }
         return overshot; 
     }
 
 
+
 }
+
 
 
