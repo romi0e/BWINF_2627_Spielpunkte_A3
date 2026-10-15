@@ -69,17 +69,15 @@ public class A3_Spielpunkte {
         return sumOfWonRounds; 
     }
 
-    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int currentRoundIndex, int[] pointsPerRound,int winPoints){
-        ArrayList<PlaythroughEnd> solution = new ArrayList<>();
+    private static ArrayList<HashMap<PlaythroughEnd, Integer>> pointsToWinDPtm(int sumOfWonRounds, int currentRoundIndex, int[] pointsPerRound,int winPoints){
+        ArrayList<HashMap<PlaythroughEnd, Integer>> solution = new ArrayList<>();
 
         for (int i= currentRoundIndex; i < pointsPerRound.length ; i++){
             ArrayList<Integer> usedRounds = new ArrayList<>();
-            // used Rounds soll indizes der Runden, die summiert werden speichern
 
                 if (sumOfWonRounds + pointsPerRound[currentRoundIndex+1] >= winPoints){
                     usedRounds.add(i);
-                    solution.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
-
+                    solution.add(redundantRound(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds), winPoints, pointsPerRound))
                     // redundant round ausrechnen und in eine 2. ArrayList, damit die indizes alignen
                 } else {
                     int nextRoundPoints = pointsPerRound[i];
@@ -92,26 +90,17 @@ public class A3_Spielpunkte {
         return solution; 
         }
 
-
-
-
-
-
-    private static HashMap<PlaythroughEnd, Integer> redundantRound(ArrayList<PlaythroughEnd> solutions , int winPoints, int[] pointsPerRound){
+    private static HashMap<PlaythroughEnd, Integer> redundantRound(PlaythroughEnd possibleSolution , int winPoints, int[] pointsPerRound){
         HashMap<PlaythroughEnd, Integer> redundantRoundPlaythrough = new HashMap<>();
-        
-        for (int i = 0; i < solutions.size(); i++){
-            int overshot = solutions.get(i).overshot;
-            for (int j = 0; i < solutions.get(i).usedRounds.size(); j++){
-                if (overshot <= pointsPerRound[solutions.get(i).usedRounds.get(j)]){
-                    redundantRoundPlaythrough.put(solutions.get(i), solutions.get(i).usedRounds.get(j));
+    
+            for (int j = 0; j < possibleSolution.usedRounds.size(); j++){
+                if (possibleSolution.overshot <= pointsPerRound[possibleSolution.usedRounds.get(j)]){
+                    redundantRoundPlaythrough.put(possibleSolution, possibleSolution.usedRounds.get(j));
                 }
             }
-        } 
         return redundantRoundPlaythrough;
     }
     
-
     private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints){
         int overshot=0;
         int sum=0; 
