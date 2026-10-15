@@ -13,14 +13,10 @@ public class A3_Spielpunkte {
         ArrayList<int[]> bitArrays = intToBitArrays(round);
 
         for (int[] bitArray : bitArrays){
-
             Boolean[] playthrough = playthroughState(bitArray, rounds);
-
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             
             //dp pro durchlaufende Runde damit currentround = i
-
-    
         
         } 
     }
@@ -44,11 +40,11 @@ public class A3_Spielpunkte {
       
     private static ArrayList<int[]> intToBitArrays(int digits){
         ArrayList<int[]> BitArrays = new ArrayList<>();
-        for(int i = 0 ; i < (int)Math.pow(2,digits); i++){
+        for (int i = 0; i < (int)Math.pow(2,digits); i++){
             int num = i; 
             int[] bitArray = new int[digits];
 
-            for(int j = 0; j < digits; j++){
+            for (int j = 0; j < digits; j++){
                 bitArray[j] = num % 2;
                 num = num / 2; 
             }
@@ -62,7 +58,7 @@ public class A3_Spielpunkte {
         for (int i = 0; i < pointsPerRound.length; i++){
             if (playthrough[i] == null){
                 continue;
-            } else if(playthrough[i]){
+            } else if (playthrough[i]){
                 sumOfWonRounds += pointsPerRound[i];
             }
         }
@@ -72,13 +68,13 @@ public class A3_Spielpunkte {
     private static ArrayList<HashMap<PlaythroughEnd, Integer>> pointsToWinDPtm(int sumOfWonRounds, int currentRoundIndex, int[] pointsPerRound,int winPoints){
         ArrayList<HashMap<PlaythroughEnd, Integer>> solution = new ArrayList<>();
 
-        for (int i= currentRoundIndex; i < pointsPerRound.length ; i++){
+        for (int i = currentRoundIndex; i < pointsPerRound.length; i++){
             ArrayList<Integer> usedRounds = new ArrayList<>();
 
                 if (sumOfWonRounds + pointsPerRound[currentRoundIndex+1] >= winPoints){
                     usedRounds.add(i);
-                    solution.add(redundantRound(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds), winPoints, pointsPerRound))
-                    // redundant round ausrechnen und in eine 2. ArrayList, damit die indizes alignen
+                    solution.add(redundantRound(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds), winPoints, pointsPerRound));
+                
                 } else {
                     int nextRoundPoints = pointsPerRound[i];
                     usedRounds.add(i);
@@ -90,7 +86,7 @@ public class A3_Spielpunkte {
         return solution; 
         }
 
-    private static HashMap<PlaythroughEnd, Integer> redundantRound(PlaythroughEnd possibleSolution , int winPoints, int[] pointsPerRound){
+    private static HashMap<PlaythroughEnd, Integer> redundantRound(PlaythroughEnd possibleSolution, int winPoints, int[] pointsPerRound){
         HashMap<PlaythroughEnd, Integer> redundantRoundPlaythrough = new HashMap<>();
     
             for (int j = 0; j < possibleSolution.usedRounds.size(); j++){
@@ -102,11 +98,11 @@ public class A3_Spielpunkte {
     }
     
     private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints){
-        int overshot=0;
-        int sum=0; 
+        int overshot = 0;
+        int sum = 0; 
         for (int round : usedRounds){
             sum += pointsPerRound[usedRounds.get(round)];
-        overshot = sum - winPoints;
+            overshot = sum - winPoints;
         }
         return overshot; 
     }
