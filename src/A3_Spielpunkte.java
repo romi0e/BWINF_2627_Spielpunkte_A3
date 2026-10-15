@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
@@ -96,26 +97,20 @@ public class A3_Spielpunkte {
 
 
 
-    /* private static int[] redundantRound(ArrayList<Integer> pointsToWin, int winPoints, int sumWonRounds){
-        int rest; 
-        int sum = sumWonRounds; 
-        int[] redundantRound = new int[pointsToWin.size()];
-
-        for(int i=0; i< pointsToWin.size(); i++){
-            sum+=pointsToWin.get(i);
-        }
-
-        rest = sum - winPoints;
-        for(int i= 0 ; i < pointsToWin.size() ; i++){
-            if(pointsToWin.get(i) <= rest ){
-                redundantRound[i] = pointsToWin.get(i);
-            } else {
-                redundantRound[i]=0;
+    private static HashMap<PlaythroughEnd, Integer> redundantRound(ArrayList<PlaythroughEnd> solutions , int winPoints, int[] pointsPerRound){
+        HashMap<PlaythroughEnd, Integer> redundantRoundPlaythrough = new HashMap<>();
+        
+        for (int i = 0; i < solutions.size(); i++){
+            int overshot = solutions.get(i).overshot;
+            for (int j = 0; i < solutions.get(i).usedRounds.size(); j++){
+                if (overshot <= pointsPerRound[solutions.get(i).usedRounds.get(j)]){
+                    redundantRoundPlaythrough.put(solutions.get(i), solutions.get(i).usedRounds.get(j));
+                }
             }
         } 
-        return redundantRound;
+        return redundantRoundPlaythrough;
     }
-    */
+    
 
     private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints){
         int overshot=0;
@@ -126,7 +121,7 @@ public class A3_Spielpunkte {
         }
         return overshot; 
     }
-    
+
 }
 
 
