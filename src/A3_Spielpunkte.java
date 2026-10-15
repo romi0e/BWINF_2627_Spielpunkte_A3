@@ -74,43 +74,32 @@ public class A3_Spielpunkte {
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int currentRoundIndex, int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> solution = new ArrayList<>();
 
-        for (int i=0 ; i < pointsPerRound.length ; i++){
-            ArrayList<Integer> roundsUsed = new ArrayList<>();
+        for (int i= currentRoundIndex; i < pointsPerRound.length ; i++){
+            ArrayList<Integer> usedRounds = new ArrayList<>();
             // used Rounds soll indizes der Runden, die summiert werden speichern
-            
 
-        
-                } else if (sumOfWonRounds + pointsPerRound[currentRoundIndex+1] >= winPoints){
-                    roundsToWin.add(i);
-                    roundsUsed.add(i);
-                    solution.add(new PlaythroughEnd(overshot(pointsPerRound, roundsToWin, winPoints), roundsUsed));
+                if (sumOfWonRounds + pointsPerRound[currentRoundIndex+1] >= winPoints){
+                    usedRounds.add(i);
+                    solution.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
 
                     // redundant round ausrechnen und in eine 2. ArrayList, damit die indizes alignen
                 } else {
-
-
-
-
-                    int hilfe = pointsPerRound[i];
-                    ArrayList<Integer> leftover = new ArrayList<>(remainingRounds);
-                    for(int k= 0; k<=i ; k++){
-                        leftover.set(k,0);
-                    }
-                    for(ArrayList<Integer> sub : pointsToWinDPtm(sumOfWonRounds + hilfe, leftover, winPoints)){
-                        sub.set(i,hilfe);
-                        solution.add(sub);
+                    int nextRoundPoints = pointsPerRound[i];
+                    usedRounds.add(i);
+                    int nextRoundIndex = currentRoundIndex+ 1;
+                    pointsToWinDPtm(sumOfWonRounds + nextRoundPoints, nextRoundIndex, pointsPerRound, winPoints);
                     }
                 }
-        
+            
         return solution; 
-    }
+        }
 
 
 
 
 
 
-    private static int[] redundantRound(ArrayList<Integer> pointsToWin, int winPoints, int sumWonRounds){
+    /* private static int[] redundantRound(ArrayList<Integer> pointsToWin, int winPoints, int sumWonRounds){
         int rest; 
         int sum = sumWonRounds; 
         int[] redundantRound = new int[pointsToWin.size()];
@@ -129,6 +118,7 @@ public class A3_Spielpunkte {
         } 
         return redundantRound;
     }
+    */
 
     private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints){
         int overshot=0;
