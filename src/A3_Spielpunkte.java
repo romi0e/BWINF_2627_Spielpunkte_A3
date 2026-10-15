@@ -75,12 +75,12 @@ public class A3_Spielpunkte {
         ArrayList<PlaythroughEnd> solution = new ArrayList<>();
 
         for (int i=0 ; i < pointsPerRound.length ; i++){
-            ArrayList<> roundsUsed = new ArrayList<>();
-            ArrayList<> roundsToWin = new ArrayList<>();
+            ArrayList<Integer> roundsUsed = new ArrayList<>();
+            ArrayList<Integer> roundsToWin = new ArrayList<>();
             
 
         
-                } else if (sumOfWonRounds + currentRoundIndex+1 >= winPoints){
+                } else if (sumOfWonRounds + pointsPerRound[currentRoundIndex+1] >= winPoints){
                     roundsToWin.add(i);
                     roundsUsed.add(i);
                     solution.add(new PlaythroughEnd(overshot(pointsPerRound, roundsToWin, winPoints), roundsUsed));
@@ -101,9 +101,13 @@ public class A3_Spielpunkte {
                         solution.add(sub);
                     }
                 }
-        }
+        
         return solution; 
     }
+
+
+
+
 
 
     private static int[] redundantRound(ArrayList<Integer> pointsToWin, int winPoints, int sumWonRounds){
@@ -126,12 +130,11 @@ public class A3_Spielpunkte {
         return redundantRound;
     }
 
-    private static int overshot(int[] pointsPerRound, ArrayList<Integer> roundsToWin, int winPoints){
+    private static int overshot(int[] pointsPerRound, int winPoints){
         int overshot;
-        int sum=0; 
-        for (int round : roundsToWin){
-            sum += pointsPerRound[round];
-        }
+        
+
+
         overshot = sum - winPoints;
         return overshot; 
     }
