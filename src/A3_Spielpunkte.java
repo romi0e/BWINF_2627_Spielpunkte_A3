@@ -9,7 +9,7 @@ public class A3_Spielpunkte {
     int[] pointsPerRound = {1,2,3};
     int winPoints = 4;
 
-    ArrayList<ArrayList<PlaythroughEnd>> winRounds = new ArrayList<>();
+    ArrayList<ArrayList<PlaythroughEnd>> reachesWinPoints = new ArrayList<>();
     for (int round = 0; round < rounds; round++){
         ArrayList<int[]> bitArrays = intToBitArrays(round);
 
@@ -17,13 +17,14 @@ public class A3_Spielpunkte {
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             
-            winRounds.add(pointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints)); 
+            reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints)); 
         
+
         }
         
         
 
-        for(ArrayList<PlaythroughEnd> i : winRounds){
+        for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
         for(PlaythroughEnd j : i){
             System.out.println("overshot of a single Array:" + j.overshot);
             System.out.println("used Rounds:");
@@ -89,8 +90,9 @@ public class A3_Spielpunkte {
     }
 
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int round, int[] pointsPerRound,int winPoints){
+        HashMap<PlaythroughEnd, Integer> redundantRoundPlaythroughEnd = new HashMap<>();
+    
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
-         
         // for (int i = rounds; i < pointsPerRound.length; i++){
             ArrayList<Integer> usedRounds = new ArrayList<>();
                 if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
@@ -106,18 +108,26 @@ public class A3_Spielpunkte {
                     }
                 }
                 // }
+                for (PlaythroughEnd i : reachesWinPoints) {
+                    redundantRoundPlaythroughEnd.put(PlaythroughEnd, );
+                }
+
         return reachesWinPoints; 
     }
 
-    private static HashMap<PlaythroughEnd, Integer> redundantRound(PlaythroughEnd reachesWinPoints, int winPoints, int[] pointsPerRound){
+    private static int redundantRound(PlaythroughEnd reachesWinPoints, int winPoints, int[] pointsPerRound){
         
-        HashMap<PlaythroughEnd, Integer> redundantRoundForPlaythroughEnd = new HashMap<>();
+        int redundantRound = 0;
         for (int j = 0; j < reachesWinPoints.usedRounds.size(); j++){
             if (reachesWinPoints.overshot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
-                redundantRoundForPlaythroughEnd.put(reachesWinPoints, reachesWinPoints.usedRounds.get(j));
+                redundantRound = reachesWinPoints.usedRounds.get(j);
             }
         }
-            return redundantRoundForPlaythroughEnd;
+        if (redundantRound == 0) {
+            return 0;
+        } else {
+            return redundantRound;
+        } 
     }
     
 
