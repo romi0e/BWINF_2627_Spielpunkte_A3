@@ -113,7 +113,7 @@ public class A3_Spielpunkte {
         int overshot = 0;
         int sum = 0; 
         for (int round : usedRounds){
-            sum += pointsPerRound[usedRounds.get(round)];
+            sum += pointsPerRound[round];
             overshot = sum - winPoints;
         }
         return overshot; 
