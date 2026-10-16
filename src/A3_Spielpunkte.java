@@ -7,7 +7,7 @@ public class A3_Spielpunkte {
     
     // Eingelesene Werte
     int rounds = 3;
-    int[] pointsPerRound = {1,2,3};
+    int[] pointsPerRound = {1,2,3,1};
     int winPoints = 4;
 
 
@@ -39,19 +39,8 @@ public class A3_Spielpunkte {
                     System.out.println();
                 }
             }
-
-            
         }
-        
-        
-
-       
-
     }
-
-    
-
-
 }
 
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
@@ -104,17 +93,16 @@ public class A3_Spielpunkte {
                 if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
                     usedRounds.add(round);
                     reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
-                    if (round < pointsPerRound.length - 1){
+                    if (round < pointsPerRound.length){
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, pointsPerRound, winPoints));
                     }
                 } else {
                     usedRounds.add(round);
-                    if (round < pointsPerRound.length - 1){
+                    if (round < pointsPerRound.length){
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, pointsPerRound, winPoints));
                     }
                 }
                 // }
-            
         return reachesWinPoints; 
     }
 
