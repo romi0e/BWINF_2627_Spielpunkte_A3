@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
@@ -87,7 +86,6 @@ public class A3_Spielpunkte {
                 if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
                     usedRounds.add(round);
                     solution.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
-                    usedRounds.clear();
                     pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, pointsPerRound, winPoints);
                 
                 } else {
