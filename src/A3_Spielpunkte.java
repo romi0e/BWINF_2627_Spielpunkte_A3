@@ -6,7 +6,7 @@ public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
     
     // Eingelesene Werte
-    int rounds = 3;
+    int rounds = 4;
     int[] pointsPerRound = {1,2,3,1};
     int winPoints = 4;
 
