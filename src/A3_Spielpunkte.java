@@ -79,24 +79,25 @@ public class A3_Spielpunkte {
         return sumOfWonRounds; 
     }
 
-    private static ArrayList<HashMap<PlaythroughEnd, Integer>> pointsToWinDPtm(int sumOfWonRounds, int currentRoundIndex, int[] pointsPerRound,int winPoints, ArrayList<Integer> usedRounds){
-        ArrayList<HashMap<PlaythroughEnd, Integer>> solution = new ArrayList<>();
-        ArrayList<Integer> newUsedRounds = new ArrayList<>(usedRounds); 
-        for (int i = currentRoundIndex; i < pointsPerRound.length; i++){
-                if (sumOfWonRounds + pointsPerRound[currentRoundIndex] >= winPoints){
-                    newUsedRounds.add(i);
-                    solution.add(redundantRound(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), newUsedRounds), winPoints, pointsPerRound));
+    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int rounds, int[] pointsPerRound,int winPoints){
+        ArrayList<PlaythroughEnd> solution = new ArrayList<>();
+         
+        for (int i = rounds; i < pointsPerRound.length; i++){
+            ArrayList<Integer> usedRounds = new ArrayList<>();
+                if (sumOfWonRounds + pointsPerRound[rounds] >= winPoints){
+                    usedRounds.add(i);
+                    solution.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
+                    usedRounds.clear();
+                    pointsToWinDPtm(sumOfWonRounds + pointsPerRound[i], rounds + 1, pointsPerRound, winPoints);
                 
                 } else {
-                    int nextRoundPoints = pointsPerRound[i];
-                    newUsedRounds.add(i);
-                    int nextRoundIndex = currentRoundIndex+ 1;
-                    pointsToWinDPtm(sumOfWonRounds + nextRoundPoints, nextRoundIndex, pointsPerRound, winPoints, newUsedRounds);
+                    usedRounds.add(i);
+                    pointsToWinDPtm(sumOfWonRounds, i, pointsPerRound, winPoints - pointsPerRound[i]);
                     }
                 }
             
         return solution; 
-        }
+    }
 
     private static HashMap<PlaythroughEnd, Integer> redundantRound(PlaythroughEnd possibleSolution, int winPoints, int[] pointsPerRound){
         HashMap<PlaythroughEnd, Integer> redundantRoundPlaythrough = new HashMap<>();
