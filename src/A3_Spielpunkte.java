@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
@@ -9,6 +10,7 @@ public class A3_Spielpunkte {
     int[] pointsPerRound = {1,2,3};
     int winPoints = 4;
 
+
     ArrayList<ArrayList<PlaythroughEnd>> reachesWinPoints = new ArrayList<>();
     for (int round = 0; round < rounds; round++){
         ArrayList<int[]> bitArrays = intToBitArrays(round);
@@ -17,27 +19,33 @@ public class A3_Spielpunkte {
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             
+
+            
             reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints)); 
-        
+            
+            for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
+                for (PlaythroughEnd j : i) {
+                    int redundantRound = redundantRound(j, winPoints, pointsPerRound);
+                    int unWonRound = round-1;
 
-        }
-        
-        
-
-        for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
-        for(PlaythroughEnd j : i){
-            System.out.println("overshot of a single Array:" + j.overshot);
-            System.out.println("used Rounds:");
-            for(Integer n : j.usedRounds){
-                
-                int rund = n+round;
-                System.out.print( " " + rund);
-         
+                    System.out.println("possible Playthrough including redundant rounds:");
+                    System.out.println("current  Round out of " + rounds + ": " + unWonRound);
+                    System.out.println("If Rounds: ");
+                    for (int n : j.usedRounds) {
+                        System.out.print(n + " ");
+                    }
+                    System.out.println(" ");
+                    System.out.println("are won, Round " + redundantRound + " is redundant for the win.");
+                    System.out.println();
+                }
             }
-            System.out.println(" ");
-        }
-    }
 
+            
+        }
+        
+        
+
+       
 
     }
 
@@ -90,8 +98,6 @@ public class A3_Spielpunkte {
     }
 
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int round, int[] pointsPerRound,int winPoints){
-        HashMap<PlaythroughEnd, Integer> redundantRoundPlaythroughEnd = new HashMap<>();
-    
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
         // for (int i = rounds; i < pointsPerRound.length; i++){
             ArrayList<Integer> usedRounds = new ArrayList<>();
@@ -108,10 +114,7 @@ public class A3_Spielpunkte {
                     }
                 }
                 // }
-                for (PlaythroughEnd i : reachesWinPoints) {
-                    redundantRoundPlaythroughEnd.put(PlaythroughEnd, );
-                }
-
+            
         return reachesWinPoints; 
     }
 
