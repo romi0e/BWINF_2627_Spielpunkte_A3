@@ -14,18 +14,14 @@ public class A3_Spielpunkte {
     //String filepath = args[0];
     String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\Java Projekte\\Java BWINF übung\\BWINF_45\\A3_Spielpunkte_1\\Example_Files_BWINF\\punkte00.txt";
     String[] gameData = new FileReader().AllLinesToString(filepath);
-
-    for (String i : gameData) {
-        System.out.println(i);
-    }
     
     // Eingelesene Werte in richtige Datenformate bringen
     int rounds = Integer.parseInt(gameData[0]);
-    int[] pointsPerRound = new int[rounds-1];
-    for (int i=1; i < gameData.length-1; i++) {
-        pointsPerRound[i] = Integer.parseInt(gameData[i]);
+    int[] pointsPerRound = new int[rounds - 1];
+    for (int i=0; i < pointsPerRound.length; i++) {
+        pointsPerRound[i] = Integer.parseInt(gameData[i + 1]);
     }
-    int winPoints = Integer.parseInt(gameData[gameData.length-1]);
+    int winPoints = Integer.parseInt(gameData[gameData.length - 1]);
 
     // main program:
 
