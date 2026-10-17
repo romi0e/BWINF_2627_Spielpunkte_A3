@@ -93,13 +93,13 @@ public class A3_Spielpunkte {
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
             usedRounds.add(round);
             reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
-                if (round < pointsPerRound.length-1){
+                if (round < pointsPerRound.length){
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, pointsPerRound, winPoints));
-                } else {
-                    usedRounds.add(round);
-                    if (round < pointsPerRound.length-1){
+                }
+            } else {
+                usedRounds.add(round);
+                if (round < pointsPerRound.length){
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, pointsPerRound, winPoints));
-                    }
                 }
             }
         return reachesWinPoints; 
