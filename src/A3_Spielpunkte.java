@@ -115,6 +115,7 @@ public class A3_Spielpunkte {
             round += 1;
             reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
                 if (round < pointsPerRound.length){
+                    usedRounds.remove(round-1);
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round-1], round, usedRounds, pointsPerRound, winPoints));
                 }
         } else {
