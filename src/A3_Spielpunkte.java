@@ -17,9 +17,9 @@ public class A3_Spielpunkte {
     
     // Eingelesene Werte in richtige Datenformate bringen
     int rounds = Integer.parseInt(gameData[0]);
-    int[] pointsPerRound = new int[rounds - 1];
-    for (int i=0; i < pointsPerRound.length; i++) {
-        pointsPerRound[i] = Integer.parseInt(gameData[i + 1]);
+    int[] pointsPerRound = new int[rounds];
+    for (int i=1; i < pointsPerRound.length; i++) {
+        pointsPerRound[i - 1] = Integer.parseInt(gameData[i]);
     }
     int winPoints = Integer.parseInt(gameData[gameData.length - 1]);
 
