@@ -92,14 +92,16 @@ public class A3_Spielpunkte {
         ArrayList<Integer> usedRounds = new ArrayList<>(EmptyUsedRounds);
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
             usedRounds.add(round);
+            round += 1;
             reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
                 if (round < pointsPerRound.length){
-                    reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round+1, usedRounds, pointsPerRound, winPoints));
+                    reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round-1], round, usedRounds, pointsPerRound, winPoints));
                 }
         } else {
             usedRounds.add(round);
+            round += 1;
             if (round < pointsPerRound.length){
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round+1, usedRounds, pointsPerRound, winPoints));
+                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round-1], round, usedRounds, pointsPerRound, winPoints));
             }
             }
         return reachesWinPoints; 
