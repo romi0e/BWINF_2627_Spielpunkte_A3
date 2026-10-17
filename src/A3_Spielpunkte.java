@@ -51,6 +51,13 @@ public class A3_Spielpunkte {
                     System.out.println("are won, Round " + redundantRound + " is redundant for the win.");
                     System.out.println();
                 }
+
+                /* Ausgeben werden müssen ( jeweils Zusammen ) ; 
+                Runde, bereits gewonnene Runden, runden die in Kombination noch gewonnen werden können
+                um WinPoints zu erreichen, Runde die dabei unnötig gewesen wäre (chronologisch) 
+                
+                Das braucht: momentane Runde, momentanes Playthrough Bool-Array, usedRounds des Playthrough ends und die zugehörige
+                redundant round */
             
         }
     }
