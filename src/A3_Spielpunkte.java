@@ -134,7 +134,7 @@ public class A3_Spielpunkte {
         ArrayList<Integer> usedRounds = new ArrayList<>(EmptyUsedRounds);
         round += 1;
         if (round == pointsPerRound.length) {
-            return null;
+            return reachesWinPoints;
         } else if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
             usedRounds.add(round);
             round += 1;
