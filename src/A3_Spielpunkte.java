@@ -12,6 +12,7 @@ public class A3_Spielpunkte {
     }
 
     //String filepath = args[0];
+    String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\Java Projekte\\Java BWINF übung\\BWINF_45\\A3_Spielpunkte_1";
     String[] gameData = new FileReader().AllLinesToString(filepath);
     
     // Eingelesene Werte in richtige Datenformate bringen
