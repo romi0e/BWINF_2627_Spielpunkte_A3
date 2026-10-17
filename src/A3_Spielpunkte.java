@@ -29,14 +29,14 @@ public class A3_Spielpunkte {
             for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
                     int redundantRound = redundantRound(j, winPoints, pointsPerRound);
-                    int currentRound = round+1;
+                    // int currentRound = round+1;
 
                     System.out.println("possible Playthrough including redundant rounds to reach Winpoints " + winPoints + " :");
-                    System.out.println("current  Round out of " + rounds + ": " + currentRound);
+                    System.out.println("current  Round out of " + rounds + ": " + round);
                     System.out.println("If Rounds: ");
                     for (int n : j.usedRounds) {
-                        int usedRound = n+1; 
-                        System.out.print(usedRound + " ");
+                        // int usedRound = n+1; 
+                        System.out.print(n + " ");
                     }
                     System.out.println(" ");
                     // int redundant = redundantRound+1;
@@ -120,10 +120,10 @@ public class A3_Spielpunkte {
                 redundantRound = reachesWinPoints.usedRounds.get(j);
             }
         }
-        if (redundantRound == 0) {
-            return 0;
-        } else {
+        if (redundantRound != 0 && reachesWinPoints.overshot > 0) {
             return redundantRound;
+        } else {
+            return 0;
         } 
     }
     
