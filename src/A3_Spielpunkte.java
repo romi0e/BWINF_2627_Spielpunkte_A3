@@ -82,7 +82,7 @@ public class A3_Spielpunkte {
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
             Boolean[] playthrough = new Boolean[rounds];
 
-            for (int i = 0; i > bitArray.length; i++){
+            for (int i = 0; i < bitArray.length; i++){
                 if (bitArray[i] == 1){
                     playthrough[i] = true;
                 } else if (bitArray[i] == 0){
@@ -90,6 +90,9 @@ public class A3_Spielpunkte {
                 }
             }
             for (int i = bitArray.length-1; i < rounds; i++){
+                if ( bitArray.length == 0 ) {
+                    i+=1;
+                }
                 playthrough[i] = null;
             }    
         return playthrough; 
