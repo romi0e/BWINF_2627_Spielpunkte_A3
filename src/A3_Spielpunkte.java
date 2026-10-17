@@ -14,16 +14,18 @@ public class A3_Spielpunkte {
     for (int round = 0; round < rounds; round++){
         ArrayList<int[]> bitArrays = intToBitArrays(round);
 
+        // Für jede Runde alle möglichen Stände, die die Runde haben kann berechnen + Summe aus dem möglichen Verlauf
         for (int[] bitArray : bitArrays){
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             
-
+            // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
             ArrayList<Integer> EmptyUsedRounds = new ArrayList<>();
             reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, EmptyUsedRounds, pointsPerRound, winPoints)); 
         }
             // testausgabe von Ergebnissen 
             // immernoch diverse Probleme mit der Berechnung 
+            // Von den gespeicherten verläufen, die überflüssige Runde berechnen und die Lösung pro Runde ausgeben
             for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
                     int redundantRound = redundantRound(j, winPoints, pointsPerRound);
