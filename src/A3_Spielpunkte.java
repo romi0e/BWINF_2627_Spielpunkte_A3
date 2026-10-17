@@ -25,7 +25,7 @@ public class A3_Spielpunkte {
         }
             // testausgabe von Ergebnissen 
             // immernoch diverse Probleme mit der Berechnung 
-            // Von den gespeicherten verläufen, die überflüssige Runde berechnen und die Lösung pro Runde ausgeben
+            // Von den gespeicherten verlaufen, die überflüssige Runde berechnen und die Lösung pro Runde ausgeben
             for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
                     int redundantRound;
