@@ -1,6 +1,5 @@
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
@@ -88,7 +87,7 @@ public class A3_Spielpunkte {
 
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int round, int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
-        // for (int i = rounds; i < pointsPerRound.length; i++){
+        
             ArrayList<Integer> usedRounds = new ArrayList<>();
                 if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
                     usedRounds.add(round);
@@ -102,7 +101,7 @@ public class A3_Spielpunkte {
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, pointsPerRound, winPoints));
                     }
                 }
-                // }
+                
         return reachesWinPoints; 
     }
 
