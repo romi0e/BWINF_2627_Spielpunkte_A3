@@ -23,12 +23,6 @@ public class A3_Spielpunkte {
     }
     int winPoints = Integer.parseInt(gameData[gameData.length - 1]);
 
-    System.out.println(rounds);
-    for (int i : pointsPerRound) {
-        System.out.print(i + " ");
-    }
-    System.out.println(" ");
-    System.out.println(winPoints);
     // main program:
 
     ArrayList<ArrayList<PlaythroughEnd>> reachesWinPoints = new ArrayList<>();
