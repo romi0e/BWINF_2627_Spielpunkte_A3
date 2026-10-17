@@ -120,11 +120,7 @@ public class A3_Spielpunkte {
                 redundantRound = reachesWinPoints.usedRounds.get(j);
             }
         }
-        if (redundantRound != -1 && reachesWinPoints.overshot > 0) {
-            return redundantRound;
-        } else {
-            return -1;
-        } 
+        return redundantRound;
     }
     
 
