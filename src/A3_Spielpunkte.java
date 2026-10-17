@@ -6,23 +6,26 @@ public class A3_Spielpunkte {
 
     // mystisch herausfinden, wie man FilePaths übergibt: 
 
-    if (args == null || args.length == 0) {
-        System.err.println("no passed filepath");
-        return;
-    }
+    //if (args == null || args.length == 0) {
+    //    System.err.println("no passed filepath");
+    //   return;
+    //}
 
     //String filepath = args[0];
-    String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\Java Projekte\\Java BWINF übung\\BWINF_45\\A3_Spielpunkte_1";
+    String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\Java Projekte\\Java BWINF übung\\BWINF_45\\A3_Spielpunkte_1\\Example_Files_BWINF\\punkte00.txt";
     String[] gameData = new FileReader().AllLinesToString(filepath);
+
+    for (String i : gameData) {
+        System.out.println(i);
+    }
     
     // Eingelesene Werte in richtige Datenformate bringen
     int rounds = Integer.parseInt(gameData[0]);
     int[] pointsPerRound = new int[rounds-1];
-    String[] pointsPerRoundString = gameData[1].split(" ");
-    for (int i=0; i < rounds; i++) {
-        pointsPerRound[i] = Integer.parseInt(pointsPerRoundString[i]);
+    for (int i=1; i < gameData.length-1; i++) {
+        pointsPerRound[i] = Integer.parseInt(gameData[i]);
     }
-    int winPoints = Integer.parseInt(gameData[2]);
+    int winPoints = Integer.parseInt(gameData[gameData.length-1]);
 
     // main program:
 
