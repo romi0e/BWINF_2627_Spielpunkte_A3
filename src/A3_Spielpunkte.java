@@ -88,20 +88,20 @@ public class A3_Spielpunkte {
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int round, int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
         
-            ArrayList<Integer> usedRounds = new ArrayList<>();
-                if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
-                    usedRounds.add(round);
-                    reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
-                    if (round < pointsPerRound.length-1){
+        ArrayList<Integer> usedRounds = new ArrayList<>();
+        
+        if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
+            usedRounds.add(round);
+            reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
+                if (round < pointsPerRound.length-1){
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, pointsPerRound, winPoints));
-                    }
                 } else {
                     usedRounds.add(round);
                     if (round < pointsPerRound.length-1){
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, pointsPerRound, winPoints));
                     }
                 }
-                
+            }
         return reachesWinPoints; 
     }
 
