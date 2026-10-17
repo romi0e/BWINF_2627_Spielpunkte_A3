@@ -114,16 +114,16 @@ public class A3_Spielpunkte {
 
     private static int redundantRound(PlaythroughEnd reachesWinPoints, int winPoints, int[] pointsPerRound){
         
-        int redundantRound = 0;
+        int redundantRound = -1;
         for (int j = 0; j < reachesWinPoints.usedRounds.size(); j++){
             if (reachesWinPoints.overshot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
                 redundantRound = reachesWinPoints.usedRounds.get(j);
             }
         }
-        if (redundantRound != 0 && reachesWinPoints.overshot > 0) {
+        if (redundantRound != -1 && reachesWinPoints.overshot > 0) {
             return redundantRound;
         } else {
-            return 0;
+            return -1;
         } 
     }
     
@@ -133,8 +133,8 @@ public class A3_Spielpunkte {
         int sum = 0; 
         for (int round : usedRounds){
             sum += pointsPerRound[round];
-            overshot = sum - winPoints;
         }
+        overshot = sum - winPoints;
         return overshot; 
     }
 
