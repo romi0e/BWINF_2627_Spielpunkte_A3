@@ -73,11 +73,26 @@ public class A3_Spielpunkte {
                 redundant round 
             
                 } */ 
+            }
+            
+     
+        }
     }
 
-     
-}
-    }
+     for (int i = 0; i <= (int)Math.pow(2,2); i++){
+            int num = i; 
+            int[] bitArray = new int[2];
+
+            for (int j = 0; j < 2; j++){
+                bitArray[j] = num % 2;
+                num = num / 2; 
+                for (int n : bitArray) {
+                    System.out.print(n);
+                }
+                System.out.println(" ");
+            }
+            
+        }
 }
 
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
@@ -101,11 +116,11 @@ public class A3_Spielpunkte {
       
     private static ArrayList<int[]> intToBitArrays(int digits){
         ArrayList<int[]> BitArrays = new ArrayList<>();
-        for (int i = 0; i <= (int)Math.pow(2,digits); i++){
+        for (int i = 0; i <= digits ; i++){
             int num = i; 
             int[] bitArray = new int[digits];
 
-            for (int j = 0; j < digits; j++){
+            for (int j = 0; j < Math.pow(2,digits); j++){
                 bitArray[j] = num % 2;
                 num = num / 2; 
             }
