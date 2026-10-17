@@ -129,7 +129,7 @@ public class A3_Spielpunkte {
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
             usedRounds.add(round);
             round += 1;
-            reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints), new ArrayList<>(usedRounds)));
+            reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
                 if (round < pointsPerRound.length){
                     usedRounds.remove(usedRounds.size()-1);
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, usedRounds , pointsPerRound, winPoints));
@@ -157,9 +157,9 @@ public class A3_Spielpunkte {
     }
     
 
-    private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints){
+    private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints, int sumOfWonRounds){
         int overshot = 0;
-        int sum = 0; 
+        int sum = sumOfWonRounds; 
         for (int round : usedRounds){
             sum += pointsPerRound[round];
         }
