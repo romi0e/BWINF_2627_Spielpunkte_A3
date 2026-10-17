@@ -3,12 +3,27 @@ import java.util.ArrayList;
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
-    
-    // Eingelesene Werte
-    int rounds = 3;
-    int[] pointsPerRound = {1,2,3};
-    int winPoints = 4;
 
+    // mystisch herausfinden, wie man FilePaths übergibt: 
+
+    if (args == null || args.length == 0) {
+        System.err.println("no passed filepath");
+        return;
+    }
+
+    //String filepath = args[0];
+    String[] gameData = new FileReader().AllLinesToString(filepath);
+    
+    // Eingelesene Werte in richtige Datenformate bringen
+    int rounds = Integer.parseInt(gameData[0]);
+    int[] pointsPerRound = new int[rounds-1];
+    String[] pointsPerRoundString = gameData[1].split(" ");
+    for (int i=0; i < rounds; i++) {
+        pointsPerRound[i] = Integer.parseInt(pointsPerRoundString[i]);
+    }
+    int winPoints = Integer.parseInt(gameData[2]);
+
+    // main program:
 
     ArrayList<ArrayList<PlaythroughEnd>> reachesWinPoints = new ArrayList<>();
     for (int round = 0; round < rounds; round++){
@@ -113,7 +128,7 @@ public class A3_Spielpunkte {
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
             usedRounds.add(round);
             round += 1;
-            reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, usedRounds, winPoints), usedRounds));
+            reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints), new ArrayList<>(usedRounds)));
                 if (round < pointsPerRound.length){
                     usedRounds.remove(usedRounds.size()-1);
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, usedRounds , pointsPerRound, winPoints));
@@ -132,7 +147,7 @@ public class A3_Spielpunkte {
         
         int redundantRound = -1;
         for (int j = 0; j < reachesWinPoints.usedRounds.size(); j++){
-            // this can only happen once if the dp functions as should 
+            // this can only happen once if the dp functions as should, except when rounds have the same Pointvalue !!
             if (reachesWinPoints.overshot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
                 redundantRound = reachesWinPoints.usedRounds.get(j);
             }
