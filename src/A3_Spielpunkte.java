@@ -53,6 +53,16 @@ public class A3_Spielpunkte {
                         continue;
                     }
 
+                    System.out.println("current round: " + round);
+                    for (int n : j.usedRounds) {
+                        System.out.print(n + " ");
+                    }
+                    System.out.println(" ");
+                    System.out.println("overshot: " + j.overshot);
+                    System.out.println("redundant round: " + redundantRound);
+                    System.out.println(" ");
+                    System.out.println(" ");
+
                     /* int currentRound = round+1
                     System.out.println("possible Playthrough including redundant rounds to reach Winpoints " + winPoints + " :");
                     System.out.println("current  Round out of " + rounds + ": " + round);
