@@ -28,9 +28,14 @@ public class A3_Spielpunkte {
             // Von den gespeicherten verläufen, die überflüssige Runde berechnen und die Lösung pro Runde ausgeben
             for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
-                    int redundantRound = redundantRound(j, winPoints, pointsPerRound);
-                    // int currentRound = round+1;
+                    int redundantRound;
+                    if (j.overshot > 0) {
+                        redundantRound = redundantRound(j, winPoints, pointsPerRound);
+                    } else {
+                        continue;
+                    }
 
+                    // int currentRound = round+1
                     System.out.println("possible Playthrough including redundant rounds to reach Winpoints " + winPoints + " :");
                     System.out.println("current  Round out of " + rounds + ": " + round);
                     System.out.println("If Rounds: ");
