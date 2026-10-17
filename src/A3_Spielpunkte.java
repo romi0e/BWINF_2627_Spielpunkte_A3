@@ -63,21 +63,7 @@ public class A3_Spielpunkte {
                     System.out.println(" ");
                     System.out.println(" ");
 
-                    /* int currentRound = round+1
-                    System.out.println("possible Playthrough including redundant rounds to reach Winpoints " + winPoints + " :");
-                    System.out.println("current  Round out of " + rounds + ": " + round);
-                    System.out.println("If Rounds: ");
-                    for (int n : j.usedRounds) {
-                        // int usedRound = n+1; 
-                        System.out.print(n + " ");
-                    }
-                    System.out.println(" ");
-                    // int redundant = redundantRound+1;
-                    System.out.println("are won, Round " + redundantRound + " is redundant for the win.");
-                    System.out.println();
-                }
-                
-
+                    /* 
                  Ausgeben werden müssen ( jeweils Zusammen ) ; 
                 Runde, bereits gewonnene Runden, runden die in Kombination noch gewonnen werden können
                 um WinPoints zu erreichen, Runde die dabei unnötig gewesen wäre (chronologisch) 
