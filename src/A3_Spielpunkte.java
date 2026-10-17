@@ -5,8 +5,8 @@ public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
     
     // Eingelesene Werte
-    int rounds = 4;
-    int[] pointsPerRound = {1,2,3,1};
+    int rounds = 3;
+    int[] pointsPerRound = {1,2,3};
     int winPoints = 4;
 
 
@@ -21,24 +21,27 @@ public class A3_Spielpunkte {
 
             ArrayList<Integer> EmptyUsedRounds = new ArrayList<>();
             reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, EmptyUsedRounds, pointsPerRound, winPoints)); 
-            
+        }
             // testausgabe von Ergebnissen 
+            // immernoch diverse Probleme mit der Berechnung 
             for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
                     int redundantRound = redundantRound(j, winPoints, pointsPerRound);
-                    int unWonRound = round-1;
+                    int currentRound = round+1;
 
                     System.out.println("possible Playthrough including redundant rounds to reach Winpoints " + winPoints + " :");
-                    System.out.println("current  Round out of " + rounds + ": " + unWonRound);
+                    System.out.println("current  Round out of " + rounds + ": " + currentRound);
                     System.out.println("If Rounds: ");
                     for (int n : j.usedRounds) {
-                        System.out.print(n + " ");
+                        int usedRound = n+1; 
+                        System.out.print(usedRound + " ");
                     }
                     System.out.println(" ");
+                    // int redundant = redundantRound+1;
                     System.out.println("are won, Round " + redundantRound + " is redundant for the win.");
                     System.out.println();
                 }
-            }
+            
         }
     }
 }
