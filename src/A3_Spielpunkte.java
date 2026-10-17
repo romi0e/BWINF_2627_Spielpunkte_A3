@@ -31,7 +31,7 @@ public class A3_Spielpunkte {
 
         // Für jede Runde alle möglichen Stände, die die Runde haben kann berechnen + Summe aus dem möglichen Verlauf
         for (int[] bitArray : bitArrays){
-            Boolean[] playthrough = playthroughState(bitArray, round);
+            Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             
             // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
@@ -89,7 +89,7 @@ public class A3_Spielpunkte {
                     playthrough[i] = false;
                 }
             }
-            for (int i = bitArray.length-1; i > rounds; i++){
+            for (int i = bitArray.length-1; i < rounds; i++){
                 playthrough[i] = null;
             }    
         return playthrough; 
