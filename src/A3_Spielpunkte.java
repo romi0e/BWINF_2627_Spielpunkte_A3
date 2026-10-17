@@ -101,7 +101,7 @@ public class A3_Spielpunkte {
       
     private static ArrayList<int[]> intToBitArrays(int digits){
         ArrayList<int[]> BitArrays = new ArrayList<>();
-        for (int i = 0; i < (int)Math.pow(2,digits); i++){
+        for (int i = 0; i <= (int)Math.pow(2,digits); i++){
             int num = i; 
             int[] bitArray = new int[digits];
 
