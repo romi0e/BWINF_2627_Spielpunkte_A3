@@ -31,6 +31,9 @@ public class A3_Spielpunkte {
                     int redundantRound;
                     if (j.overshot > 0) {
                         redundantRound = redundantRound(j, winPoints, pointsPerRound);
+                        if (redundantRound == -1) {
+                            continue;
+                        }
                     } else {
                         continue;
                     }
@@ -121,6 +124,7 @@ public class A3_Spielpunkte {
         
         int redundantRound = -1;
         for (int j = 0; j < reachesWinPoints.usedRounds.size(); j++){
+            // this can only happen once if the dp functions as should 
             if (reachesWinPoints.overshot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
                 redundantRound = reachesWinPoints.usedRounds.get(j);
             }
