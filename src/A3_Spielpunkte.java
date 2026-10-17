@@ -54,6 +54,7 @@ public class A3_Spielpunkte {
                     }
 
                     System.out.println("current round: " + round);
+                    System.out.print("usedRounds: ");
                     for (int n : j.usedRounds) {
                         System.out.print(n + " ");
                     }
@@ -108,7 +109,7 @@ public class A3_Spielpunkte {
                 bitArray[j] = num % 2;
                 num = num / 2; 
             }
-            BitArrays.add(bitArray);
+        BitArrays.add(bitArray);
             }
         return BitArrays;
     } 
