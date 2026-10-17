@@ -31,6 +31,10 @@ public class A3_Spielpunkte {
 
         // Für jede Runde alle möglichen Stände, die die Runde haben kann berechnen + Summe aus dem möglichen Verlauf
         for (int[] bitArray : bitArrays){
+            for (int i : bitArray) {
+                System.out.print(i);
+            }
+            System.out.println(" ");
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             
@@ -78,21 +82,6 @@ public class A3_Spielpunkte {
      
         }
     }
-
-     for (int i = 0; i <= (int)Math.pow(2,2); i++){
-            int num = i; 
-            int[] bitArray = new int[2];
-
-            for (int j = 0; j < 2; j++){
-                bitArray[j] = num % 2;
-                num = num / 2; 
-                for (int n : bitArray) {
-                    System.out.print(n);
-                }
-                System.out.println(" ");
-            }
-            
-        }
 }
 
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
@@ -116,15 +105,16 @@ public class A3_Spielpunkte {
       
     private static ArrayList<int[]> intToBitArrays(int digits){
         ArrayList<int[]> BitArrays = new ArrayList<>();
-        for (int i = 0; i <= digits ; i++){
-            int num = i; 
+        for (int i = 0; i < 2 ; i++){
+            int num = i + 2; 
             int[] bitArray = new int[digits];
 
-            for (int j = 0; j < Math.pow(2,digits); j++){
+            for (int j = 0; j < digits; j++){
                 bitArray[j] = num % 2;
                 num = num / 2; 
+                BitArrays.add(bitArray);
             }
-        BitArrays.add(bitArray);
+    
             }
         return BitArrays;
     } 
