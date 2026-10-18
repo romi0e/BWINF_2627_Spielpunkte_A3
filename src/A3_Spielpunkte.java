@@ -37,10 +37,7 @@ public class A3_Spielpunkte {
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
             // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
-            ArrayList<Integer> EmptyUsedRounds = new ArrayList<>();
-            // if (round < pointsPerRound.length - 2) {
-                reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, EmptyUsedRounds, pointsPerRound, winPoints));
-            // }
+                reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
         }
             // testausgabe von Ergebnissen 
             // immernoch diverse Probleme mit der Berechnung 
@@ -48,8 +45,15 @@ public class A3_Spielpunkte {
             
             for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
-                    int redundantRound;
-                    if (j.overshot > 0) {
+                    System.out.println(j.overshoot);
+                    for (int n : j.usedRounds) {
+                        System.out.print(n);
+                    }
+                    System.out.println(" ");
+                    System.out.println(" ");
+                    
+                    /* int redundantRound;
+                    if (j.overshoot > 0) {
                         redundantRound = redundantRound(j, pointsPerRound);
                         if (redundantRound == -1) {
                             continue;
@@ -57,18 +61,19 @@ public class A3_Spielpunkte {
                     } else {
                         continue;
                     }
-
+                    */
+                    /* 
                     System.out.println("current round: " + round);
                     System.out.print("usedRounds: ");
                     for (int n : j.usedRounds) {
                         System.out.print(n + " ");
                     }
                     System.out.println(" ");
-                    System.out.println("overshot: " + j.overshot);
+                    System.out.println("overshoot: " + j.overshoot);
                     System.out.println("redundant round: " + redundantRound);
                     System.out.println(" ");
                     System.out.println(" ");
-
+                    */
                     /* 
                  Ausgeben werden müssen ( jeweils Zusammen ) ; 
                 Runde, bereits gewonnene Runden, runden die in Kombination noch gewonnen werden können
@@ -141,7 +146,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
             usedRounds.add(round);
             round += 1;
-            reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
+            reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
             usedRounds.remove(usedRounds.size()-1 );
             if (round < pointsPerRound.length ) {
                 reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
@@ -167,7 +172,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
         int redundantRound = -1;
         for (int j = 0; j < reachesWinPoints.usedRounds.size(); j++){
             // this can only happen once if the dp functions as should, except when rounds have the same Pointvalue !!
-            if (reachesWinPoints.overshot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
+            if (reachesWinPoints.overshoot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
                 redundantRound = reachesWinPoints.usedRounds.get(j);
             }
         }
@@ -175,7 +180,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
     
 
-    private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints, int sumOfWonRounds){
+    private static int overshoot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints, int sumOfWonRounds){
         int sum = sumOfWonRounds;
         for (int round : usedRounds){
             sum += pointsPerRound[round];
