@@ -83,6 +83,22 @@ public class A3_Spielpunkte {
     }
 }
 
+private static HashSet<int[]> intToBitArrays(int digits){
+        HashSet<int[]> BitArrays = new HashSet<>();
+        for (int i = 0; i < Math.pow(2, digits) ; i++){
+            int num = i; 
+            int[] bitArray = new int[digits];
+
+            for (int j = 0; j < digits; j++){
+                bitArray[j] = num % 2;
+                num = (num + 1) / 2; 
+                BitArrays.add(bitArray);
+            }
+    
+            }
+        return BitArrays;
+    } 
+
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
             Boolean[] playthrough = new Boolean[rounds];
 
@@ -101,22 +117,6 @@ public class A3_Spielpunkte {
             }    
         return playthrough; 
     }
-      
-    private static HashSet<int[]> intToBitArrays(int digits){
-        HashSet<int[]> BitArrays = new HashSet<>();
-        for (int i = 0; i < Math.pow(2, digits) ; i++){
-            int num = i; 
-            int[] bitArray = new int[digits];
-
-            for (int j = 0; j < digits; j++){
-                bitArray[j] = num % 2;
-                num = (num + 1) / 2; 
-                BitArrays.add(bitArray);
-            }
-    
-            }
-        return BitArrays;
-    } 
 
     private static int sumOfWonRounds(Boolean[] playthrough, int[] pointsPerRound){
         int sumOfWonRounds = 0; 
