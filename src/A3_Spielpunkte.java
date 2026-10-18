@@ -35,7 +35,7 @@ public class A3_Spielpunkte {
 
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
-            
+
             // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
             ArrayList<Integer> EmptyUsedRounds = new ArrayList<>();
             reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, EmptyUsedRounds, pointsPerRound, winPoints)); 
@@ -135,23 +135,24 @@ private static HashSet<int[]> intToBitArrays(int digits){
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int round, ArrayList<Integer> EmptyUsedRounds , int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
         ArrayList<Integer> usedRounds = new ArrayList<>(EmptyUsedRounds);
-            
-        if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
-            usedRounds.add(round);
-            round += 1;
-            reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
+        
+        round += 1;
+        if (round < pointsPerRound.length) {
+            if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
+                usedRounds.add(round);
+                reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
                 if (round < pointsPerRound.length){
                     usedRounds.remove(usedRounds.size()-1);
                     reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, usedRounds , pointsPerRound, winPoints));
                 }
-        } else {
-            usedRounds.add(round);
-            round += 1; 
-            if (round < pointsPerRound.length){
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round-1], round, usedRounds, pointsPerRound, winPoints));
+            } else {
+                usedRounds.add(round);
+                if (round < pointsPerRound.length){
+                    reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round-1], round, usedRounds, pointsPerRound, winPoints));
+                }
+        
             }
         }
-        
         return reachesWinPoints; 
     }
 
