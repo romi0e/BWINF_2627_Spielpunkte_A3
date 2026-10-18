@@ -45,7 +45,8 @@ public class A3_Spielpunkte {
             
             for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
-                    System.out.println(j.overshoot);
+                    System.out.println("round: " + round);
+                    System.out.println("overshoot: " + j.overshoot);
                     for (int n : j.usedRounds) {
                         System.out.print(n);
                     }

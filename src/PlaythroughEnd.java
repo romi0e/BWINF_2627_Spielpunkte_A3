@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 
 public class PlaythroughEnd {
-    int overshot;
+    int overshoot;
     ArrayList<Integer> usedRounds;
     
-    public PlaythroughEnd(int overshot, ArrayList<Integer> usedRounds){
-        this.overshot = overshot;
+    public PlaythroughEnd(int overshoot, ArrayList<Integer> usedRounds){
+        this.overshoot = overshoot;
         this.usedRounds = usedRounds;
     }
 
