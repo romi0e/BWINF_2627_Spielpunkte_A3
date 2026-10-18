@@ -79,6 +79,11 @@ public class A3_Spielpunkte {
 
 private static HashSet<int[]> intToBitArrays(int digits){
         HashSet<int[]> BitArrays = new HashSet<>();
+        
+        if ( digits == 0) {
+            BitArrays.add(new int[0]);
+        }
+
         for (int i = 0; i < Math.pow(2, digits) ; i++){
             int num = i; 
             int[] bitArray = new int[digits];
@@ -132,12 +137,12 @@ private static HashSet<int[]> intToBitArrays(int digits){
             usedRounds.add(round);
             reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, staticSumOfWonRounds), new ArrayList<>(usedRounds)));
             usedRounds.remove(usedRounds.size()-1 );
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round + 1, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, staticSumOfWonRounds, round + 1, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
         } else {
             // diese Runde überspringen und einmal behalten
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round + 1,new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, staticSumOfWonRounds, round + 1,new ArrayList<>(usedRounds), pointsPerRound, winPoints));
             usedRounds.add(round);
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], sumOfWonRounds, round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], staticSumOfWonRounds, round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
         }
         return reachesWinPoints; 
     }
