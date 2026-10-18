@@ -38,7 +38,9 @@ public class A3_Spielpunkte {
 
             // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
             ArrayList<Integer> EmptyUsedRounds = new ArrayList<>();
-            reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, EmptyUsedRounds, pointsPerRound, winPoints)); 
+            // if (round < pointsPerRound.length - 2) {
+                reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, EmptyUsedRounds, pointsPerRound, winPoints));
+            // }
         }
             // testausgabe von Ergebnissen 
             // immernoch diverse Probleme mit der Berechnung 
@@ -135,17 +137,20 @@ private static HashSet<int[]> intToBitArrays(int digits){
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int round, ArrayList<Integer> EmptyUsedRounds , int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
         ArrayList<Integer> usedRounds = new ArrayList<>(EmptyUsedRounds);
-        
-        round += 1;
-        if (round < pointsPerRound.length) {
-            if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
-                usedRounds.add(round);
-                reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
-                usedRounds.remove(usedRounds.size()-1);
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, usedRounds , pointsPerRound, winPoints));
-            } else {
-                usedRounds.add(round);
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round, usedRounds, pointsPerRound, winPoints));
+
+        if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
+            usedRounds.add(round);
+            round += 1;
+            reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
+            usedRounds.remove(usedRounds.size()-1 );
+            if (round < pointsPerRound.length ) {
+                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
+            }
+        } else {
+            usedRounds.add(round);
+            round += 1;
+            if (round < pointsPerRound.length ) {
+                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round-1], round, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
             }
         }
         return reachesWinPoints; 
