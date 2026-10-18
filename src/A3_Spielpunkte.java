@@ -32,26 +32,34 @@ public class A3_Spielpunkte {
 
         // Für jede Runde alle möglichen Stände, die die Runde haben kann berechnen + Summe aus dem möglichen Verlauf
         for (int[] bitArray : bitArrays){
-
+            // playthroughstates müssen nacher mit den Playthroughends verbunden ausgegeben werden(also eigentlich im innenren Loop)
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
             // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
                 reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
-        }
-            // testausgabe von Ergebnissen 
-            // immernoch diverse Probleme mit der Berechnung 
-            // Von den gespeicherten verlaufen, die überflüssige Runde berechnen und die Lösung pro Runde ausgeben
-            
-            for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
+
+                // testing 
+                for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
                     System.out.println("round: " + round);
+                    System.out.println("playthroughstate:");
+                    for (Boolean z : playthrough) {
+                        System.out.print(z + " ");
+                    }
+                    System.out.println("");
                     System.out.println("overshoot: " + j.overshoot);
                     for (int n : j.usedRounds) {
                         System.out.print(n + " ");
                     }
                     System.out.println(" ");
                     System.out.println(" ");
+        }
+            // testausgabe von Ergebnissen 
+            // immernoch diverse Probleme mit der Berechnung 
+            // Von den gespeicherten verlaufen, die überflüssige Runde berechnen und die Lösung pro Runde ausgeben
+            
+            
                     
                     /* int redundantRound;
                     if (j.overshoot > 0) {
@@ -118,9 +126,6 @@ private static HashSet<int[]> intToBitArrays(int digits){
                 }
             }
             for (int i = rounds-1; i >= bitArray.length; i--){
-                if ( bitArray.length == 0 ) {
-                    i+=1;
-                }
                 playthrough[i] = null;
             }    
         return playthrough; 
@@ -149,6 +154,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
             return reachesWinPoints;
         }
 
+        // schatzie soll eigentlich alle kombinationen vom geradigen stand aus zu WinPoints zu kommen ausgeben, tut schatzie aber nicht 
         if (sumOfWonRounds + pointsPerRound[nextRound] >= winPoints) {
             usedRounds.add(nextRound);
             reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
