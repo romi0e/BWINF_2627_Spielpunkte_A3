@@ -93,7 +93,7 @@ public class A3_Spielpunkte {
                     playthrough[i] = false;
                 }
             }
-            for (int i = bitArray.length-1; i < rounds; i++){
+            for (int i = rounds-1; i >= bitArray.length; i--){
                 if ( bitArray.length == 0 ) {
                     i+=1;
                 }
