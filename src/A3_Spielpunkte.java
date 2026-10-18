@@ -146,23 +146,17 @@ private static HashSet<int[]> intToBitArrays(int digits){
 
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
             usedRounds.add(round);
-            round += 1;
             reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
             usedRounds.remove(usedRounds.size()-1 );
-            if (round < pointsPerRound.length ) {
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
+            if ((round + 1) < pointsPerRound.length ) {
+                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round + 1, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
             }
         } else {
-            // diese Runde überspringen
-            round += 1;
-            if (round < pointsPerRound.length ) {
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
-            }
-            // diese Runde behalten
-            usedRounds.add(round);
-            round += 1;
-            if (round < pointsPerRound.length ) {
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round-1], round, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+            // diese Runde überspringen und einmal behalten
+            if ((round + 1) < pointsPerRound.length ) {
+                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+                usedRounds.add(round);
+                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
             }
         }
         return reachesWinPoints; 
