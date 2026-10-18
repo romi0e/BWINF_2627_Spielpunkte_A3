@@ -149,15 +149,15 @@ private static HashSet<int[]> intToBitArrays(int digits){
             return reachesWinPoints;
         }
 
-        if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
-            usedRounds.add(round);
+        if (sumOfWonRounds + pointsPerRound[nextRound] >= winPoints) {
+            usedRounds.add(nextRound);
             reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
             usedRounds.remove(usedRounds.size()-1 );
             reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, nextRound, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
         } else {
             // diese Runde überspringen und einmal behalten
             reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, nextRound, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
-            usedRounds.add(round);
+            usedRounds.add(nextRound);
             reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], nextRound, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
         }
         return reachesWinPoints; 
