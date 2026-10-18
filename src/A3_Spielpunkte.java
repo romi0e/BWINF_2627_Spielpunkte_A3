@@ -123,8 +123,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
         for (int i = 0; i < pointsPerRound.length; i++){
             if (playthrough.length == 0) {
                 continue;
-            }
-            if (playthrough[i] == null || playthrough[i] == false){
+            } else if (playthrough[i] == null || playthrough[i] == false){
                 continue;
             } else if (playthrough[i] == true){
                 sumOfWonRounds += pointsPerRound[i];
