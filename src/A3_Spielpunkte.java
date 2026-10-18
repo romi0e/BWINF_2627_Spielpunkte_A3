@@ -48,7 +48,7 @@ public class A3_Spielpunkte {
                     System.out.println("round: " + round);
                     System.out.println("overshoot: " + j.overshoot);
                     for (int n : j.usedRounds) {
-                        System.out.print(n);
+                        System.out.print(n + " ");
                     }
                     System.out.println(" ");
                     System.out.println(" ");
@@ -144,20 +144,21 @@ private static HashSet<int[]> intToBitArrays(int digits){
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
         ArrayList<Integer> usedRounds = new ArrayList<>(EmptyUsedRounds);
 
+        int nextRound = round + 1;
+        if(nextRound >= pointsPerRound.length){
+            return reachesWinPoints;
+        }
+
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
             usedRounds.add(round);
             reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
             usedRounds.remove(usedRounds.size()-1 );
-            if ((round + 1) < pointsPerRound.length ) {
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round + 1, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
-            }
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, nextRound, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
         } else {
             // diese Runde überspringen und einmal behalten
-            if ((round + 1) < pointsPerRound.length ) {
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
-                usedRounds.add(round);
-                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
-            }
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, nextRound, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+            usedRounds.add(round);
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], nextRound, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
         }
         return reachesWinPoints; 
     }
