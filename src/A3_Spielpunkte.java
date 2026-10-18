@@ -147,6 +147,12 @@ private static HashSet<int[]> intToBitArrays(int digits){
                 reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
             }
         } else {
+            // diese Runde überspringen
+            round += 1;
+            if (round < pointsPerRound.length ) {
+                reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+            }
+            // diese Runde behalten
             usedRounds.add(round);
             round += 1;
             if (round < pointsPerRound.length ) {
@@ -170,13 +176,11 @@ private static HashSet<int[]> intToBitArrays(int digits){
     
 
     private static int overshot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints, int sumOfWonRounds){
-        int overshot = 0;
         int sum = sumOfWonRounds;
         for (int round : usedRounds){
             sum += pointsPerRound[round];
         }
-        overshot = sum - winPoints;
-        return overshot; 
+        return sum - winPoints; 
     }
 
 }
