@@ -13,6 +13,7 @@ public class A3_Spielpunkte {
     //}
 
     //String filepath = args[0];
+
     String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\Java Projekte\\Java BWINF übung\\BWINF_45\\A3_Spielpunkte_1\\Example_Files_BWINF\\punkte00.txt";
     String[] gameData = new FileReader().AllLinesToString(filepath);
     
@@ -28,19 +29,17 @@ public class A3_Spielpunkte {
     // main program:
 
     ArrayList<ArrayList<PlaythroughEnd>> reachesWinPoints = new ArrayList<>();
-    for (int round = 0; round < rounds; round++){
+    for (int round = 0; round < rounds; round ++) {
+        
         HashSet<int[]> bitArrays = intToBitArrays(round);
-
         for (int[] bitArray : bitArrays){
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
-            // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
-                // reachesWinPoints.add(pointsToWinDPtm(0, -1, new ArrayList<>(), pointsPerRound, winPoints));
-                reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
+            reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
 
                 // testing 
-                for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
+            for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
                     System.out.println("round: " + round);
                     System.out.println("playthroughstate:");
@@ -49,21 +48,20 @@ public class A3_Spielpunkte {
                     }
                     System.out.println("");
                     System.out.println("overshoot: " + j.overshoot);
-                    for (int n : j.usedRounds) {
-                        System.out.print(n + " ");
+                        for (int n : j.usedRounds) {
+                            System.out.print(n + " ");
+                        }
+                    System.out.println(" ");
+                    System.out.println(" ");
                     }
-                    System.out.println(" ");
-                    System.out.println(" ");
-        }
                     
-                    /* int redundantRound;
-                    if (j.overshoot > 0) {
-                        redundantRound = redundantRound(j, pointsPerRound);
+                    /* 
+                    int redundantRound = redundantRound(j, pointsPerRound);
                         if (redundantRound == -1) {
                             continue;
                         }
                     } else {
-                        continue;
+                        // Ausgabe
                     }
                    
                  Ausgeben werden müssen ( jeweils Zusammen ) ; 
@@ -136,7 +134,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
             usedRounds.add(round);
             reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, staticSumOfWonRounds), new ArrayList<>(usedRounds)));
-            usedRounds.remove(usedRounds.size()-1 );
+            usedRounds.remove(usedRounds.size()-1);
             reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, staticSumOfWonRounds, round + 1, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
         } else {
             // diese Runde überspringen und einmal behalten
