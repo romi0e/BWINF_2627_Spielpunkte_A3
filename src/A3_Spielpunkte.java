@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 
 
 public class A3_Spielpunkte {
@@ -27,7 +28,7 @@ public class A3_Spielpunkte {
 
     ArrayList<ArrayList<PlaythroughEnd>> reachesWinPoints = new ArrayList<>();
     for (int round = 0; round < rounds; round++){
-        ArrayList<int[]> bitArrays = intToBitArrays(round);
+        HashSet<int[]> bitArrays = intToBitArrays(round);
 
         // Für jede Runde alle möglichen Stände, die die Runde haben kann berechnen + Summe aus dem möglichen Verlauf
         for (int[] bitArray : bitArrays){
@@ -45,6 +46,7 @@ public class A3_Spielpunkte {
             // testausgabe von Ergebnissen 
             // immernoch diverse Probleme mit der Berechnung 
             // Von den gespeicherten verlaufen, die überflüssige Runde berechnen und die Lösung pro Runde ausgeben
+            
             for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
                 for (PlaythroughEnd j : i) {
                     int redundantRound;
@@ -103,15 +105,15 @@ public class A3_Spielpunkte {
         return playthrough; 
     }
       
-    private static ArrayList<int[]> intToBitArrays(int digits){
-        ArrayList<int[]> BitArrays = new ArrayList<>();
-        for (int i = 0; i < 2 ; i++){
-            int num = i + 1; 
+    private static HashSet<int[]> intToBitArrays(int digits){
+        HashSet<int[]> BitArrays = new HashSet<>();
+        for (int i = 0; i < Math.pow(2, digits) ; i++){
+            int num = i; 
             int[] bitArray = new int[digits];
 
             for (int j = 0; j < digits; j++){
                 bitArray[j] = num % 2;
-                num = num / 2; 
+                num = (num + 1) / 2; 
                 BitArrays.add(bitArray);
             }
     
@@ -137,11 +139,10 @@ public class A3_Spielpunkte {
     private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int round, ArrayList<Integer> EmptyUsedRounds , int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
         ArrayList<Integer> usedRounds = new ArrayList<>(EmptyUsedRounds);
-        round += 1;
-        if (round < pointsPerRound.length) {
             
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints){
             usedRounds.add(round);
+            round += 1;
             reachesWinPoints.add(new PlaythroughEnd(overshot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
                 if (round < pointsPerRound.length){
                     usedRounds.remove(usedRounds.size()-1);
@@ -149,11 +150,12 @@ public class A3_Spielpunkte {
                 }
         } else {
             usedRounds.add(round);
+            round += 1; 
             if (round < pointsPerRound.length){
                 reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round-1], round, usedRounds, pointsPerRound, winPoints));
             }
-            }
         }
+        
         return reachesWinPoints; 
     }
 
