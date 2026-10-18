@@ -32,10 +32,7 @@ public class A3_Spielpunkte {
 
         // Für jede Runde alle möglichen Stände, die die Runde haben kann berechnen + Summe aus dem möglichen Verlauf
         for (int[] bitArray : bitArrays){
-            for (int i : bitArray) {
-                System.out.print(i);
-            }
-            System.out.println(" ");
+
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
             
