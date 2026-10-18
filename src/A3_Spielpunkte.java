@@ -21,7 +21,7 @@ public class A3_Spielpunkte {
 
     int rounds = Integer.parseInt(gameData[0]);
     int[] pointsPerRound = new int[rounds];
-    for (int i=1; i <= rounds; i++) {
+    for (int i = 1; i <= rounds; i++) {
         pointsPerRound[i - 1] = Integer.parseInt(gameData[i]);
     }
     int winPoints = Integer.parseInt(gameData[gameData.length - 1]);
