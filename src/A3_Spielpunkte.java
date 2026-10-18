@@ -98,14 +98,14 @@ private static HashSet<int[]> intToBitArrays(int digits){
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
             Boolean[] playthrough = new Boolean[rounds];
 
-            for (int i = 0; i < bitArray.length; i++){
-                if (bitArray[i] == 1){
+            for (int i = 0; i < bitArray.length; i++) {
+                if (bitArray[i] == 1) {
                     playthrough[i] = true;
-                } else if (bitArray[i] == 0){
+                } else if (bitArray[i] == 0) {
                     playthrough[i] = false;
                 }
             }
-            for (int i = rounds-1; i >= bitArray.length; i--){
+            for (int i = rounds-1; i >= bitArray.length; i--) {
                 playthrough[i] = null;
             }    
         return playthrough; 
