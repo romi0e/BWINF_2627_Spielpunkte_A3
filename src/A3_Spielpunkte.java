@@ -124,9 +124,9 @@ private static HashSet<int[]> intToBitArrays(int digits){
             if (playthrough.length == 0) {
                 continue;
             }
-            if (playthrough[i] == null){
+            if (playthrough[i] == null || playthrough[i] == false){
                 continue;
-            } else if (playthrough[i]){
+            } else if (playthrough[i] == true){
                 sumOfWonRounds += pointsPerRound[i];
             }
         }
