@@ -1,8 +1,9 @@
-# A3_Spielpunkte 
-
-(1. Draft, nicht fertig obv)
+# A3_Spielpunkte
 
 ## Project Description 
+
+A3_Spielpunkte is a contribution to the BWINF 2026/2027 round 1 task 3, with
+corresponding name.
 
 ## Directory Structure
 
