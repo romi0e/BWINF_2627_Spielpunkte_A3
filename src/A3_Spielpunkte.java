@@ -39,39 +39,38 @@ public class A3_Spielpunkte {
             ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
             reachesWinPoints.add(reachesWinPointsThisRound);
 
-                // testing 
-          
-                for (PlaythroughEnd j : reachesWinPointsThisRound) {
-                    System.out.println("round: " + round);
-                    System.out.println("playthroughstate:");
-                    for (Boolean z : playthrough) {
-                        System.out.print(z + " ");
-                    }
-                    System.out.println("");
-                    System.out.println("overshoot: " + j.overshoot);
+            for (PlaythroughEnd j : reachesWinPointsThisRound) {
+
+                int redundantRound = redundantRound(j, pointsPerRound);
+                    if (redundantRound == -1) {
+                        continue;
+                    } else {
+                        System.out.println("round: " + round);
+                        System.out.println("playthroughstate:");
+                        for (Boolean z : playthrough) {
+                            System.out.print(z + " ");
+                        }
+                        System.out.println("");
+                        System.out.println("overshoot: " + j.overshoot);
                         for (int n : j.usedRounds) {
                             System.out.print(n + " ");
                         }
-                    System.out.println(" ");
-                    System.out.println(" ");
-                    }
-                    
-                    /* 
-                    int redundantRound = redundantRound(j, pointsPerRound);
-                        if (redundantRound == -1) {
-                            continue;
+                        System.out.println(" ");
+                        System.out.println("Round that will unnecessary at this point in the game: " + redundantRound );
+                        System.out.println(" ");
+                        System.out.println(" ");
                         }
-                    } else {
-                        // Ausgabe
-                    }
+                        
+                    
+        
                    
-                 Ausgeben werden müssen ( jeweils Zusammen ) ; 
+                /*  Ausgeben werden müssen ( jeweils Zusammen ) ; 
                 Runde, bereits gewonnene Runden(playthroughstate), runden die in Kombination noch gewonnen werden können(used rounds)
                 um WinPoints zu erreichen, Runde die dabei unnötig gewesen wäre (chronologisch) 
                 Das braucht: momentane Runde, momentanes Playthrough Bool-Array, usedRounds des Playthrough ends und die zugehörige
                 redundant round 
                 */ 
-            
+            }
         }
     }
 }
@@ -153,6 +152,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
             // this can only happen once if the dp functions as should, except when rounds have the same Pointvalue !!
             if (reachesWinPoints.overshoot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
                 redundantRound = reachesWinPoints.usedRounds.get(j);
+                break;
             }
         }
         return redundantRound;
