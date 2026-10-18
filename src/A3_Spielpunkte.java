@@ -37,7 +37,7 @@ public class A3_Spielpunkte {
 
             // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
                 // reachesWinPoints.add(pointsToWinDPtm(0, -1, new ArrayList<>(), pointsPerRound, winPoints));
-                reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
+                reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
 
                 // testing 
                 for(ArrayList<PlaythroughEnd> i : reachesWinPoints){
@@ -79,6 +79,7 @@ public class A3_Spielpunkte {
 
 private static HashSet<int[]> intToBitArrays(int digits){
         HashSet<int[]> BitArrays = new HashSet<>();
+        BitArrays.add(new int[0]);
         for (int i = 0; i < Math.pow(2, digits) ; i++){
             int num = i; 
             int[] bitArray = new int[digits];
@@ -88,7 +89,6 @@ private static HashSet<int[]> intToBitArrays(int digits){
                 num = (num + 1) / 2; 
                 BitArrays.add(bitArray);
             }
-    
             }
         return BitArrays;
     } 
@@ -121,7 +121,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
         return sumOfWonRounds; 
     }
 
-    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int round, ArrayList<Integer> EmptyUsedRounds , int[] pointsPerRound,int winPoints){
+    private static ArrayList<PlaythroughEnd> pointsToWinDPtm(int sumOfWonRounds, int staticSumOfWonRounds, int round, ArrayList<Integer> EmptyUsedRounds , int[] pointsPerRound,int winPoints){
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
         ArrayList<Integer> usedRounds = new ArrayList<>(EmptyUsedRounds);
 
@@ -131,14 +131,14 @@ private static HashSet<int[]> intToBitArrays(int digits){
         // schatzie soll eigentlich alle kombinationen vom geradigen stand aus zu WinPoints zu kommen ausgeben, tut schatzie aber nicht 
         if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
             usedRounds.add(round);
-            reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, sumOfWonRounds), new ArrayList<>(usedRounds)));
+            reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, staticSumOfWonRounds), new ArrayList<>(usedRounds)));
             usedRounds.remove(usedRounds.size()-1 );
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round + 1, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round + 1, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
         } else {
             // diese Runde überspringen und einmal behalten
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round + 1,new ArrayList<>(usedRounds), pointsPerRound, winPoints));
             usedRounds.add(round);
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], sumOfWonRounds, round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
         }
         return reachesWinPoints; 
     }
@@ -157,11 +157,13 @@ private static HashSet<int[]> intToBitArrays(int digits){
     
 
     private static int overshoot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints, int sumOfWonRounds){
+        int overshoot;
         int sum = sumOfWonRounds;
         for (int round : usedRounds){
             sum += pointsPerRound[round];
         }
-        return sum - winPoints; 
+        overshoot = sum - winPoints;
+        return overshoot; 
     }
 
 }
