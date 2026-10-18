@@ -17,6 +17,7 @@ public class A3_Spielpunkte {
     String[] gameData = new FileReader().AllLinesToString(filepath);
     
     // Eingelesene Werte in richtige Datenformate bringen
+
     int rounds = Integer.parseInt(gameData[0]);
     int[] pointsPerRound = new int[rounds];
     for (int i=1; i <= rounds; i++) {
@@ -30,13 +31,12 @@ public class A3_Spielpunkte {
     for (int round = 0; round < rounds; round++){
         HashSet<int[]> bitArrays = intToBitArrays(round);
 
-        // Für jede Runde alle möglichen Stände, die die Runde haben kann berechnen + Summe aus dem möglichen Verlauf
         for (int[] bitArray : bitArrays){
-            // playthroughstates müssen nacher mit den Playthroughends verbunden ausgegeben werden(also eigentlich im innenren Loop)
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
             // für den geradigen Verlauf die möglichen Enden berechnen, die auf winPoints kommen
+                // reachesWinPoints.add(pointsToWinDPtm(0, -1, new ArrayList<>(), pointsPerRound, winPoints));
                 reachesWinPoints.add(pointsToWinDPtm(sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
 
                 // testing 
@@ -55,11 +55,6 @@ public class A3_Spielpunkte {
                     System.out.println(" ");
                     System.out.println(" ");
         }
-            // testausgabe von Ergebnissen 
-            // immernoch diverse Probleme mit der Berechnung 
-            // Von den gespeicherten verlaufen, die überflüssige Runde berechnen und die Lösung pro Runde ausgeben
-            
-            
                     
                     /* int redundantRound;
                     if (j.overshoot > 0) {
@@ -70,31 +65,14 @@ public class A3_Spielpunkte {
                     } else {
                         continue;
                     }
-                    */
-                    /* 
-                    System.out.println("current round: " + round);
-                    System.out.print("usedRounds: ");
-                    for (int n : j.usedRounds) {
-                        System.out.print(n + " ");
-                    }
-                    System.out.println(" ");
-                    System.out.println("overshoot: " + j.overshoot);
-                    System.out.println("redundant round: " + redundantRound);
-                    System.out.println(" ");
-                    System.out.println(" ");
-                    */
-                    /* 
+                   
                  Ausgeben werden müssen ( jeweils Zusammen ) ; 
-                Runde, bereits gewonnene Runden, runden die in Kombination noch gewonnen werden können
+                Runde, bereits gewonnene Runden(playthroughstate), runden die in Kombination noch gewonnen werden können(used rounds)
                 um WinPoints zu erreichen, Runde die dabei unnötig gewesen wäre (chronologisch) 
-                
                 Das braucht: momentane Runde, momentanes Playthrough Bool-Array, usedRounds des Playthrough ends und die zugehörige
                 redundant round 
-            
-                } */ 
+                */ 
             }
-            
-     
         }
     }
 }
@@ -162,7 +140,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
             // diese Runde überspringen und einmal behalten
             reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, nextRound, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
             usedRounds.add(nextRound);
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], nextRound, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
+            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[nextRound], nextRound, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
         }
         return reachesWinPoints; 
     }
