@@ -79,7 +79,6 @@ public class A3_Spielpunkte {
 
 private static HashSet<int[]> intToBitArrays(int digits){
         HashSet<int[]> BitArrays = new HashSet<>();
-        BitArrays.add(new int[0]);
         for (int i = 0; i < Math.pow(2, digits) ; i++){
             int num = i; 
             int[] bitArray = new int[digits];
