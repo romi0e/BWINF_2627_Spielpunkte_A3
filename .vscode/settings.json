@@ -11,6 +11,7 @@
         "outputlog",
         "playthrough",
         "playthroughstate",
-        "romi"
+        "romi",
+        "Winpoints"
     ]
 }
