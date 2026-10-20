@@ -3,9 +3,9 @@ import java.util.ArrayList;
 public class OutputLog {
     
     int currentRound; 
-    ArrayList<String> playthroughstate; 
-    ArrayList<Integer> usedRounds; 
-    ArrayList<Integer> pointsPerRound;
+    ArrayList<String> playthroughstate = new ArrayList<>();
+    ArrayList<Integer> usedRounds = new ArrayList<>(); 
+    ArrayList<Integer> pointsPerRound = new ArrayList<>();
     int redundantRound; 
 
 
@@ -13,12 +13,12 @@ public class OutputLog {
         this.currentRound = currentRound;
         this. redundantRound = redundantRound;
         for (int i = 0; i < playthroughstate.length; i++) {
-            if ( playthroughstate[i] == true ) {
+            if ( playthroughstate[i] == null ) {
+                this.playthroughstate.add(" not yet decided.");
+            } else if ( playthroughstate[i] == true ) {
                 this.playthroughstate.add("won.");
             } else if ( playthroughstate[i] == false ) {
                 this.playthroughstate.add("lost.");
-            } else {
-                this.playthroughstate.add(" not yet decided.");
             }
         }
         for (int i = 0; i < pointsPerRound.length; i++) {
@@ -39,5 +39,7 @@ public class OutputLog {
             System.out.println(usedRounds.get(i) + " with " + pointsPerRound.get(i) + " points,");
         }
         System.out.println( " with this order of won rounds, round " + redundantRound + " was redundant for the actual win.");
+        System.out.println(" ");
+        System.out.println(" ");
     }
 }
