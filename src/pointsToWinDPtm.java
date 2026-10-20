@@ -2,6 +2,7 @@ import java.util.ArrayList;
 
 public class PointsToWinDPtm {
 
+    ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
     int sumOfWonRounds;
     int startRound;
@@ -29,9 +30,9 @@ public class PointsToWinDPtm {
             reachesWinPoints.addAll(DP(currentRound + 1, reachedSum + pointsPerRound.get(currentRound), new ArrayList<>(usedRounds)));
         } else if (reachedSum + pointsPerRound.get(currentRound) >= winPoints) {
             reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
-            usedRounds.remove(usedRounds.size()-1);
-            reachesWinPoints.addAll(DP(currentRound + 1, reachedSum, new ArrayList<>(usedRounds)));
         }
+        usedRounds.remove(usedRounds.size()-1);
+        reachesWinPoints.addAll(DP(currentRound + 1, reachedSum, new ArrayList<>(usedRounds)));
     
         return reachesWinPoints;
     }
