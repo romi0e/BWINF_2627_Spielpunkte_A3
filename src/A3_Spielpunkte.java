@@ -36,7 +36,8 @@ public class A3_Spielpunkte {
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
-            ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(pointsToWinDPtm(sumOfWonRounds, sumOfWonRounds, round, new ArrayList<>() , pointsPerRound, winPoints));
+
+            ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>();
             reachesWinPoints.add(reachesWinPointsThisRound);
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
@@ -105,7 +106,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
                     playthrough[i] = false;
                 }
             }
-            for (int i = rounds-1; i >= bitArray.length; i--) {
+            for (int i = bitArray.length - 1; i <= rounds; i++) {
                 playthrough[i] = null;
             }    
         return playthrough; 
