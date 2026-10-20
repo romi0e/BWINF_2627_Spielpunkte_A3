@@ -28,6 +28,7 @@ public class A3_Spielpunkte {
 
     // main program:
 
+    ArrayList<OutputLog> outputs = new ArrayList<>();
     ArrayList<ArrayList<PlaythroughEnd>> reachesWinPoints = new ArrayList<>();
     for (int round = 0; round < rounds; round ++) {
         
@@ -41,40 +42,18 @@ public class A3_Spielpunkte {
             reachesWinPoints.add(reachesWinPointsThisRound);
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
+                // redundant runde
+                
+                outputs.add(new OutputLog(round, playthrough, j.usedRounds, 0, pointsPerRound));
+            }
+            // ololol denk dran, dass die Aufgabe noch einen 2. Teil hatte : alle usedRounds pro .txt file daraufprüfen, ob die gleiche 
+                // Runde redundant ist und ob das auch der Fall ist, wenn regulär gewonnen ist ??
 
-                //int redundantRound = redundantRound(j, pointsPerRound);
-                  //  if (redundantRound == -1) {
-                    //    continue;
-                   // } else {
-                        System.out.println("round: " + round);
-                        System.out.println("playthroughstate:");
-                        for (Boolean z : playthrough) {
-                            System.out.print(z + " ");
-                        }
-                        System.out.println("");
-                        System.out.println("overshoot: " + j.overshoot);
-                        for (int n : j.usedRounds) {
-                            System.out.print(n + " ");
-                        }
-                        System.out.println(" ");
-                        // System.out.println("Round that will unnecessary at this point in the game: " + redundantRound );
-                        System.out.println(" ");
-                        System.out.println(" ");
-                        }
-                        
-                    
-        
-                   
-                /*  Ausgeben werden müssen ( jeweils Zusammen ) ; 
-                Runde, bereits gewonnene Runden(playthroughstate), runden die in Kombination noch gewonnen werden können(used rounds)
-                um WinPoints zu erreichen, Runde die dabei unnötig gewesen wäre (chronologisch) 
-                Das braucht: momentane Runde, momentanes Playthrough Bool-Array, usedRounds des Playthrough ends und die zugehörige
-                redundant round 
-                */ 
+            // Ausgabe: 
 
-                // ololol denk dran, dass die Aufgabe noch einen 2. Teil hatte : alle usedRounds pro .txt file daraufprüfen, ob die gleiche 
-                // Runde redundant ist und ob das auch der Fall ist, wenn regulär gewonnen ist ?? 
-            //}
+            for ( OutputLog output : outputs ) {
+                output.printPlaythrough();
+            }
         }
     }
 }

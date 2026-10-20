@@ -21,7 +21,7 @@ public class PointsToWinDPtm {
     public ArrayList<PlaythroughEnd> DP (int currentRound, int reachedSum, ArrayList<Integer> usedRounds) {
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
 
-        if (currentRound == pointsPerRound.size()-1) {
+        if (currentRound >= pointsPerRound.size()) {
             return reachesWinPoints;
         }
 
