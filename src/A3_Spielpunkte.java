@@ -135,17 +135,6 @@ private static HashSet<int[]> intToBitArrays(int digits){
         }
         return redundantRound;
     }
-    
-
-    private static int overshoot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints, int sumOfWonRounds){
-        int overshoot;
-        int sum = sumOfWonRounds;
-        for (int round : usedRounds){
-            sum += pointsPerRound[round];
-        }
-        overshoot = sum - winPoints;
-        return overshoot; 
-    }
 
 }
 
