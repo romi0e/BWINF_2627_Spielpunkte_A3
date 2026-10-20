@@ -18,7 +18,7 @@ public class PointsToWinDPtm {
         
     }
 
-    public ArrayList<PlaythroughEnd> pointsToWinDPtm (int currentRound, int newSumOfWonRounds, ArrayList<Integer> usedRounds) {
+    public ArrayList<PlaythroughEnd> DP (int currentRound, int newSumOfWonRounds, ArrayList<Integer> usedRounds) {
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
 
         if (currentRound == pointsPerRound.size()-1) {
@@ -27,12 +27,11 @@ public class PointsToWinDPtm {
         
         usedRounds.add(currentRound);
         if (newSumOfWonRounds + pointsPerRound.get(currentRound) >= winPoints) {
-            reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), usedRounds));
+            reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
         }
-        reachesWinPoints.addAll(pointsToWinDPtm(currentRound + 1, newSumOfWonRounds + pointsPerRound.get(currentRound) , usedRounds));
+        reachesWinPoints.addAll(pointsToWinDPtm(currentRound + 1, newSumOfWonRounds + pointsPerRound.get(currentRound) , new ArrayList<>(usedRounds)));
         usedRounds.remove(usedRounds.size()-1);
-        reachesWinPoints.addAll(pointsToWinDPtm(currentRound + 1, newSumOfWonRounds, usedRounds));
-
+        reachesWinPoints.addAll(pointsToWinDPtm(currentRound + 1, newSumOfWonRounds, new ArrayList<>(usedRounds)));
 
         return reachesWinPoints;
     }
