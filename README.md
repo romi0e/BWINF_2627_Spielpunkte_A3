@@ -29,5 +29,5 @@ the `outputlog` class and returned in main.
 
 ## Authors
 
-1. Jonathan Salomo [@apfelholz](github.com/apfelholz)
-2. Ronja Johanna Ester [@romi0e](github.com/romi0e)
+1. Jonathan Salomo [@apfelholz](https://github.com/apfelholz)
+2. Ronja Johanna Ester [@romi0e](https://github.com/romi0e)
