@@ -24,7 +24,7 @@ public class PointsToWinDPtm {
         if (currentRound == pointsPerRound.size()-1) {
             return reachesWinPoints;
         }
-
+        
         usedRounds.add(currentRound);
         if (reachedSum + pointsPerRound.get(currentRound) < winPoints) {
             reachesWinPoints.addAll(DP(currentRound + 1, reachedSum + pointsPerRound.get(currentRound), new ArrayList<>(usedRounds)));
