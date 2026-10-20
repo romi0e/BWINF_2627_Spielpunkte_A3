@@ -106,15 +106,11 @@ private static HashSet<int[]> intToBitArrays(int digits){
                     playthrough[i] = false;
                 }
             }
-            if (bitArray.length == 0) {
-                for (int i = 0; i < playthrough.length; i++) {
-                  playthrough[i] = null; 
-                }
-            } else {
-                for (int i = bitArray.length - 1; i < rounds; i++) {
-                    playthrough[i] = null;
-                }
-            }    
+            
+            for (int i = rounds - 1; i > bitArray.length - 1; i--) {
+                playthrough[i] = null;
+            }
+         
         return playthrough; 
     }
 
