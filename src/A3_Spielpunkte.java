@@ -107,20 +107,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
         }
         return sumOfWonRounds; 
     }
-
-    private static int redundantRound(PlaythroughEnd reachesWinPoints, int[] pointsPerRound){
-        
-        int redundantRound = -1;
-        for (int j = 0; j < reachesWinPoints.usedRounds.size(); j++){
-            // this can only happen once if the dp functions as should, except when rounds have the same Pointvalue !!
-            if (reachesWinPoints.overshoot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
-                redundantRound = reachesWinPoints.usedRounds.get(j);
-                break;
-            }
-        }
-        return redundantRound;
-    }
-
+    
 }
 
 
