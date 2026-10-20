@@ -1,14 +1,25 @@
 import java.util.ArrayList;
 
-public class pointsToWinDPtm {
-    
-    ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
+public class PointsToWinDPtm {
+
     ArrayList<Integer> usedRounds = new ArrayList<>();
 
-    public pointsToWinDPtm() {
+    public PointsToWinDPtm () {
 
     }
 
+    public ArrayList<PlaythroughEnd> pointsToWinDPtm () {
+        ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
+
+
+        return reachesWinPoints;
+    }
+
+
+
+
+
+    /*
     public ArrayList<PlaythroughEnd> DPtm () {
 
         if(round >= pointsPerRound.length){
@@ -28,10 +39,10 @@ public class pointsToWinDPtm {
         }
         return reachesWinPoints; 
     }
-
+    
 
         return null;
     }
-
+    */
 
 }
