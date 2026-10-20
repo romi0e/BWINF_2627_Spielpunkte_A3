@@ -42,10 +42,10 @@ public class A3_Spielpunkte {
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
 
-                int redundantRound = redundantRound(j, pointsPerRound);
-                    if (redundantRound == -1) {
-                        continue;
-                    } else {
+                //int redundantRound = redundantRound(j, pointsPerRound);
+                  //  if (redundantRound == -1) {
+                    //    continue;
+                   // } else {
                         System.out.println("round: " + round);
                         System.out.println("playthroughstate:");
                         for (Boolean z : playthrough) {
@@ -57,7 +57,7 @@ public class A3_Spielpunkte {
                             System.out.print(n + " ");
                         }
                         System.out.println(" ");
-                        System.out.println("Round that will unnecessary at this point in the game: " + redundantRound );
+                        // System.out.println("Round that will unnecessary at this point in the game: " + redundantRound );
                         System.out.println(" ");
                         System.out.println(" ");
                         }
@@ -71,7 +71,7 @@ public class A3_Spielpunkte {
                 Das braucht: momentane Runde, momentanes Playthrough Bool-Array, usedRounds des Playthrough ends und die zugehörige
                 redundant round 
                 */ 
-            }
+            //}
         }
     }
 }
@@ -106,8 +106,14 @@ private static HashSet<int[]> intToBitArrays(int digits){
                     playthrough[i] = false;
                 }
             }
-            for (int i = bitArray.length - 1; i <= rounds; i++) {
-                playthrough[i] = null;
+            if (bitArray.length == 0) {
+                for (int i = 0; i < playthrough.length; i++) {
+                  playthrough[i] = null; 
+                }
+            } else {
+                for (int i = bitArray.length - 1; i < rounds; i++) {
+                    playthrough[i] = null;
+                }
             }    
         return playthrough; 
     }

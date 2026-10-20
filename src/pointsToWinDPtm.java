@@ -24,7 +24,7 @@ public class PointsToWinDPtm {
         if (currentRound == pointsPerRound.size()-1) {
             return reachesWinPoints;
         }
-        
+
         usedRounds.add(currentRound);
         if (newSumOfWonRounds + pointsPerRound.get(currentRound) >= winPoints) {
             reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
