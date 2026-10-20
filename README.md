@@ -7,9 +7,7 @@ corresponding name.
 
 The project runs through a specified Array of points given in each consecutive round
 of a gameshow and finds each possible state of the game where a round in the future
-would not contribute to the given win of a specific chronological order of won rounds.
-
-## Directory Structure
+would not contribute to the given win of a specific chronological order of won round.
 
 ## Input Format
 
@@ -18,7 +16,7 @@ structure:
 
 1. Line: Amount of rounds in the game.
 2. Line: Amount of points of each round if won.
-3. Line: Amount of points needed to win the game regardless of finished rounds.
+3. Line: Amount of points needed to win the game independent of current round.
 
 ## Output Format
 
@@ -33,4 +31,3 @@ the `outputlog` class and returned in main.
 
 1. Jonathan Salomo [@apfelholz](github.com/apfelholz)
 2. Ronja Johanna Ester [@romi0e](github.com/romi0e)
-
