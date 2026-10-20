@@ -3,9 +3,14 @@ import java.util.ArrayList;
 public class PointsToWinDPtm {
 
     ArrayList<Integer> usedRounds = new ArrayList<>();
+    ArrayList<Integer> pointsPerRound = new ArrayList<>();
+    int sumOfWonRounds;
+    int startRound;
 
-    public PointsToWinDPtm () {
-
+    public PointsToWinDPtm (int sumOfWonRounds, int startRound, int[] pointsPerRound) {
+        this.sumOfWonRounds = sumOfWonRounds;
+        this.startRound = startRound; 
+        
     }
 
     public ArrayList<PlaythroughEnd> pointsToWinDPtm () {
