@@ -18,58 +18,33 @@ public class PointsToWinDPtm {
         
     }
 
-    public ArrayList<PlaythroughEnd> pointsToWinDPtm (int startRound, int newSumOfWonRounds, ArrayList<Integer> usedRounds) {
+    public ArrayList<PlaythroughEnd> pointsToWinDPtm (int currentRound, int newSumOfWonRounds, ArrayList<Integer> usedRounds) {
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
 
-        pointsToWinDPtm(startRound + 1, sumOfWonRounds, usedRounds);
-
-        if (newSumOfWonRounds >= winPoints) {
-            reachesWinPoints.add(new PlaythroughEnd(overshoot(), usedRounds));
+        if (currentRound == pointsPerRound.size()-1) {
+            return reachesWinPoints;
         }
-
-
-
+        
+        usedRounds.add(currentRound);
+        if (newSumOfWonRounds + pointsPerRound.get(currentRound) >= winPoints) {
+            reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), usedRounds));
+        }
+        reachesWinPoints.addAll(pointsToWinDPtm(currentRound + 1, newSumOfWonRounds + pointsPerRound.get(currentRound) , usedRounds));
+        usedRounds.remove(usedRounds.size()-1);
+        reachesWinPoints.addAll(pointsToWinDPtm(currentRound + 1, newSumOfWonRounds, usedRounds));
 
 
         return reachesWinPoints;
     }
 
-    private static int overshoot(int[] pointsPerRound, ArrayList<Integer> usedRounds, int winPoints, int sumOfWonRounds){
+    private int overshoot(ArrayList<Integer> usedRounds){
         int overshoot;
         int sum = sumOfWonRounds;
         for (int round : usedRounds){
-            sum += pointsPerRound[round];
+            sum += pointsPerRound.get(round);
         }
         overshoot = sum - winPoints;
         return overshoot; 
     }
-
-
-
-    /*
-    public ArrayList<PlaythroughEnd> DPtm () {
-
-        if(round >= pointsPerRound.length){
-            return reachesWinPoints;
-        }
-        // schatzie soll eigentlich alle kombinationen vom geradigen stand aus zu WinPoints zu kommen ausgeben, tut schatzie aber nicht 
-        if (sumOfWonRounds + pointsPerRound[round] >= winPoints) {
-            usedRounds.add(round);
-            reachesWinPoints.add(new PlaythroughEnd(overshoot(pointsPerRound, new ArrayList<>(usedRounds) , winPoints, staticSumOfWonRounds), new ArrayList<>(usedRounds)));
-            usedRounds.remove(usedRounds.size()-1);
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, staticSumOfWonRounds, round + 1, new ArrayList<>(usedRounds) , pointsPerRound, winPoints));
-        } else {
-            // diese Runde überspringen und einmal behalten
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds, staticSumOfWonRounds, round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
-            usedRounds.add(round);
-            reachesWinPoints.addAll(pointsToWinDPtm(sumOfWonRounds + pointsPerRound[round], staticSumOfWonRounds, round + 1, new ArrayList<>(usedRounds), pointsPerRound, winPoints));
-        }
-        return reachesWinPoints; 
-    }
-    
-
-        return null;
-    }
-    */
 
 }
