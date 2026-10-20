@@ -26,14 +26,14 @@ public class PointsToWinDPtm {
         }
 
         usedRounds.add(currentRound);
-        if (newSumOfWonRounds + pointsPerRound.get(currentRound) >= winPoints) {
+        if (newSumOfWonRounds + pointsPerRound.get(currentRound) < winPoints) {
+            reachesWinPoints.addAll(DP(currentRound + 1, newSumOfWonRounds + pointsPerRound.get(currentRound), new ArrayList<>(usedRounds)));
+        } else if (newSumOfWonRounds + pointsPerRound.get(currentRound) >= winPoints) {
             reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
             usedRounds.remove(usedRounds.size()-1);
             reachesWinPoints.addAll(DP(currentRound + 1, newSumOfWonRounds, new ArrayList<>(usedRounds)));
-        } else {
-            reachesWinPoints.addAll(DP(currentRound + 1, newSumOfWonRounds + pointsPerRound.get(currentRound), new ArrayList<>(usedRounds)));
         }
-
+    
         return reachesWinPoints;
     }
 
