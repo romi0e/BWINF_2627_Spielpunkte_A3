@@ -18,20 +18,18 @@ public class PointsToWinDPtm {
         
     }
 
-    public ArrayList<PlaythroughEnd> DP (int currentRound, int newSumOfWonRounds, ArrayList<Integer> usedRounds) {
+    public ArrayList<PlaythroughEnd> DP (int currentRound, int reachedSum, ArrayList<Integer> usedRounds) {
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
 
-        if (currentRound == pointsPerRound.size()-1) {
-            return reachesWinPoints;
-        }
-
-        usedRounds.add(currentRound);
-        if (newSumOfWonRounds + pointsPerRound.get(currentRound) < winPoints) {
-            reachesWinPoints.addAll(DP(currentRound + 1, newSumOfWonRounds + pointsPerRound.get(currentRound), new ArrayList<>(usedRounds)));
-        } else if (newSumOfWonRounds + pointsPerRound.get(currentRound) >= winPoints) {
-            reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
-            usedRounds.remove(usedRounds.size()-1);
-            reachesWinPoints.addAll(DP(currentRound + 1, newSumOfWonRounds, new ArrayList<>(usedRounds)));
+        while (currentRound < pointsPerRound.size()) {
+            usedRounds.add(currentRound);
+            if (reachedSum + pointsPerRound.get(currentRound) < winPoints) {
+                reachesWinPoints.addAll(DP(currentRound + 1, reachedSum + pointsPerRound.get(currentRound), new ArrayList<>(usedRounds)));
+            } else if (reachedSum + pointsPerRound.get(currentRound) >= winPoints) {
+                reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
+                usedRounds.remove(usedRounds.size()-1);
+                reachesWinPoints.addAll(DP(currentRound + 1, reachedSum, new ArrayList<>(usedRounds)));
+            }
         }
     
         return reachesWinPoints;
