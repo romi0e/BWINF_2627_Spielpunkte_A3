@@ -6,8 +6,11 @@
     ],
     "java.debug.settings.onBuildFailureProceed": true,
     "cSpell.words": [
+        "gameshow",
         "hilfe",
+        "outputlog",
         "playthrough",
-        "playthroughstate"
+        "playthroughstate",
+        "romi"
     ]
 }
