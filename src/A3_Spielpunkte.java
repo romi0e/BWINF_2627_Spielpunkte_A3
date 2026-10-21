@@ -40,11 +40,7 @@ public class A3_Spielpunkte {
             ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
-                // redundant runde
-                
-                
-                
-                outputs.add(new OutputLog(round, playthrough, j.usedRounds, 0, pointsPerRound));
+                outputs.add(new OutputLog(round, playthrough, j, pointsPerRound));
             }
             
             // ololol denk dran, dass die Aufgabe noch einen 2. Teil hatte : alle usedRounds pro .txt file daraufprüfen, ob die gleiche 
