@@ -2,6 +2,7 @@ import java.util.ArrayList;
 
 public class PointsToWinDPtm {
 
+    ArrayList<PlaythroughEnd> collectedPlaythroughEnds = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
     int sumOfWonRounds;
@@ -63,6 +64,12 @@ public class PointsToWinDPtm {
             }
         }
         return redundantRound;
+    }
+
+    public void addAllPlaythroughEnds (ArrayList<PlaythroughEnd> playthroughEnd) {
+        for (PlaythroughEnd i : playthroughEnd) {
+            collectedPlaythroughEnds.add(i);
+        }
     }
     
 }
