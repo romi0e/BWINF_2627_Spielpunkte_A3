@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 
 public class A3_Spielpunkte {
@@ -28,7 +30,7 @@ public class A3_Spielpunkte {
 
     // main program:
 
-    ArrayList<OutputLog> outputs = new ArrayList<>();
+    Set<OutputLog> outputs = new LinkedHashSet<>();
     for (int round = 0; round < rounds; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -61,6 +63,7 @@ public class A3_Spielpunkte {
     }
 }
 
+// spart noch keine duplicates 
 private static HashSet<int[]> intToBitArrays(int digits){
         HashSet<int[]> BitArrays = new HashSet<>();
         
