@@ -47,6 +47,11 @@ public class A3_Spielpunkte {
             // ololol denk dran, dass die Aufgabe noch einen 2. Teil hatte : alle usedRounds pro .txt file daraufprüfen, ob die gleiche 
                 // Runde redundant ist und ob das auch der Fall ist, wenn regulär gewonnen ist ??
 
+            // 1. gibt es Runden ohne redundant rounds? Dann -> Nein
+                // 2. sind alle Redundant Rounds die gleiche? -> Nein
+                // 1 & 2: Kann ohne die Runde das spiel gewonnen werden (simplere Frage, reicht dann)
+                // sum(alle) - runde < winPoints ? oder fehlt da irgendwas.. 
+
             // Ausgabe: ,, Hier werden duplikate ausgegeben
 
             for ( OutputLog output : outputs ) {

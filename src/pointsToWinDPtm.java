@@ -50,6 +50,9 @@ public class PointsToWinDPtm {
         return overshoot; 
     }
 
+    // Problem : mehrere Runden können theoretisch Überflüssig sein, zb reaches win mit 1,2,3 mit overshoot 2, sowohl 1 als auch 2 können 
+    // weggelassen werden um noch zu gewinnen:: Chronologität gewinnt? , die letzte Runde die das Kriterium erfüllt reicht ?? 
+
     public int redundantRound(ArrayList<Integer> usedRounds, int overshoot){
         
         int redundantRound = -1;
@@ -57,7 +60,6 @@ public class PointsToWinDPtm {
             // this can only happen once if the dp functions as should, except when rounds have the same Pointvalue !!
             if ( overshoot >= pointsPerRound.get(usedRounds.get(j))){
                 redundantRound = usedRounds.get(j);
-                break;
             }
         }
         return redundantRound;
