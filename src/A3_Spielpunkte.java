@@ -40,6 +40,7 @@ public class A3_Spielpunkte {
 
             PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
             ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
+            DP.addAllPlaythroughEnds(reachesWinPointsThisRound);
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
 
@@ -112,6 +113,12 @@ private static HashSet<int[]> intToBitArrays(int digits){
             }
         }
         return sumOfWonRounds; 
+    }
+
+    public void addAllPlaythroughEnds (ArrayList<PlaythroughEnd> allPlaythroughEnds, ArrayList<PlaythroughEnd> playthroughEnd) {
+        for (PlaythroughEnd i : playthroughEnd) {
+            allPlaythroughEnds.add(i);
+        }
     }
     
 }
