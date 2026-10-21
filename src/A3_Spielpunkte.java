@@ -29,7 +29,6 @@ public class A3_Spielpunkte {
     // main program:
 
     ArrayList<OutputLog> outputs = new ArrayList<>();
-    ArrayList<ArrayList<PlaythroughEnd>> reachesWinPoints = new ArrayList<>();
     for (int round = 0; round < rounds; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -39,10 +38,12 @@ public class A3_Spielpunkte {
 
             PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
             ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
-            reachesWinPoints.add(reachesWinPointsThisRound);
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
                 // redundant runde
+                
+                
+                
                 outputs.add(new OutputLog(round, playthrough, j.usedRounds, 0, pointsPerRound));
             }
             

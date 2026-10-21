@@ -47,13 +47,13 @@ public class PointsToWinDPtm {
         return overshoot; 
     }
 
-    private static int redundantRound(PlaythroughEnd reachesWinPoints, int[] pointsPerRound){
+    public int redundantRound(ArrayList<Integer> usedRounds, int overshoot){
         
         int redundantRound = -1;
-        for (int j = 0; j < reachesWinPoints.usedRounds.size(); j++){
+        for (int j = 0; j < usedRounds.size(); j++){
             // this can only happen once if the dp functions as should, except when rounds have the same Pointvalue !!
-            if (reachesWinPoints.overshoot <= pointsPerRound[reachesWinPoints.usedRounds.get(j)]){
-                redundantRound = reachesWinPoints.usedRounds.get(j);
+            if ( overshoot <= pointsPerRound.get(usedRounds.get(j))){
+                redundantRound = usedRounds.get(j);
                 break;
             }
         }
