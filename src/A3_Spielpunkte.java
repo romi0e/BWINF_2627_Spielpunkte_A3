@@ -20,7 +20,7 @@ public class A3_Spielpunkte {
     String[] gameData = FileReader.AllLinesToString(filepath);
     
     // Eingelesene Werte in richtige Datenformate bringen
-
+    
     int rounds = Integer.parseInt(gameData[0]);
     int[] pointsPerRound = new int[rounds];
     for (int i = 1; i <= rounds; i++) {
@@ -30,7 +30,8 @@ public class A3_Spielpunkte {
 
     // main program:
 
-    Set<OutputLog> outputs = new LinkedHashSet<>();
+    // ArrayList<PlaythroughEnd> allPlaythroughEnds = new ArrayList<>();
+    ArrayList<OutputLog> outputs = new ArrayList<>();
     for (int round = 0; round < rounds; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -40,7 +41,7 @@ public class A3_Spielpunkte {
 
             PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
             ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
-            DP.addAllPlaythroughEnds(reachesWinPointsThisRound);
+            // addAllPlaythroughEnds(allPlaythroughEnds, reachesWinPointsThisRound);
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
 
@@ -115,7 +116,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
         return sumOfWonRounds; 
     }
 
-    public void addAllPlaythroughEnds (ArrayList<PlaythroughEnd> allPlaythroughEnds, ArrayList<PlaythroughEnd> playthroughEnd) {
+    public static void addAllPlaythroughEnds (ArrayList<PlaythroughEnd> allPlaythroughEnds, ArrayList<PlaythroughEnd> playthroughEnd) {
         for (PlaythroughEnd i : playthroughEnd) {
             allPlaythroughEnds.add(i);
         }
