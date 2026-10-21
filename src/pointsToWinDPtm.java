@@ -53,6 +53,7 @@ public class PointsToWinDPtm {
 
     // Problem : mehrere Runden können theoretisch Überflüssig sein, zb reaches win mit 1,2,3 mit overshoot 2, sowohl 1 als auch 2 können 
     // weggelassen werden um noch zu gewinnen:: Chronologität gewinnt? , die letzte Runde die das Kriterium erfüllt reicht ?? 
+    // macht das alles überhaupt sinn? ??????
 
     public int redundantRound(ArrayList<Integer> usedRounds, int overshoot){
         
@@ -64,12 +65,6 @@ public class PointsToWinDPtm {
             }
         }
         return redundantRound;
-    }
-
-    public void addAllPlaythroughEnds (ArrayList<PlaythroughEnd> playthroughEnd) {
-        for (PlaythroughEnd i : playthroughEnd) {
-            collectedPlaythroughEnds.add(i);
-        }
     }
     
 }
