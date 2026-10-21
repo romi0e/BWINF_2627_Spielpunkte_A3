@@ -1,12 +1,12 @@
 import java.util.ArrayList;
 
 public class PlaythroughEnd {
-    int overshoot;
     ArrayList<Integer> usedRounds;
+    int redundantRound;
     
-    public PlaythroughEnd(int overshoot, ArrayList<Integer> usedRounds){
-        this.overshoot = overshoot;
+    public PlaythroughEnd(int redundantRound, ArrayList<Integer> usedRounds){
         this.usedRounds = usedRounds;
+        this.redundantRound = redundantRound;
     }
 
 }

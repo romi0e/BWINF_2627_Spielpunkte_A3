@@ -31,7 +31,7 @@ public class PointsToWinDPtm {
                 reachesWinPoints.addAll(DP(currentRound + 1, reachedSum + pointsPerRound.get(currentRound), new ArrayList<>(usedRounds)));
         } else if (reachedSum + pointsPerRound.get(currentRound) >= winPoints) {
             if ( redundantRound(usedRounds, overshoot(usedRounds)) != -1) {
-            reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
+            reachesWinPoints.add(new PlaythroughEnd(redundantRound(usedRounds, overshoot(usedRounds)), new ArrayList<>(usedRounds)));
             }
         }
         usedRounds.remove(usedRounds.size()-1);
@@ -55,7 +55,7 @@ public class PointsToWinDPtm {
         int redundantRound = -1;
         for (int j = 0; j < usedRounds.size(); j++){
             // this can only happen once if the dp functions as should, except when rounds have the same Pointvalue !!
-            if ( overshoot <= pointsPerRound.get(usedRounds.get(j))){
+            if ( overshoot >= pointsPerRound.get(usedRounds.get(j))){
                 redundantRound = usedRounds.get(j);
                 break;
             }

@@ -9,9 +9,9 @@ public class OutputLog {
     int redundantRound; 
 
 
-    public OutputLog (int currentRound, Boolean[] playthroughstate, ArrayList<Integer> usedRounds, int redundantRound, int[] pointsPerRound) {
+    public OutputLog (int currentRound, Boolean[] playthroughstate, PlaythroughEnd playthroughEnd, int[] pointsPerRound) {
         this.currentRound = currentRound;
-        this. redundantRound = redundantRound;
+        this. redundantRound = playthroughEnd.redundantRound;
         for (int i = 0; i < playthroughstate.length; i++) {
             if ( playthroughstate[i] == null ) {
                 this.playthroughstate.add("not yet decided.");
@@ -24,8 +24,7 @@ public class OutputLog {
         for (int i = 0; i < pointsPerRound.length; i++) {
             this.pointsPerRound.add(pointsPerRound[i]);
         }
-        this.usedRounds = usedRounds;
-
+        this.usedRounds = playthroughEnd.usedRounds;
     }
 
     public void printPlaythrough () {
