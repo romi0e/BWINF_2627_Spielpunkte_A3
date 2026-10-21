@@ -43,9 +43,9 @@ public class A3_Spielpunkte {
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
                 // redundant runde
-                
                 outputs.add(new OutputLog(round, playthrough, j.usedRounds, 0, pointsPerRound));
             }
+            
             // ololol denk dran, dass die Aufgabe noch einen 2. Teil hatte : alle usedRounds pro .txt file daraufprüfen, ob die gleiche 
                 // Runde redundant ist und ob das auch der Fall ist, wenn regulär gewonnen ist ??
 
