@@ -21,7 +21,7 @@ structure:
 ## Output Format
 
 The output from each possible playthroughstate is stored in an object of
-the `outputlog` class and returned in main.
+the `outputlog` class and returned in terminal.
 
 ## References
 
