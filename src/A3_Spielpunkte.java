@@ -1,8 +1,5 @@
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.Set;
-
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
@@ -116,12 +113,13 @@ private static HashSet<int[]> intToBitArrays(int digits){
         return sumOfWonRounds; 
     }
 
+    /* 
     public static void addAllPlaythroughEnds (ArrayList<PlaythroughEnd> allPlaythroughEnds, ArrayList<PlaythroughEnd> playthroughEnd) {
         for (PlaythroughEnd i : playthroughEnd) {
             allPlaythroughEnds.add(i);
         }
     }
-    
+    */
 }
 
 
