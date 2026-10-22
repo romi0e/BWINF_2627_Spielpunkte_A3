@@ -147,9 +147,25 @@ der DP und redundantRound Methode.
 
 \subsubsection{Methoden im Hauptprogramm}
 
+Das Hauptprogramm verfügt über Methoden, die den Hauptalgorithmus lesbarer machen sollen.
+
+Die Methode \texttt{intToBitArrays} nimmt eine int an und gibt für den Wert alle möglichen 
+Kombinationen an BitArrays mit genau dieser Menge an Elementen aus. % mathe ergänzen
+\newline \newline 
+% Umschreiben 
+Die Methode \texttt{PlaythroughState} nimmt jeweils eines der BitArrays und die gesamtanzahl an % streamline die namen am Anfang 
+Runden an, und gibt ein \texttt{Boolean[]} Array aus, dessen Länge die Rundenanzahl ist. Das Bit Array wird
+in true und false umgewandelt und der Rest der Plätze im Array wird mit \texttt{null} aufgefüllt.
+\newline \newline 
+%Eingaben fehlen noch
+Die Methode \texttt{sumOfWonRounds} berechnet aus dem PlaythroughState die Summe aus den Rundenindizes 
+die im PlaythroughState als \texttt{true} vergeben sind. Ausgegeben wird die Summe als int.
+
 \subsubsection{Einlesen der Datei}
 
 \subsubsection{Hauptalgorithmus}
+
+Der Hauptalgorithmus besteht aus einer for-Schleife, die von Runde 0 bis Runde 
 
 \subsubsection{Ausgabe der Daten}
 
