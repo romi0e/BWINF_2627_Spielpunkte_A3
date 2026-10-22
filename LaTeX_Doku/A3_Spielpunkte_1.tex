@@ -1,0 +1,111 @@
+\documentclass[a4paper,10pt,ngerman]{scrartcl}
+\usepackage{babel}
+\usepackage{csquotes} % Deutsche Anführungszeichen mit \enquote
+\usepackage[T1]{fontenc}
+\usepackage[utf8x]{inputenc}
+\usepackage[a4paper,margin=2.5cm,footskip=0.5cm]{geometry}
+\KOMAoptions{parskip=half} % Abstand zwischen Absätzen
+
+% Tiefe für Nummerierung und Inhaltsverzeichnis
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+% paragraph als echte Überschrift
+\setkomafont{paragraph}{\normalfont\normalsize\bfseries}
+\RedeclareSectionCommand[
+  beforeskip=3.25ex plus 1ex minus .2ex,
+  afterskip=1.5ex
+]{paragraph}
+
+% Stammdaten für Titelkopf
+\newcommand{\Aufgabe}{<A3 Spielpunkte>}
+\newcommand{\TeamId}{<TeamID>}
+\newcommand{\TeamName}{<Teamname>}
+\newcommand{\Bearbeiter}{<Bearbeitername>}
+
+% Kopf- und Fußzeilen
+\usepackage{scrlayer-scrpage, lastpage}
+\setkomafont{pageheadfoot}{\large\textrm}
+\lohead{\Aufgabe}
+\rohead{Teilnahme-ID: \TeamId}
+\cfoot*{\thepage{}/\pageref{LastPage}}
+
+% Titelposition
+\usepackage{titling}
+\setlength{\droptitle}{-1.0cm}
+
+% Mathematik, Grafiken, Algorithmen
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{algpseudocode}
+\usepackage{algorithm}
+
+% Quelltext
+\usepackage{listings}
+\usepackage{color}
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+\lstset{
+  keywordstyle=\color{blue},commentstyle=\color{mygreen},
+  stringstyle=\color{mymauve},rulecolor=\color{black},
+  basicstyle=\footnotesize\ttfamily,numberstyle=\tiny\color{mygray},
+  captionpos=b, keepspaces=true, numbers=left, numbersep=5pt,
+  showspaces=false, showstringspaces=true, showtabs=false,
+  stepnumber=2, tabsize=2, title=\lstname, language=Java,
+  breaklines=true, breakatwhitespace=true
+}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+ \title{\textbf{\Huge\Aufgabe}}
+\author{\LARGE Team-ID: \LARGE \TeamId \\\\ 
+  \LARGE Team-Name: \LARGE \TeamName \\\\ 
+  \LARGE Bearbeiter/-innen: \\ 
+  \LARGE \Bearbeiter\\}
+\date{\LARGE\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\vspace{0.5cm}
+
+\section{L\"osungsidee}
+
+\section{Laufzeitanalyse}
+
+\section{Umsetzung}
+
+\section{Werkzeuge}
+
+\section{Beispiele}
+\subsection{Beispiel \texttt{<Name>}}
+
+\section{Quellcode}
+\begin{lstlisting}[language=Java, caption={Hauptlogik-Template}]
+code
+\end{lstlisting}
+
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+\bibitem{ref1} <Quelle>.
+\end{thebibliography}
+
+% Wortzahl optional; nutzt TextCount, falls verfügbar
+\makeatletter
+\@ifundefined{pdfshellescape}{\newcommand{\wordcount}{(texcount disabled)}}{
+  \ifnum\pdfshellescape>0
+    \immediate\write18{texcount -sum -1 \jobname.tex > \jobname.wc}
+    \IfFileExists{\jobname.wc}{\newcommand{\wordcount}{\input{\jobname.wc}}}{\newcommand{\wordcount}{(no wc file)}}
+  \else
+    \newcommand{\wordcount}{(texcount disabled)}
+  \fi}
+\makeatother
+
+Wörter insgesamt: \wordcount
+
+\end{document}
