@@ -3,13 +3,13 @@
 \contentsline {section}{\numberline {2}Laufzeitanalyse}{1}{section.2}%
 \contentsline {section}{\numberline {3}Umsetzung}{1}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Objektorientierter Entwurf}{1}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Datenstrukturen}{1}{subsection.3.2}%
-\contentsline {subsubsection}{\numberline {3.2.1}Struktur \enquote {FileReader}}{1}{subsubsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2}Datenstrukturen}{2}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Struktur \enquote {FileReader}}{2}{subsubsection.3.2.1}%
 \contentsline {subsubsection}{\numberline {3.2.2}Struktur \enquote {PointsToWinDPtm}}{2}{subsubsection.3.2.2}%
-\contentsline {subsubsection}{\numberline {3.2.3}Struktur \enquote {PlaythroughEnd}}{2}{subsubsection.3.2.3}%
-\contentsline {subsubsection}{\numberline {3.2.4}Struktur \enquote {Outputlog}}{2}{subsubsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.3}Programmablauf}{2}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}Methoden im Hauptprogramm}{2}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.2.3}Struktur \enquote {PlaythroughEnd}}{3}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Struktur \enquote {Outputlog}}{3}{subsubsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.3}Programmablauf}{3}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Methoden im Hauptprogramm}{3}{subsubsection.3.3.1}%
 \contentsline {subsubsection}{\numberline {3.3.2}Einlesen der Datei}{3}{subsubsection.3.3.2}%
 \contentsline {subsubsection}{\numberline {3.3.3}Hauptalgorithmus}{3}{subsubsection.3.3.3}%
 \contentsline {subsubsection}{\numberline {3.3.4}Ausgabe der Daten}{3}{subsubsection.3.3.4}%
