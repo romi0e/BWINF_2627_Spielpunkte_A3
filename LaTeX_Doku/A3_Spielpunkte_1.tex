@@ -76,6 +76,37 @@
 
 \section{L\"osungsidee}
 
+Die entwickelte L\"osung basiert darauf, dass für eine gegebene Liste von Punkten $P = {p_1, ... p_r}$, die 
+in jeder Runde gewonnen werden können, abhängig von bereits vergangenen Runden alle Kombinationen an 
+Rundengewinnen gefunden werden, die von diesem Spielstand aus noch zum Gewinn mit der Gesamtsumme $w$ führen 
+können. Dabei wird davon ausgegangen, dass jede Runde $r$ entweder gewonnen oder verloren werden kann und ein 
+Gewinn dem spielendem Team die entsprechende Punktanzahl $p_r$ der Runde addiert. Da die Summe am Ende durch
+die unterschiedlichen Rundenpunkten über $w$ liegen kann, kann es passieren, dass eine Runde, sollte eine bestimmte
+Folgerunde noch gewonnen werden, während sie gespielt wird nicht zum Gewinn beiträgt. Um diese Runden zu finden 
+werden also wie im Folgenden beschrieben zunächst alle Spieldurchläufe gefunden, von denen aus das Spiel noch 
+gewonnen werden kann und dabei nach genau den Verläufen gefiltert, die obiges Kriterium erfüllen.
+
+\subsection{Hauptalgorithmus}
+
+Um den chronologischen Ablauf des Spiels zu bedenken, müssen zunächst alle möglichen Spielverläufe, bis hin zur momentanen
+Runde $r$ gefunden werden. Dazu wird für jede gerade laufende Runde jede Kombination an Bit Arrays erstellt, die dann
+zu Boolean Arrays konvertiert werden. In diesem Fall steht jede $r =$ \texttt{true} für eine gewonnene Runde und jede
+$r =$ \texttt{false} für eine verlorene. Die noch nicht gespielten Runden werden dann als $r =$ \texttt{null} gespeichert.
+Diese Boolean Arrays werden dann genutzt, um für alle Runden, die als \texttt{true} gespeichert worden sind,
+für die gegebene Runde $r$, die Summe $$ \sum_{i=0}^{r} p_i = s_w$$ berechnet. Dieser Prozess wird für jedes Bit Array mit 
+jedem Rundenstand wiederholt, um die Summe $s_w$ zu berechnen. $s_w$ in Kombination mit der aktuellen Runde $r$ und
+dem Punkte Array $P$ werden dann verwendet, um die potentiell Überflüssigen Runden pro Verlauf zu finden.
+
+\subsection{Rekursiver/s ?? }
+
+Basierend auf der Bedingung, dass eine Kombination der Punkte der noch nicht gespielten Runden, $w$ erreicht
+oder überschreitet, werden alle Möglichkeiten die Rundenpunkte $p_r$ zu $s_w$ zu summieren durch 
+eine Rekursion ausgetestet. Währenddessen werden  die Kombinationen der Rundenpunkte $R_u = {p_0+...+p_n} $, die diese 
+erreichen gesammelt. Aus diesen gesammelten Kombinationen kann der Rest $$ \sum R_u + s_w = R $$ berechnet werden.
+\newline \newline 
+Gilt $$R >= p_r$$ ist die Runde $r$, die $p_r$ an Punkten gibt, schon während des Spiels nicht enscheidend gewesen
+sollten die restlichen Runden des 
+
 \section{Laufzeitanalyse}
 
 \section{Umsetzung}

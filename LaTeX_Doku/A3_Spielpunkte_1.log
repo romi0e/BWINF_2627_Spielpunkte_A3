@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.13)  22 OCT 2026 20:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.13)  23 OCT 2026 15:26
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -952,7 +952,7 @@ File: bkm-pdftex.def 2026-05-21 v1.32 bookmark driver for pdfTeX (HO)
 \BKM@id=\count339
 )) (A3_Spielpunkte_1.aux
 Package babel Info: 'ngerman' activates 'german' shorthands.
-(babel)             Reported on input line 17.
+(babel)             Reported on input line 11.
 )
 \openout1 = `A3_Spielpunkte_1.aux'.
 
@@ -1035,11 +1035,11 @@ Package hyperref Info: Link coloring OFF on input line 70.
 Package babel Info: Main language set to 'ngerman'.
  (A3_Spielpunkte_1.toc
 Package cleveref Info: loaded `ngerman' language definitions on input line 1.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 3.
  (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 3.
  (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ))
@@ -1049,48 +1049,54 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
  [1
 
 {C:/Users/arkro/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--109
-
- []
-
-
-Overfull \hbox (100.7101pt too wide) in paragraph at lines 112--122
-\T1/cmr/m/n/10 in-dem die mo-men-ta-ne Run-de nicht ge-won-nen wur-de. Soll-te $[]$,
- []
-
-
-Overfull \hbox (4.89464pt too wide) in paragraph at lines 112--122
-\T1/cmr/m/n/10 wer-den die Me-tho-den \T1/cmtt/m/n/10 overshoot \T1/cmr/m/n/10 und \T1/cmtt/m/n/10 redundantRound \T1/cmr/m/n/10 be-nutzt, um ein Ob-jekt der Klas-se \T1/cmtt/m/n/10 PlaythroughEnd
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 128--132
+Underfull \hbox (badness 10000) in paragraph at lines 105--107
 
  []
 
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 152--163
+Underfull \hbox (badness 10000) in paragraph at lines 138--139
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 152--163
+Underfull \hbox (badness 10000) in paragraph at lines 139--140
 
  []
 
+
+Overfull \hbox (100.7101pt too wide) in paragraph at lines 143--153
+\T1/cmr/m/n/10 in-dem die mo-men-ta-ne Run-de nicht ge-won-nen wur-de. Soll-te $[]$,
+ []
+
+
+Overfull \hbox (4.89464pt too wide) in paragraph at lines 143--153
+\T1/cmr/m/n/10 wer-den die Me-tho-den \T1/cmtt/m/n/10 overshoot \T1/cmr/m/n/10 und \T1/cmtt/m/n/10 redundantRound \T1/cmr/m/n/10 be-nutzt, um ein Ob-jekt der Klas-se \T1/cmtt/m/n/10 PlaythroughEnd
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--163
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 183--194
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 183--194
+
+ []
+
+[3]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 180.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 211.
 runsystem(texcount -sum -1 A3_Spielpunkte_1.tex > A3_Spielpunkte_1.wc)...disabled (restricted).
 
-[3] 
+ [4] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (A3_Spielpunkte_1.aux
-Package cleveref Info: loaded `ngerman' language definitions on input line 14.
+Package cleveref Info: loaded `ngerman' language definitions on input line 11.
 )
  ***********
 LaTeX2e <2026-06-01>
@@ -1098,17 +1104,17 @@ L3 programming layer <2026-07-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 21457 strings out of 467501
- 405891 string characters out of 5418659
- 1022050 words of memory out of 5000000
- 50413 multiletter control sequences out of 15000+600000
+ 21462 strings out of 467501
+ 405937 string characters out of 5418659
+ 1025047 words of memory out of 5000000
+ 50415 multiletter control sequences out of 15000+600000
  646272 words of font info for 86 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  108i,19n,107p,11325b,1230s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0800.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0500.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1200.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1000.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1000.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1440.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1728.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on A3_Spielpunkte_1.pdf (3 pages, 181834 bytes).
+ <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0800.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0500.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1200.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1000.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1000.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1440.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1728.pk> <C:\Users\arkro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+Output written on A3_Spielpunkte_1.pdf (4 pages, 193421 bytes).
 PDF statistics:
- 505 PDF objects out of 1000 (max. 8388607)
- 26 named destinations out of 1000 (max. 500000)
- 145 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 533 PDF objects out of 1000 (max. 8388607)
+ 29 named destinations out of 1000 (max. 500000)
+ 161 words of extra memory for PDF output out of 10000 (max. 10000000)
 
