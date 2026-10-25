@@ -28,7 +28,7 @@ public class A3_Spielpunkte {
     // main program:
 
     HashSet<Integer> redundantRoundValues = new HashSet<>();
-    ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds = new ArrayList<>();
+    ArrayList<PlaythroughEnd> redundantPlaythroughEnds = new ArrayList<>();
     ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds = new ArrayList<>();
     for (int round = 0; round < rounds; round ++) {
         
@@ -46,12 +46,11 @@ public class A3_Spielpunkte {
                     if (DP.redundantRound(j) != -1 ) {
                         outputs.add(new OutputLog(round, playthrough, j, pointsPerRound, DP.redundantRound(j)));
                         redundantRoundValues.add(DP.redundantRound(j));
-                        redundantRoundPlaythroughEnds.add(j);
+                        redundantPlaythroughEnds.add(j);
                     } else {
                         noRedundantPlaythroughEnds.add(j);
                     }
                 }
-
                 for ( OutputLog output : outputs ) {
                     output.printPlaythrough();
                 }
@@ -60,9 +59,9 @@ public class A3_Spielpunkte {
     }
 
     // 2. Teil
-    if (alwaysRedundant(noRedundantPlaythroughEnds, redundantRoundPlaythroughEnds, redundantRoundValues).size() != 0) {
+    if (alwaysRedundant(noRedundantPlaythroughEnds, redundantPlaythroughEnds, redundantRoundValues).size() != 0) {
         System.out.println("Always redundant: ");
-        for (int i : alwaysRedundant(noRedundantPlaythroughEnds, redundantRoundPlaythroughEnds, redundantRoundValues)) {
+        for (int i : alwaysRedundant(noRedundantPlaythroughEnds, redundantPlaythroughEnds, redundantRoundValues)) {
             System.out.println("Round: " + i);
         }
     } else {
