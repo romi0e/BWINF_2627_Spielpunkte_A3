@@ -42,7 +42,7 @@ public class A3_Spielpunkte {
             if (sumOfWonRounds < winPoints) {
                 continue;
             }
-            
+
             PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
             ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
@@ -123,7 +123,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
 
     // for secondary task:
-
+    // problem: mehrere Runden können immer Überflüssig sein: vielleicht lieber Array ausgeben
    public static int alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, HashSet<Integer> redundantRoundValues) {
     int redundantRoundNotUsedElsewhere = -1;
 
@@ -136,35 +136,9 @@ private static HashSet<int[]> intToBitArrays(int digits){
             }
         }
     }
-
-     /*  if (allEqual(redundantRoundValues)) {
-
-        for (int i = 0; i < noRedundantPlaythroughEnds.size(); i++) {
-            for (int j = 0; j < noRedundantPlaythroughEnds.get(i).usedRounds.size(); j++) {
-                if ( noRedundantPlaythroughEnds.get(i).usedRounds.get(j) == redundantRoundValues.get(i)) {
-                    redundantRoundNotUsedElsewhere = redundantRoundValues.get(0);
-                }
-            }
-        }
-    } */
      return redundantRoundNotUsedElsewhere;
    }
-
-   /* 
-   public static Boolean allEqual (ArrayList<Integer> redundantRounds) {
-        int allEqual = 0;
-        for (int i = 0; i < redundantRounds.size() - 1; i++) {
-            if (redundantRounds.get(i) != redundantRounds.get(i + 1)) {
-                allEqual = -1; 
-            }
-        }
-        if (allEqual == 0) {
-            return true;
-        } else {
-            return false; 
-        }
-   }
-  */ 
+   
 }
 
 
