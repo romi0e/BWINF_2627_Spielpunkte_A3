@@ -53,13 +53,12 @@ public class PointsToWinDPtm {
     // weggelassen werden um noch zu gewinnen:: Chronologität gewinnt? , die letzte Runde die das Kriterium erfüllt reicht ?? 
     // macht das alles überhaupt sinn? ??????
 
-    public int redundantRound(ArrayList<Integer> usedRounds, int overshoot){
+    public int redundantRound(PlaythroughEnd playthroughEnd){
         
         int redundantRound = -1;
-        for (int j = 0; j < usedRounds.size(); j++){
-            // this can only happen once if the dp functions as should, except when rounds have the same Pointvalue !!
-            if ( overshoot >= pointsPerRound.get(usedRounds.get(j))){
-                redundantRound = usedRounds.get(j);
+        for (int j = 0; j < playthroughEnd.usedRounds.size(); j++){
+            if ( playthroughEnd.overshoot >= pointsPerRound.get(playthroughEnd.usedRounds.get(j))){
+                redundantRound = playthroughEnd.usedRounds.get(j);
             }
         }
         return redundantRound;
