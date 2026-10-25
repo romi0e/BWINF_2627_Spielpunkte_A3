@@ -124,14 +124,14 @@ private static HashSet<int[]> intToBitArrays(int digits){
 
     // for secondary task:
     // problem: mehrere Runden können immer Überflüssig sein: vielleicht lieber Array ausgeben
-   public static int alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, HashSet<Integer> redundantRoundValues) {
-    int redundantRoundNotUsedElsewhere = -1;
+   public static ArrayList<Integer> alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, HashSet<Integer> redundantRoundValues) {
+    ArrayList<Integer> redundantRoundNotUsedElsewhere = new ArrayList<>();
 
     for (int i : redundantRoundValues) {
         for (int j = 0; j < noRedundantPlaythroughEnds.size(); j++) {
             for (int n = 0; n < noRedundantPlaythroughEnds.get(j).usedRounds.size(); n++) {
                 if (i != noRedundantPlaythroughEnds.get(j).usedRounds.get(n)) {
-                    redundantRoundNotUsedElsewhere = i;
+                    redundantRoundNotUsedElsewhere.add(i);
                 }
             }
         }
