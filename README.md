@@ -7,7 +7,7 @@ corresponding name.
 
 The project runs through a specified Array of points given in each consecutive round
 of a gameshow and finds each possible state of the game where a round in the future
-would not contribute to the given win of a specific chronological order of won round.
+would not contribute to the win of the game.
 
 ## Input Format
 
