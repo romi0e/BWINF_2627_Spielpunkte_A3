@@ -27,17 +27,17 @@ public class OutputLog {
     }
 
     public void printPlaythrough () {
-        System.out.println("Current round: " + currentRound);
+        System.out.println("Current round: " + (currentRound + 1) );
         System.out.println("Current state of the game:");
         for (int i = 0; i < playthroughstate.size(); i++) {
-                System.out.println("Round " + i + " (" + pointsPerRound.get(i) + " points): " +  playthroughstate.get(i));
+                System.out.println("Round " + (i + 1) + " (" + pointsPerRound.get(i) + " points): " +  playthroughstate.get(i));
         }
         System.out.println("Game can be won by also winning: ");
         for (int i = 0; i < usedRounds.size(); i++) {
-            System.out.println("Round " + usedRounds.get(i) + " (" + pointsPerRound.get(usedRounds.get(i)) + " points)");
+            System.out.println("Round " + (usedRounds.get(i) + 1) + " (" + pointsPerRound.get(usedRounds.get(i)) + " points)");
         }
-        System.out.println( "With this possible playthrough, round " + redundantRound + " was redundant for the win.");
+        System.out.println( "With this possible playthrough, round " + (redundantRound + 1) + " was redundant for the win.");
         System.out.println(" ");
     }
-    
+
 }
