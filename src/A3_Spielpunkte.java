@@ -15,16 +15,16 @@ public class A3_Spielpunkte {
     //String filepath = args[0];
 
     String filepath = Path.of("Example_Files_BWINF", "punkte00.txt").toString();
-    String[] gameData = FileReader.AllLinesToString(filepath);
+    String[] inputData = FileReader.AllLinesToString(filepath);
     
     // Eingelesene Werte in richtige Datenformate bringen
     
-    int rounds = Integer.parseInt(gameData[0]);
+    int rounds = Integer.parseInt(inputData[0]);
     int[] pointsPerRound = new int[rounds];
     for (int i = 1; i <= rounds; i++) {
-        pointsPerRound[i - 1] = Integer.parseInt(gameData[i]);
+        pointsPerRound[i - 1] = Integer.parseInt(inputData[i]);
     }
-    int winPoints = Integer.parseInt(gameData[gameData.length - 1]);
+    int winPoints = Integer.parseInt(inputData[inputData.length - 1]);
 
     // 1. main algorithm
 
