@@ -9,9 +9,9 @@ public class OutputLog {
     int redundantRound; 
 
 
-    public OutputLog (int currentRound, Boolean[] playthroughstate, PlaythroughEnd playthroughEnd, int[] pointsPerRound) {
+    public OutputLog (int currentRound, Boolean[] playthroughstate, PlaythroughEnd playthroughEnd, int[] pointsPerRound, int redundantRound) {
         this.currentRound = currentRound;
-        this. redundantRound = playthroughEnd.redundantRound;
+        this.redundantRound = redundantRound;
         for (int i = 0; i < playthroughstate.length; i++) {
             if ( playthroughstate[i] == null ) {
                 this.playthroughstate.add("not yet decided.");
