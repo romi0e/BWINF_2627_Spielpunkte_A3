@@ -28,7 +28,7 @@ public class A3_Spielpunkte {
 
     // main program:
 
-    Set<Integer> redundantRoundValues = new HashSet<>();
+    HashSet<Integer> redundantRoundValues = new HashSet<>();
     ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds = new ArrayList<>();
     ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds = new ArrayList<>();
     ArrayList<OutputLog> outputs = new ArrayList<>();
@@ -40,10 +40,8 @@ public class A3_Spielpunkte {
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
             if (sumOfWonRounds < winPoints) {
-                continue;
-            }
 
-            PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
+                PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
             ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
@@ -61,14 +59,16 @@ public class A3_Spielpunkte {
             for ( OutputLog output : outputs ) {
                 output.printPlaythrough();
             }
+
+            }
+
+        
         }
     }
 
     // 2. Teil
-// 1. gibt es Runden ohne redundant rounds? Dann -> Nein
-                // 2. sind alle Redundant Rounds die gleiche? -> Nein
-                // 1 & 2: Kann ohne die Runde das spiel gewonnen werden (simplere Frage, reicht dann)
-                
+    System.out.println(alwaysRedundant(noRedundantPlaythroughEnds, redundantRoundPlaythroughEnds, redundantRoundValues));
+
 }
 
 // spart noch keine duplicates 
@@ -138,7 +138,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
      return redundantRoundNotUsedElsewhere;
    }
-   
+
 }
 
 
