@@ -25,11 +25,12 @@ public class A3_Spielpunkte {
     }
     int winPoints = Integer.parseInt(gameData[gameData.length - 1]);
 
-    // main program:
+    // 1. main algorithm
 
     HashSet<Integer> redundantRoundValues = new HashSet<>();
     ArrayList<PlaythroughEnd> redundantPlaythroughEnds = new ArrayList<>();
     ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds = new ArrayList<>();
+
     for (int round = 0; round < rounds; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -41,6 +42,7 @@ public class A3_Spielpunkte {
 
                 PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                 ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
+                
                 ArrayList<OutputLog> outputs = new ArrayList<>();
                 for (PlaythroughEnd j : reachesWinPointsThisRound) {
                     if (DP.redundantRound(j) != -1 ) {
@@ -51,6 +53,7 @@ public class A3_Spielpunkte {
                         noRedundantPlaythroughEnds.add(j);
                     }
                 }
+
                 for ( OutputLog output : outputs ) {
                     output.printPlaythrough();
                 }
@@ -58,7 +61,8 @@ public class A3_Spielpunkte {
         }
     }
 
-    // 2. Teil
+    // 2. part of task
+
     if (alwaysRedundant(noRedundantPlaythroughEnds, redundantPlaythroughEnds, redundantRoundValues).size() != 0) {
         System.out.println("Always redundant: ");
         for (int i : alwaysRedundant(noRedundantPlaythroughEnds, redundantPlaythroughEnds, redundantRoundValues)) {
@@ -70,8 +74,8 @@ public class A3_Spielpunkte {
 }
  
 private static HashSet<int[]> intToBitArrays(int digits){
+
         HashSet<int[]> BitArrays = new HashSet<>();
-        
         if ( digits == 0) {
             BitArrays.add(new int[0]);
         }
@@ -108,6 +112,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
 
     private static int sumOfWonRounds(Boolean[] playthrough, int[] pointsPerRound){
+
         int sumOfWonRounds = 0;
         for (int i = 0; i < pointsPerRound.length; i++) {
             if (playthrough[i] == null || playthrough[i] == false) {
@@ -120,8 +125,8 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
 
    public static HashSet<Integer> alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, HashSet<Integer> redundantRoundValues) {
-    HashSet<Integer> redundantRoundNotUsedElsewhere = new HashSet<>();
 
+    HashSet<Integer> redundantRoundNotUsedElsewhere = new HashSet<>();
     for (int i : redundantRoundValues) {
         for (int j = 0; j < noRedundantPlaythroughEnds.size(); j++) {
             for (int n = 0; n < noRedundantPlaythroughEnds.get(j).usedRounds.size(); n++) {
