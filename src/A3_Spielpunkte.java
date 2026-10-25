@@ -42,32 +42,32 @@ public class A3_Spielpunkte {
             if (sumOfWonRounds < winPoints) {
 
                 PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
-            ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
+                ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
-            for (PlaythroughEnd j : reachesWinPointsThisRound) {
-                if (DP.redundantRound(j) != -1 ) {
-                    outputs.add(new OutputLog(round, playthrough, j, pointsPerRound, DP.redundantRound(j)));
-                    redundantRoundValues.add(DP.redundantRound(j));
-                    redundantRoundPlaythroughEnds.add(j);
-                } else {
-                    noRedundantPlaythroughEnds.add(j);
+                for (PlaythroughEnd j : reachesWinPointsThisRound) {
+                    if (DP.redundantRound(j) != -1 ) {
+                        outputs.add(new OutputLog(round, playthrough, j, pointsPerRound, DP.redundantRound(j)));
+                        redundantRoundValues.add(DP.redundantRound(j));
+                        redundantRoundPlaythroughEnds.add(j);
+                    } else {
+                        noRedundantPlaythroughEnds.add(j);
+                    }
                 }
-            }
 
             // Ausgabe: ,, Hier werden duplikate ausgegeben
 
-            for ( OutputLog output : outputs ) {
-                output.printPlaythrough();
+                for ( OutputLog output : outputs ) {
+                    output.printPlaythrough();
+                }
             }
-
-            }
-
-        
         }
     }
 
     // 2. Teil
-    System.out.println(alwaysRedundant(noRedundantPlaythroughEnds, redundantRoundPlaythroughEnds, redundantRoundValues));
+    System.out.println("Always redundant: ");
+    for (int i : alwaysRedundant(noRedundantPlaythroughEnds, redundantRoundPlaythroughEnds, redundantRoundValues)) {
+        System.out.println("Round: " + i);
+    }
 
 }
 
