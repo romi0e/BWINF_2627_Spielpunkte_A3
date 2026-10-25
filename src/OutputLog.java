@@ -29,6 +29,9 @@ public class OutputLog {
     public void printPlaythrough () {
         System.out.println("Current round: " + (currentRound + 1) );
         System.out.println("Current state of the game:");
+        if (playthroughstate.size() == 0) {
+                    System.out.println("No Rounds were played yet.");
+                }
         for (int i = 0; i < playthroughstate.size(); i++) {
                 System.out.println("Round " + (i + 1) + " (" + pointsPerRound.get(i) + " points): " +  playthroughstate.get(i));
         }
