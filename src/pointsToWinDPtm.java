@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class PointsToWinDPtm {
+class PointsToWinDPtm {
 
     ArrayList<PlaythroughEnd> collectedPlaythroughEnds = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();

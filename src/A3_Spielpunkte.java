@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.nio.file.Path;
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
@@ -13,7 +14,7 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-    String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Example_Files_BWINF\\punkte00.txt";
+    String filepath = Path.of("Example_Files_BWINF", "punkte00.txt").toString();
     String[] gameData = FileReader.AllLinesToString(filepath);
     
     // Eingelesene Werte in richtige Datenformate bringen
@@ -139,6 +140,5 @@ private static HashSet<int[]> intToBitArrays(int digits){
    }
 
 }
-
 
 
