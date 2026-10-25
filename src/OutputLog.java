@@ -14,7 +14,7 @@ public class OutputLog {
         this.redundantRound = redundantRound;
         for (int i = 0; i < playthroughstate.length; i++) {
             if ( playthroughstate[i] == null ) {
-                this.playthroughstate.add("not yet decided.");
+                continue; 
             } else if ( playthroughstate[i] == true ) {
                 this.playthroughstate.add("won.");
             } else if ( playthroughstate[i] == false ) {
@@ -28,7 +28,7 @@ public class OutputLog {
     }
 
     public void printPlaythrough () {
-        System.out.println("Current undecided round: " + currentRound );
+        System.out.println("Current round: " + currentRound );
         System.out.println("Current state of the game:");
         for (int i = 0; i < playthroughstate.size(); i++) {
                 System.out.println("Round " + i + " (" + pointsPerRound.get(i) + " points): " +  playthroughstate.get(i));
