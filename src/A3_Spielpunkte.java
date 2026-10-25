@@ -13,7 +13,7 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-    String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Example_Files_BWINF\\punkte02.txt";
+    String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Example_Files_BWINF\\punkte00.txt";
     String[] gameData = FileReader.AllLinesToString(filepath);
     
     // Eingelesene Werte in richtige Datenformate bringen
@@ -74,7 +74,7 @@ public class A3_Spielpunkte {
 }
  
 private static HashSet<int[]> intToBitArrays(int digits){
-
+    
         HashSet<int[]> BitArrays = new HashSet<>();
         if ( digits == 0) {
             BitArrays.add(new int[0]);
@@ -112,7 +112,6 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
 
     private static int sumOfWonRounds(Boolean[] playthrough, int[] pointsPerRound){
-
         int sumOfWonRounds = 0;
         for (int i = 0; i < pointsPerRound.length; i++) {
             if (playthrough[i] == null || playthrough[i] == false) {
@@ -125,8 +124,8 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
 
    public static HashSet<Integer> alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, HashSet<Integer> redundantRoundValues) {
-
     HashSet<Integer> redundantRoundNotUsedElsewhere = new HashSet<>();
+
     for (int i : redundantRoundValues) {
         for (int j = 0; j < noRedundantPlaythroughEnds.size(); j++) {
             for (int n = 0; n < noRedundantPlaythroughEnds.get(j).usedRounds.size(); n++) {
