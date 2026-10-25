@@ -27,7 +27,9 @@ public class A3_Spielpunkte {
 
     // main program:
 
-    ArrayList<PlaythroughEnd> allPlaythroughEnds = new ArrayList<>();
+    ArrayList<Integer> redundantRoundValues = new ArrayList<>();
+    ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds = new ArrayList<>();
+    ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds = new ArrayList<>();
     ArrayList<OutputLog> outputs = new ArrayList<>();
     for (int round = 0; round < rounds; round ++) {
         
@@ -41,9 +43,12 @@ public class A3_Spielpunkte {
             // addAllPlaythroughEnds(allPlaythroughEnds, reachesWinPointsThisRound);
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
-                allPlaythroughEnds.add(j);
                 if (DP.redundantRound(j) != -1 ) {
-                    outputs.add(new OutputLog(round, playthrough, j, pointsPerRound));
+                    outputs.add(new OutputLog(round, playthrough, j, pointsPerRound, DP.redundantRound(j)));
+                    redundantRoundValues.add(DP.redundantRound(j));
+                    redundantRoundPlaythroughEnds.add(j);
+                } else {
+                    noRedundantPlaythroughEnds.add(j);
                 }
             }
 
@@ -115,24 +120,27 @@ private static HashSet<int[]> intToBitArrays(int digits){
 
     // for secondary task:
 
-   public static int alwaysRedundant (ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, int[] pointsPerRound) {
+   public static int alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, ArrayList<Integer> redundantRoundValues) {
+    int redundantRoundNotUsedElsewhere = 0;
 
-    int[] redundantRounds = new int[redundantRoundPlaythroughEnds.size()];
-    for (int i = 0; i < redundantRoundPlaythroughEnds.size(); i++) {
-        redundantRounds[i] = redundantRoundPlaythroughEnds.get(i).redundantRound;
-    }
+     if (allEqual(redundantRoundValues)) {
+        redundantRoundNotUsedElsewhere += 1;
 
-    if (allEqual(redundantRounds)) {
-        return redundantRounds[0];
-    } else {
-        return -1;
-    }
+        for (PlaythroughEnd i : noRedundantPlaythroughEnds) {
+            for (int j = 0; j < i.usedRounds.size(); j++) {
+                if ( i.usedRounds.get(j) == redundantRoundValues.get(0)) {
+                    redundantRoundNotUsedElsewhere = 0;
+                }
+            }
+        }
+     }
+     return redundantRoundNotUsedElsewhere;
    }
 
-   public static Boolean allEqual (int[] redundantRounds) {
+   public static Boolean allEqual (ArrayList<Integer> redundantRounds) {
         int allEqual = 0;
-        for (int i = 0; i < redundantRounds.length - 1; i++) {
-            if (redundantRounds[i] != redundantRounds[i+1]) {
+        for (int i = 0; i < redundantRounds.size() - 1; i++) {
+            if (redundantRounds.get(i) != redundantRounds.get(i + 1)) {
                 allEqual = -1; 
             }
         }
