@@ -122,8 +122,6 @@ private static HashSet<int[]> intToBitArrays(int digits){
         return sumOfWonRounds; 
     }
 
-    // for secondary task:
-    // problem: mehrere Runden können immer Überflüssig sein: vielleicht lieber Array ausgeben
    public static ArrayList<Integer> alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, HashSet<Integer> redundantRoundValues) {
     ArrayList<Integer> redundantRoundNotUsedElsewhere = new ArrayList<>();
 
