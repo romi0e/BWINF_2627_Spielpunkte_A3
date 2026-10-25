@@ -39,4 +39,5 @@ public class OutputLog {
         System.out.println( "With this possible playthrough, round " + redundantRound + " was redundant for the win.");
         System.out.println(" ");
     }
+    
 }
