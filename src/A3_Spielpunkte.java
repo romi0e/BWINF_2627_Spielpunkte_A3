@@ -53,8 +53,6 @@ public class A3_Spielpunkte {
                     }
                 }
 
-            // Ausgabe: ,, Hier werden duplikate ausgegeben
-
                 for ( OutputLog output : outputs ) {
                     output.printPlaythrough();
                 }
@@ -63,11 +61,14 @@ public class A3_Spielpunkte {
     }
 
     // 2. Teil
-    System.out.println("Always redundant: ");
-    for (int i : alwaysRedundant(noRedundantPlaythroughEnds, redundantRoundPlaythroughEnds, redundantRoundValues)) {
-        System.out.println("Round: " + i);
+    if (alwaysRedundant(noRedundantPlaythroughEnds, redundantRoundPlaythroughEnds, redundantRoundValues).size() != 0) {
+        System.out.println("Always redundant: ");
+        for (int i : alwaysRedundant(noRedundantPlaythroughEnds, redundantRoundPlaythroughEnds, redundantRoundValues)) {
+            System.out.println("Round: " + i);
+        }
+    } else {
+        System.out.println("No single round is redundant in every possible playthrough.");
     }
-
 }
  
 private static HashSet<int[]> intToBitArrays(int digits){
