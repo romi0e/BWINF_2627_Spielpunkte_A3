@@ -42,7 +42,9 @@ public class A3_Spielpunkte {
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
                 allPlaythroughEnds.add(j);
-                outputs.add(new OutputLog(round, playthrough, j, pointsPerRound));
+                if (DP.redundantRound(j) != -1 ) {
+                    outputs.add(new OutputLog(round, playthrough, j, pointsPerRound));
+                }
             }
 
             // Ausgabe: ,, Hier werden duplikate ausgegeben
