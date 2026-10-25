@@ -1,6 +1,5 @@
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Set;
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
