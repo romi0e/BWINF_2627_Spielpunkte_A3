@@ -39,12 +39,12 @@ public class A3_Spielpunkte {
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
-            PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
-            if (sumOfWonRounds >= winPoints) {
+            if (sumOfWonRounds < winPoints) {
                 continue;
             }
+            
+            PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
             ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
-            // addAllPlaythroughEnds(allPlaythroughEnds, reachesWinPointsThisRound);
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
                 if (DP.redundantRound(j) != -1 ) {
