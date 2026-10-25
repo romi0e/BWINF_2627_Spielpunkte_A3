@@ -33,32 +33,37 @@ class PointsToWinDPtm {
         } else if (updateReachedSum(reachedSum, currentRound) >= winPoints) {
             reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
         }
+        
         return reachesWinPoints;
     }
 
     private int updateReachedSum(int reachedSum, int currentRound) {
+
         int updatedReachedSum = reachedSum + pointsPerRound.get(currentRound); 
+
         return updatedReachedSum;
     }
 
     private int overshoot(ArrayList<Integer> usedRounds){
-        
         int sum = sumOfWonRounds;
+
         for (int round : usedRounds){
             sum += pointsPerRound.get(round);
         }
         int overshoot = sum - winPoints;
+
         return overshoot;
     }
 
     public int redundantRound(PlaythroughEnd playthroughEnd){
-
         int redundantRound = -1;
+
         for (int j = 0; j < playthroughEnd.usedRounds.size(); j++){
             if ( playthroughEnd.overshoot >= pointsPerRound.get(playthroughEnd.usedRounds.get(j))){
                 redundantRound = playthroughEnd.usedRounds.get(j);
             }
         }
+
         return redundantRound;
     }
 
