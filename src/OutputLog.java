@@ -3,10 +3,20 @@ import java.util.ArrayList;
 public class OutputLog {
     
     int currentRound;
+    int redundantRound;
+    int rounds;
+    int winPoints;
     ArrayList<String> playthroughstate = new ArrayList<>();
     ArrayList<Integer> usedRounds = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
-    int redundantRound;
+
+    public OutputLog (int rounds, int[] pointsPerRound, int winPoints) {
+        this.rounds = rounds;
+        this.winPoints = winPoints;
+        for (int i = 0; i < pointsPerRound.length; i++) {
+            this.pointsPerRound.add(pointsPerRound[i]);
+        }
+    }
 
     public OutputLog (int currentRound, Boolean[] playthroughstate, PlaythroughEnd playthroughEnd, int[] pointsPerRound, int redundantRound) {
         this.currentRound = currentRound;
@@ -24,6 +34,20 @@ public class OutputLog {
             this.pointsPerRound.add(pointsPerRound[i]);
         }
         this.usedRounds = playthroughEnd.usedRounds;
+    }
+
+    public void printData() {
+        System.out.println("Input Data:");
+        System.out.println("Rounds: " + rounds);
+        System.out.println("Points given in each round: ");
+        System.out.print("{ " );
+        for (int i : pointsPerRound) {
+            System.out.print(i + " ");
+        }
+        System.out.print("}" );
+        System.out.println("Points needed to win: " + winPoints);
+        System.out.println();
+        System.out.println( "Possible ways to play the game leading to rounds that dont influence the outcome for the given playthrough:");
     }
 
     public void printPlaythrough () {
