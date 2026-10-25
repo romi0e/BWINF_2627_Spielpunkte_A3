@@ -78,17 +78,17 @@ private static HashSet<int[]> intToBitArrays(int digits){
         }
 
         for (int i = 0; i < Math.pow(2, digits) ; i++){
-            int num = i; 
+            int num = i;
             int[] bitArray = new int[digits];
 
             for (int j = 0; j < digits; j++){
                 bitArray[j] = num % 2;
-                num = (num + 1) / 2; 
+                num = (num + 1) / 2;
                 BitArrays.add(bitArray);
             }
-            }
+        }
         return BitArrays;
-    } 
+    }
 
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
             Boolean[] playthrough = new Boolean[rounds];
@@ -105,11 +105,11 @@ private static HashSet<int[]> intToBitArrays(int digits){
                 playthrough[i] = null;
             }
          
-        return playthrough; 
+        return playthrough;
     }
 
     private static int sumOfWonRounds(Boolean[] playthrough, int[] pointsPerRound){
-        int sumOfWonRounds = 0; 
+        int sumOfWonRounds = 0;
         for (int i = 0; i < pointsPerRound.length; i++) {
             if (playthrough[i] == null || playthrough[i] == false) {
                 continue;
@@ -117,7 +117,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
                 sumOfWonRounds += pointsPerRound[i];
             }
         }
-        return sumOfWonRounds; 
+        return sumOfWonRounds;
     }
 
    public static HashSet<Integer> alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, HashSet<Integer> redundantRoundValues) {
