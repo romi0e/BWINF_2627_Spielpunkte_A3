@@ -130,7 +130,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
     for (int i : redundantRoundValues) {
         for (int j = 0; j < noRedundantPlaythroughEnds.size(); j++) {
             for (int n = 0; n < noRedundantPlaythroughEnds.get(j).usedRounds.size(); n++) {
-                if (i == noRedundantPlaythroughEnds.get(j).usedRounds.get(n)) {
+                if (i != noRedundantPlaythroughEnds.get(j).usedRounds.get(n)) {
                     redundantRoundNotUsedElsewhere = i;
                 }
             }
