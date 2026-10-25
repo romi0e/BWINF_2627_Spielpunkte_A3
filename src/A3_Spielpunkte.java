@@ -13,7 +13,7 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-    String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Example_Files_BWINF\\punkte00.txt";
+    String filepath = "C:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Example_Files_BWINF\\punkte02.txt";
     String[] gameData = FileReader.AllLinesToString(filepath);
     
     // Eingelesene Werte in richtige Datenformate bringen
@@ -27,7 +27,7 @@ public class A3_Spielpunkte {
 
     // main program:
 
-    // ArrayList<PlaythroughEnd> allPlaythroughEnds = new ArrayList<>();
+    ArrayList<PlaythroughEnd> allPlaythroughEnds = new ArrayList<>();
     ArrayList<OutputLog> outputs = new ArrayList<>();
     for (int round = 0; round < rounds; round ++) {
         
@@ -41,17 +41,9 @@ public class A3_Spielpunkte {
             // addAllPlaythroughEnds(allPlaythroughEnds, reachesWinPointsThisRound);
 
             for (PlaythroughEnd j : reachesWinPointsThisRound) {
-
+                allPlaythroughEnds.add(j);
                 outputs.add(new OutputLog(round, playthrough, j, pointsPerRound));
             }
-            
-            // ololol denk dran, dass die Aufgabe noch einen 2. Teil hatte : alle usedRounds pro .txt file daraufprüfen, ob die gleiche 
-                // Runde redundant ist und ob das auch der Fall ist, wenn regulär gewonnen ist ??
-
-            // 1. gibt es Runden ohne redundant rounds? Dann -> Nein
-                // 2. sind alle Redundant Rounds die gleiche? -> Nein
-                // 1 & 2: Kann ohne die Runde das spiel gewonnen werden (simplere Frage, reicht dann)
-                // sum(alle) - runde < winPoints ? oder fehlt da irgendwas.. 
 
             // Ausgabe: ,, Hier werden duplikate ausgegeben
 
@@ -60,6 +52,12 @@ public class A3_Spielpunkte {
             }
         }
     }
+
+    // 2. Teil
+// 1. gibt es Runden ohne redundant rounds? Dann -> Nein
+                // 2. sind alle Redundant Rounds die gleiche? -> Nein
+                // 1 & 2: Kann ohne die Runde das spiel gewonnen werden (simplere Frage, reicht dann)
+                
 }
 
 // spart noch keine duplicates 
@@ -113,13 +111,36 @@ private static HashSet<int[]> intToBitArrays(int digits){
         return sumOfWonRounds; 
     }
 
-    /* 
-    public static void addAllPlaythroughEnds (ArrayList<PlaythroughEnd> allPlaythroughEnds, ArrayList<PlaythroughEnd> playthroughEnd) {
-        for (PlaythroughEnd i : playthroughEnd) {
-            allPlaythroughEnds.add(i);
-        }
+    // for secondary task:
+
+   public static int alwaysRedundant (ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, int[] pointsPerRound) {
+
+    int[] redundantRounds = new int[redundantRoundPlaythroughEnds.size()];
+    for (int i = 0; i < redundantRoundPlaythroughEnds.size(); i++) {
+        redundantRounds[i] = redundantRoundPlaythroughEnds.get(i).redundantRound;
     }
-    */
+
+    if (allEqual(redundantRounds)) {
+        return redundantRounds[0];
+    } else {
+        return -1;
+    }
+   }
+
+   public static Boolean allEqual (int[] redundantRounds) {
+        int allEqual = 0;
+        for (int i = 0; i < redundantRounds.length - 1; i++) {
+            if (redundantRounds[i] != redundantRounds[i+1]) {
+                allEqual = -1; 
+            }
+        }
+        if (allEqual == 0) {
+            return true;
+        } else {
+            return false; 
+        }
+   }
+
 }
 
 
