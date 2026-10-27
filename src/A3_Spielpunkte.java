@@ -26,9 +26,11 @@ public class A3_Spielpunkte {
     }
     int winPoints = Integer.parseInt(inputData[inputData.length - 1]);
 
+    OutputLog data = new OutputLog(rounds, pointsPerRound, winPoints);
+    data.printStartData();
     // 1. main algorithm
 
-    ArrayList<OutputLog> outputs = new ArrayList<>();
+    
     for (int round = 0; round < rounds - 1; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -36,23 +38,22 @@ public class A3_Spielpunkte {
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
+            ArrayList<OutputLog> outputs = new ArrayList<>();
             if (sumOfWonRounds < winPoints) {
 
                 PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                 ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
                     
-                    if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
+                    if (DP.compareRedundantRounds(reachesWinPointsThisRound) == true) {
                         int redundantRound = DP.redundantRound(reachesWinPointsThisRound.get(0));
                         outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRound));
                     }
-
-
                 }
 
-                //for ( OutputLog output : outputs ) {
-                //    output.printPlaythrough();
-                //}
+                for ( OutputLog output : outputs ) {
+                    output.printPlaythrough();
+                }
             }
         }
     }

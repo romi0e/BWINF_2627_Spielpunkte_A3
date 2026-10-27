@@ -46,16 +46,18 @@ public class OutputLog {
         System.out.println("Points given in each round: ");
         System.out.print("{ " );
         for (int i : pointsPerRound) {
-            System.out.print(i + ", ");
+            System.out.print(i + " ");
         }
         System.out.print("}" );
+        System.out.println();
         System.out.println("Points needed to win: " + winPoints);
         System.out.println();
         System.out.println( "Playthroughs where a round becomes redundant for every possible way to win:");
+        System.out.println();
     }
 
     public void printPlaythrough () {
-        System.out.println("Current round: " + (currentRound + 1) );
+        System.out.println("Current unplayed round: " + (currentRound + 1) );
         System.out.println("Current state of the game:");
         if (playthroughstate.size() == 0) {
                     System.out.println("No Rounds were played yet.");
@@ -63,16 +65,19 @@ public class OutputLog {
         for (int i = 0; i < playthroughstate.size(); i++) {
                 System.out.println("Round " + (i + 1) + " with " + pointsPerRound.get(i) + " points was " +  playthroughstate.get(i));
         }
+        System.out.println();
         System.out.println("At this point of the game it's possible to win the game with these combinations of won rounds: ");
         for (PlaythroughEnd playthrough : reachesWinPoints) {
             System.out.println("possible Playthroughend: ");
-            System.out.print("additional rounds needed to win: ");
+            System.out.println("additional rounds needed to win: ");
             for (int i = 0; i < playthrough.usedRounds.size(); i++) {
-                System.out.println( "Round " + (playthrough.usedRounds.get(i) + 1) + " with " + pointsPerRound.get(i) + ", " );
+                System.out.println( "Round " + (playthrough.usedRounds.get(i) + 1) + " with " + pointsPerRound.get(playthrough.usedRounds.get(i)) + " " );
             }
             System.out.println("In this playthroughend, round " + redundantRound + " was redundant");
         }
         System.out.println("Since round " + redundantRound + " was redundant in every possibility to still win the game, it's always unentertaining to watch.");
+        System.out.println();
+        System.out.println();
     }   
 
 }
