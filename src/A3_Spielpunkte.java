@@ -64,14 +64,7 @@ public class A3_Spielpunkte {
 
     // 2. part of task
 
-    if (alwaysRedundant(noRedundantPlaythroughEnds, redundantPlaythroughEnds, redundantRoundValues).size() != 0) {
-        System.out.println("Always redundant: ");
-        for (int i : alwaysRedundant(noRedundantPlaythroughEnds, redundantPlaythroughEnds, redundantRoundValues)) {
-            System.out.println("Round: " + i);
-        }
-    } else {
-        System.out.println("No single round is redundant in every possible playthrough.");
-    }
+    
 }
  
 private static HashSet<int[]> intToBitArrays(int digits){
@@ -123,21 +116,6 @@ private static HashSet<int[]> intToBitArrays(int digits){
         }
         return sumOfWonRounds;
     }
-
-   public static HashSet<Integer> alwaysRedundant (ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds, ArrayList<PlaythroughEnd> redundantRoundPlaythroughEnds, HashSet<Integer> redundantRoundValues) {
-    HashSet<Integer> redundantRoundNotUsedElsewhere = new HashSet<>();
-
-    for (int i : redundantRoundValues) {
-        for (int j = 0; j < noRedundantPlaythroughEnds.size(); j++) {
-            for (int n = 0; n < noRedundantPlaythroughEnds.get(j).usedRounds.size(); n++) {
-                if (i != noRedundantPlaythroughEnds.get(j).usedRounds.get(n)) {
-                    redundantRoundNotUsedElsewhere.add(i);
-                }
-            }
-        }
-    }
-     return redundantRoundNotUsedElsewhere;
-   }
 
 }
 
