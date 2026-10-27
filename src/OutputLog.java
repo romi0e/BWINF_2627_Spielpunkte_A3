@@ -18,7 +18,7 @@ public class OutputLog {
         }
     }
 
-    public OutputLog (int currentRound, Boolean[] playthroughstate, PlaythroughEnd playthroughEnd, int[] pointsPerRound, int redundantRound) {
+    public OutputLog (int currentRound, Boolean[] playthroughstate, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, int redundantRound) {
         this.currentRound = currentRound;
         this.redundantRound = redundantRound;
         for (int i = 0; i < playthroughstate.length; i++) {
@@ -33,7 +33,7 @@ public class OutputLog {
         for (int i = 0; i < pointsPerRound.length; i++) {
             this.pointsPerRound.add(pointsPerRound[i]);
         }
-        this.usedRounds = playthroughEnd.usedRounds;
+        
     }
 
     public void printData() {
