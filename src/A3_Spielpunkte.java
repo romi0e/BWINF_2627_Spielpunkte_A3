@@ -31,6 +31,7 @@ public class A3_Spielpunkte {
     // 1. main algorithm
 
     
+    ArrayList<OutputLog> outputs = new ArrayList<>();    
     for (int round = 0; round < rounds - 1; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -38,7 +39,6 @@ public class A3_Spielpunkte {
             Boolean[] playthrough = playthroughState(bitArray, rounds);
             int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
 
-            ArrayList<OutputLog> outputs = new ArrayList<>();
             if (sumOfWonRounds < winPoints) {
 
                 PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
