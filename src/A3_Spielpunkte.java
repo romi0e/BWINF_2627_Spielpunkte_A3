@@ -28,11 +28,8 @@ public class A3_Spielpunkte {
 
     // 1. main algorithm
 
-    HashSet<Integer> redundantRoundValues = new HashSet<>();
-    ArrayList<PlaythroughEnd> redundantPlaythroughEnds = new ArrayList<>();
-    ArrayList<PlaythroughEnd> noRedundantPlaythroughEnds = new ArrayList<>();
-
-    for (int round = 0; round < rounds; round ++) {
+    ArrayList<OutputLog> outputs = new ArrayList<>();
+    for (int round = 0; round < rounds - 1; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
         for (int[] bitArray : bitArrays){
@@ -43,21 +40,20 @@ public class A3_Spielpunkte {
 
                 PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                 ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
-                
-                ArrayList<OutputLog> outputs = new ArrayList<>();
-                for (PlaythroughEnd j : reachesWinPointsThisRound) {
-                    if (DP.redundantRound(j) != -1 ) {
-                        outputs.add(new OutputLog(round, playthrough, j, pointsPerRound, DP.redundantRound(j)));
-                        redundantRoundValues.add(DP.redundantRound(j));
-                        redundantPlaythroughEnds.add(j);
-                    } else {
-                        noRedundantPlaythroughEnds.add(j);
+                    
+                    Boolean help = DP.compareRedundantRounds(reachesWinPointsThisRound);
+                    System.out.println(help);
+                    if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
+                        int redundantRound = DP.redundantRound(reachesWinPointsThisRound.get(0));
+                        outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRound));
                     }
+
+
                 }
 
-                for ( OutputLog output : outputs ) {
-                    output.printPlaythrough();
-                }
+                //for ( OutputLog output : outputs ) {
+                //    output.printPlaythrough();
+                //}
             }
         }
     }
@@ -65,7 +61,7 @@ public class A3_Spielpunkte {
     // 2. part of task
 
     
-}
+
  
 private static HashSet<int[]> intToBitArrays(int digits){
     
