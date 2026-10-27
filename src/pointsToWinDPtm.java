@@ -38,7 +38,6 @@ class PointsToWinDPtm {
     }
 
     private int updateReachedSum(int reachedSum, int currentRound) {
-
         int updatedReachedSum = reachedSum + pointsPerRound.get(currentRound); 
 
         return updatedReachedSum;
