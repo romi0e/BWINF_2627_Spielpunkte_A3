@@ -1,3 +1,4 @@
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 class PointsToWinDPtm {
@@ -64,6 +65,18 @@ class PointsToWinDPtm {
         }
 
         return redundantRound;
+    }
+
+    public Boolean compareRedundantRounds(ArrayList<PlaythroughEnd> playthroughEnds ) {
+        Boolean sameRedundantRound = true; 
+
+        for (int i = 0; i < playthroughEnds.size() - 1; i++) {
+            if (redundantRound(playthroughEnds.get(i)) == -1 || redundantRound(playthroughEnds.get(i)) != redundantRound(playthroughEnds.get(i+1))) {
+                sameRedundantRound = false;
+            }
+        }
+
+        return sameRedundantRound;
     }
 
 }
