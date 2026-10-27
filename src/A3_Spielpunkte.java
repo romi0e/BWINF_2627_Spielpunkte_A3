@@ -57,12 +57,7 @@ public class A3_Spielpunkte {
             }
         }
     }
-
-    // 2. part of task
-
-    
-
- 
+   
 private static HashSet<int[]> intToBitArrays(int digits){
     
         HashSet<int[]> BitArrays = new HashSet<>();

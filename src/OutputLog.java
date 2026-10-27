@@ -7,7 +7,7 @@ public class OutputLog {
     int rounds;
     int winPoints;
     ArrayList<String> playthroughstate = new ArrayList<>();
-    ArrayList<Integer> usedRounds = new ArrayList<>();
+    ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
 
     public OutputLog (int rounds, int[] pointsPerRound, int winPoints) {
@@ -33,21 +33,25 @@ public class OutputLog {
         for (int i = 0; i < pointsPerRound.length; i++) {
             this.pointsPerRound.add(pointsPerRound[i]);
         }
+        for (int i = 0; i < playthroughEnd.size(); i++) {
+            this.reachesWinPoints.add(playthroughEnd.get(i));
+        }
         
     }
 
-    public void printData() {
+
+    public void printStartData() {
         System.out.println("Input Data:");
         System.out.println("Rounds: " + rounds);
         System.out.println("Points given in each round: ");
         System.out.print("{ " );
         for (int i : pointsPerRound) {
-            System.out.print(i + " ");
+            System.out.print(i + ", ");
         }
         System.out.print("}" );
         System.out.println("Points needed to win: " + winPoints);
         System.out.println();
-        System.out.println( "Possible ways to play the game leading to rounds that dont influence the outcome for the given playthrough:");
+        System.out.println( "Playthroughs where a round becomes redundant for every possible way to win:");
     }
 
     public void printPlaythrough () {
@@ -57,14 +61,18 @@ public class OutputLog {
                     System.out.println("No Rounds were played yet.");
                 }
         for (int i = 0; i < playthroughstate.size(); i++) {
-                System.out.println("Round " + (i + 1) + " (" + pointsPerRound.get(i) + " points): " +  playthroughstate.get(i));
+                System.out.println("Round " + (i + 1) + " with " + pointsPerRound.get(i) + " points was " +  playthroughstate.get(i));
         }
-        System.out.println("Game can be won by also winning: ");
-        for (int i = 0; i < usedRounds.size(); i++) {
-            System.out.println("Round " + (usedRounds.get(i) + 1) + " (" + pointsPerRound.get(usedRounds.get(i)) + " points)");
+        System.out.println("At this point of the game it's possible to win the game with these combinations of won rounds: ");
+        for (PlaythroughEnd playthrough : reachesWinPoints) {
+            System.out.println("possible Playthroughend: ");
+            System.out.print("additional rounds needed to win: ");
+            for (int i = 0; i < playthrough.usedRounds.size(); i++) {
+                System.out.println( "Round " + (playthrough.usedRounds.get(i) + 1) + " with " + pointsPerRound.get(i) + ", " );
+            }
+            System.out.println("In this playthroughend, round " + redundantRound + " was redundant");
         }
-        System.out.println( "With this possible playthrough, round " + (redundantRound + 1) + " was redundant for the win.");
-        System.out.println(" ");
-    }
+        System.out.println("Since round " + redundantRound + " was redundant in every possibility to still win the game, it's always unentertaining to watch.");
+    }   
 
 }
