@@ -69,12 +69,16 @@ class PointsToWinDPtm {
 
     public Boolean compareRedundantRounds(ArrayList<PlaythroughEnd> playthroughEnds ) {
          
-        if (playthroughEnds.size() == 0 || (playthroughEnds.size() == 1 && redundantRound(playthroughEnds.get(0)) == -1)) {
+        if (playthroughEnds.isEmpty()) {
             return false;
         }
 
+        int redundantRound = redundantRound(playthroughEnds.get(0));
+        if (redundantRound == -1) {
+            return false;
+        }
         for (int i = 0; i < playthroughEnds.size() - 1; i++) {
-            if (redundantRound(playthroughEnds.get(i)) == -1 || redundantRound(playthroughEnds.get(i)) != redundantRound(playthroughEnds.get(i+1))) {
+            if (redundantRound(playthroughEnds.get(i)) != redundantRound) {
                 return false;
             }
         }
