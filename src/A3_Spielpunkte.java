@@ -14,7 +14,7 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-    String filepath = Path.of("Example_Files_BWINF", "punkte00.txt").toString();
+    String filepath = Path.of("Example_Files_BWINF", "punkte02.txt").toString();
     String[] inputData = FileReader.AllLinesToString(filepath);
     
     // Eingelesene Werte in richtige Datenformate bringen
