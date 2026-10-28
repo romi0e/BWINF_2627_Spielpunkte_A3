@@ -76,6 +76,7 @@ class PointsToWinDPtm {
         Boolean redundantRoundExists = false;
         int lastRedundant = -1;
         ArrayList<Integer> redundantRounds = new ArrayList<>();
+
         for (PlaythroughEnd i : playthroughEnds) {
             redundantRounds.add(redundantRound(i));
             if (redundantRound(i) != -1) {
@@ -89,7 +90,7 @@ class PointsToWinDPtm {
         } 
 
         for (int i : redundantRounds) {
-            if (lastRedundant != -1 || lastRedundant != i) {            
+            if (i != -1 && lastRedundant != i) {            
                 return false;
             }
         }
