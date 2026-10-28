@@ -46,9 +46,11 @@ public class A3_Spielpunkte {
                     
                     
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
-                        int redundantRound = -1;
-
-                        outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRound));
+                        ArrayList<Integer> redundantRounds = new ArrayList<>();
+                        for (PlaythroughEnd i : reachesWinPointsThisRound) {
+                            redundantRounds.add(DP.redundantRound(i));
+                        }
+                        outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
                     }
                 }
 
