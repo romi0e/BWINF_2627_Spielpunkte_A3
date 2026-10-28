@@ -30,7 +30,8 @@ public class A3_Spielpunkte {
     data.printStartData();
 
     // 1. main algorithm
-    Boolean equalRedundantRound = true;
+    // Boolean equalRedundantRound = true;
+
     for (int round = 0; round < rounds; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -52,17 +53,23 @@ public class A3_Spielpunkte {
                         outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
                     } 
                     
+                    /*
                     if (outputs.size() != reachesWinPointsThisRound.size()) {
                         equalRedundantRound = false;
                     }
+                    */
                 }
 
-                for ( int i = 0; i < outputs.size() - 1; i++) {
+                
+                for ( int i = 0; i < outputs.size(); i++) {
                     outputs.get(i).printPlaythrough();
-                    if (outputs.get(i).getRedundantRound() != outputs.get(i + 1).getRedundantRound()) {
-                        equalRedundantRound = false;
-                    }
                 }
+                
+                    //if (outputs.get(i).getRedundantRound() != outputs.get(i + 1).getRedundantRound()) {
+                    //    equalRedundantRound = false;
+                    //}
+                
+                /* 
                 if (outputs.size() != 0) {
                     outputs.get((outputs.size() - 1)).printPlaythrough();
                 }
@@ -73,6 +80,7 @@ public class A3_Spielpunkte {
                 } else {
                     System.out.println(" There is no round that is redundant independent of the playthroughstate.");
                 }
+                */
             }
         }
     }
