@@ -72,21 +72,23 @@ public class OutputLog {
         System.out.println(" ");
         
         int currentRedundantRound = -1;
+        int redundantRound = -1;
         for (int i = 0; i < reachesWinPoints.size(); i++) {
             currentRedundantRound = redundantRounds.get(i);
-            System.out.println("Combination rounds that can be won to win the game: ");
+            System.out.println("Combination of rounds that can be won to win the game: ");
             for (int j = 0; j < reachesWinPoints.get(i).usedRounds.size(); j++) {
                 System.out.println( "Round " + (reachesWinPoints.get(i).usedRounds.get(j) + 1) + " with " + pointsPerRound.get(reachesWinPoints.get(i).usedRounds.get(j)) + " Points" );
             }
             if (currentRedundantRound != -1) {
                 System.out.println("In this playthroughend, round " + (currentRedundantRound + 1) + " was redundant");
+                redundantRound = currentRedundantRound;
             } else {
                 System.out.println("In this playthroughend, no round was redundant");
             }
             System.out.println();
         }
         System.out.println();
-        System.out.println("Since round " + (currentRedundantRound + 1) + " was redundant in every possibility to still win the game, it's always unentertaining to watch.");
+        System.out.println("Since round " + (redundantRound + 1) + " was redundant in every possibility to still win the game, it's always unentertaining to watch.");
         System.out.println();
         System.out.println();
     }   
