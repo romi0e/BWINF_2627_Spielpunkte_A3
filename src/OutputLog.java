@@ -59,8 +59,8 @@ public class OutputLog {
     public void printPlaythrough () {
         System.out.println(" ");
         System.out.println("Current unplayed round: " + (currentRound + 1) );
+        System.out.println();
         System.out.println("Current state of the game:");
-        System.out.println(" ");
         if (playthroughstate.size() == 0) {
                     System.out.println("No Rounds were played yet.");
                 }
@@ -74,8 +74,7 @@ public class OutputLog {
         int currentRedundantRound = -1;
         for (int i = 0; i < reachesWinPoints.size(); i++) {
             currentRedundantRound = redundantRounds.get(i);
-            System.out.println("possible Playthroughend: ");
-            System.out.println("additional rounds needed to win: ");
+            System.out.println("Combination rounds that can be won to win the game: ");
             for (int j = 0; j < reachesWinPoints.get(i).usedRounds.size(); j++) {
                 System.out.println( "Round " + (reachesWinPoints.get(i).usedRounds.get(j) + 1) + " with " + pointsPerRound.get(reachesWinPoints.get(i).usedRounds.get(j)) + " Points" );
             }
@@ -84,6 +83,7 @@ public class OutputLog {
             } else {
                 System.out.println("In this playthroughend, no round was redundant");
             }
+            System.out.println();
         }
         System.out.println();
         System.out.println("Since round " + (currentRedundantRound + 1) + " was redundant in every possibility to still win the game, it's always unentertaining to watch.");

@@ -43,8 +43,6 @@ public class A3_Spielpunkte {
                 PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                 ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
-                    
-                    
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
                         ArrayList<Integer> redundantRounds = new ArrayList<>();
                         for (PlaythroughEnd i : reachesWinPointsThisRound) {
