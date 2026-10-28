@@ -28,8 +28,9 @@ public class A3_Spielpunkte {
 
     OutputLog data = new OutputLog(rounds, pointsPerRound, winPoints);
     data.printStartData();
-    // 1. main algorithm
 
+    // 1. main algorithm
+    Boolean equalRedundantRound = true;
     for (int round = 0; round < rounds; round ++) {
         
         HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -49,11 +50,24 @@ public class A3_Spielpunkte {
                             redundantRounds.add(DP.redundantRound(i));
                         }
                         outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
+                    } 
+                    
+                    if (outputs.size() != reachesWinPointsThisRound.size()) {
+                        equalRedundantRound = false;
                     }
                 }
 
-                for ( OutputLog output : outputs ) {
-                    output.printPlaythrough();
+                for ( int i = 0; i < outputs.size() - 1; i++) {
+                    outputs.get(i).printPlaythrough();
+                    if (outputs.get(i).getRedundantRound() != outputs.get(i + 1).getRedundantRound()) {
+                        equalRedundantRound = false;
+                    }
+                }
+                outputs.get((outputs.size() - 1)).printPlaythrough();
+
+                if (equalRedundantRound) {
+                    System.out.println();
+                    System.out.println(" There is no way to win the game, where Round " + outputs.get(0).redundantRound + " is needed to win the game.");
                 }
             }
         }
