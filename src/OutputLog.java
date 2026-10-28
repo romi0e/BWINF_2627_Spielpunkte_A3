@@ -2,9 +2,10 @@ import java.util.ArrayList;
 
 public class OutputLog {
     
-    int currentRound;;
+    int currentRound;
     int rounds;
     int winPoints;
+    int redundantRound = -1;
     ArrayList<Integer> redundantRounds;
     ArrayList<String> playthroughstate = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
@@ -72,7 +73,6 @@ public class OutputLog {
         System.out.println(" ");
         
         int currentRedundantRound = -1;
-        int redundantRound = -1;
         for (int i = 0; i < reachesWinPoints.size(); i++) {
             currentRedundantRound = redundantRounds.get(i);
             System.out.println("Combination of rounds that can be won to win the game: ");
@@ -92,5 +92,9 @@ public class OutputLog {
         System.out.println();
         System.out.println();
     }   
+
+    public int getRedundantRound () {
+        return redundantRound;
+    }
 
 }
