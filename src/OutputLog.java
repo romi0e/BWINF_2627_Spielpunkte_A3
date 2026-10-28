@@ -2,8 +2,7 @@ import java.util.ArrayList;
 
 public class OutputLog {
     
-    int currentRound;
-    int redundantRound;
+    int currentRound;;
     int rounds;
     int winPoints;
     ArrayList<String> playthroughstate = new ArrayList<>();
@@ -18,9 +17,9 @@ public class OutputLog {
         }
     }
 
-    public OutputLog (int currentRound, Boolean[] playthroughstate, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, int redundantRound) {
+    public OutputLog (int currentRound, Boolean[] playthroughstate, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, ArrayList<Integer> redundantRound) {
         this.currentRound = currentRound;
-        this.redundantRound = redundantRound;
+        ArrayList<Integer> redundantRounds = new ArrayList<>(redundantRound);
         for (int i = 0; i < playthroughstate.length; i++) {
             if ( playthroughstate[i] == null ) {
                 continue;
