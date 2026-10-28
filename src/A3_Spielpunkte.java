@@ -63,11 +63,15 @@ public class A3_Spielpunkte {
                         equalRedundantRound = false;
                     }
                 }
-                outputs.get((outputs.size() - 1)).printPlaythrough();
+                if (outputs.size() != 0) {
+                    outputs.get((outputs.size() - 1)).printPlaythrough();
+                }
 
+                System.out.println();
                 if (equalRedundantRound) {
-                    System.out.println();
                     System.out.println(" There is no way to win the game, where Round " + outputs.get(0).redundantRound + " is needed to win the game.");
+                } else {
+                    System.out.println(" There is no round that is redundant independent of the playthroughstate.");
                 }
             }
         }
