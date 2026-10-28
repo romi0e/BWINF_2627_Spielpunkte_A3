@@ -30,7 +30,6 @@ public class A3_Spielpunkte {
     data.printStartData();
 
     // 1. main algorithm
-    // Boolean equalRedundantRound = true;
 
     for (int round = 0; round < rounds; round ++) {
         
@@ -45,43 +44,22 @@ public class A3_Spielpunkte {
                 PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                 ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
-                    if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
-                        ArrayList<Integer> redundantRounds = new ArrayList<>();
-                        for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                            redundantRounds.add(DP.redundantRound(i));
-                        }
-                        outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
-                    } 
-                    
-                    /*
-                    if (outputs.size() != reachesWinPointsThisRound.size()) {
-                        equalRedundantRound = false;
-                    }
-                    */
+                ArrayList<Integer> redundantRounds = new ArrayList<>();
+                for (PlaythroughEnd i : reachesWinPointsThisRound) {
+                    redundantRounds.add(DP.redundantRound(i));
                 }
+                
 
-                
-                for ( int i = 0; i < outputs.size(); i++) {
-                    outputs.get(i).printPlaythrough();
-                }
-                
-                    //if (outputs.get(i).getRedundantRound() != outputs.get(i + 1).getRedundantRound()) {
-                    //    equalRedundantRound = false;
-                    //}
-                
-                /* 
-                if (outputs.size() != 0) {
-                    outputs.get((outputs.size() - 1)).printPlaythrough();
-                }
-
-                System.out.println();
-                if (equalRedundantRound) {
-                    System.out.println(" There is no way to win the game, where Round " + outputs.get(0).redundantRound + " is needed to win the game.");
-                } else {
-                    System.out.println(" There is no round that is redundant independent of the playthroughstate.");
-                }
-                */
+                if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
+                    outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
+                }     
             }
+
+                
+            for ( int i = 0; i < outputs.size(); i++) {
+                outputs.get(i).printPlaythrough();
+            }
+        }
         }
     }
    
@@ -133,6 +111,20 @@ private static HashSet<int[]> intToBitArrays(int digits){
             }
         }
         return sumOfWonRounds;
+    }
+
+    private static Boolean eqaulRedundantRound (ArrayList<Integer> redundantRounds, ArrayList<PlaythroughEnd> reachesWinPoints) {
+        PointsToWinDPtm redundant = new PointsToWinDPtm(0, 0,     null, 0);
+
+        for (int i = 0; i < reachesWinPoints.size(); i++) {
+            if () {
+
+            }
+        }
+
+        // an alle redundant rounds aus allen playthroughstates ranjkommen und diese dann vergleichen mal gucken ugh
+
+        return true;
     }
 
 }
