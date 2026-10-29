@@ -8,5 +8,4 @@ public class PlaythroughEnd {
         this.usedRounds = usedRounds;
         this.overshoot = overshoot;
     }
-
 }

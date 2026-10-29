@@ -29,7 +29,7 @@ public class A3_Spielpunkte {
     OutputLog data = new OutputLog(rounds, pointsPerRound, winPoints);
     data.printStartData();
 
-    // 1. main algorithm
+    // Hauptalgorithm
 
     for (int round = 0; round < rounds; round ++) {
         
