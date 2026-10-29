@@ -17,7 +17,6 @@ class PointsToWinDPtm {
         for (int i : pointsPerRound) {
             this.pointsPerRound.add(i);
         }
-        
     }
 
     public ArrayList<PlaythroughEnd> DP (int currentRound, int reachedSum, ArrayList<Integer> usedRounds) {
@@ -40,42 +39,39 @@ class PointsToWinDPtm {
 
     private int updateReachedSum(int reachedSum, int currentRound) {
         int updatedReachedSum = reachedSum + pointsPerRound.get(currentRound); 
-
         return updatedReachedSum;
     }
 
-    private int overshoot(ArrayList<Integer> usedRounds){
+    private int overshoot(ArrayList<Integer> usedRounds) {
         int sum = sumOfWonRounds;
 
         for (int round : usedRounds){
             sum += pointsPerRound.get(round);
         }
         int overshoot = sum - winPoints;
-
         return overshoot;
     }
 
-    public int redundantRound(PlaythroughEnd playthroughEnd){
+    public int redundantRound(PlaythroughEnd playthroughEnd) {
         int redundantRound = -1;
 
-        for (int j = 0; j < playthroughEnd.usedRounds.size(); j++){
-            if ( playthroughEnd.overshoot >= pointsPerRound.get(playthroughEnd.usedRounds.get(j))){
+        for (int j = 0; j < playthroughEnd.usedRounds.size(); j++) {
+            if ( playthroughEnd.overshoot >= pointsPerRound.get(playthroughEnd.usedRounds.get(j))) {
                 redundantRound = playthroughEnd.usedRounds.get(j);
             }
         }
-
         return redundantRound;
     }
 
     public Boolean compareRedundantRounds(ArrayList<PlaythroughEnd> playthroughEnds ) {
 
-        if (playthroughEnds.isEmpty()) {
-            return false;
-        }
-
         Boolean redundantRoundExists = false;
         int lastRedundant = -1;
         ArrayList<Integer> redundantRounds = new ArrayList<>();
+
+        if (playthroughEnds.isEmpty()) {
+            return false;
+        }
 
         for (PlaythroughEnd i : playthroughEnds) {
             redundantRounds.add(redundantRound(i));
@@ -87,14 +83,13 @@ class PointsToWinDPtm {
         
         if (!redundantRoundExists) {
             return false;
-        } 
+        }
 
         for (int i : redundantRounds) {
             if (i != -1 && lastRedundant != i) {            
                 return false;
             }
         }
-
         return true;
     }
 
