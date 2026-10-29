@@ -2,13 +2,14 @@ import java.util.ArrayList;
 
 class PointsToWinDPtm {
 
-    ArrayList<PlaythroughEnd> collectedPlaythroughEnds = new ArrayList<>();
-    ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
-    ArrayList<Integer> pointsPerRound = new ArrayList<>();
     int sumOfWonRounds;
     int startRound;
     int winPoints;
 
+    ArrayList<PlaythroughEnd> collectedPlaythroughEnds = new ArrayList<>();
+    ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
+    ArrayList<Integer> pointsPerRound = new ArrayList<>();
+    
     public PointsToWinDPtm (int sumOfWonRounds, int startRound, int[] pointsPerRound, int winPoints) {
         this.sumOfWonRounds = sumOfWonRounds;
         this.startRound = startRound;
