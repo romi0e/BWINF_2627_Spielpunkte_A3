@@ -12,54 +12,55 @@ public class A3_Spielpunkte {
     //   return;
     //}
 
-    //String filepath = args[0];
+        //String filepath = args[0];
 
-    String filepath = Path.of("Example_Files_BWINF", "punkte02.txt").toString();
-    String[] inputData = FileReader.AllLinesToString(filepath);
+        String filepath = Path.of("Example_Files_BWINF", "punkte02.txt").toString();
+        String[] inputData = FileReader.AllLinesToString(filepath);
     
-    // Eingelesene Werte in richtige Datenformate bringen
+        // sorting data into datastructures to work with
     
-    int rounds = Integer.parseInt(inputData[0]);
-    int[] pointsPerRound = new int[rounds];
-    for (int i = 1; i <= rounds; i++) {
-        pointsPerRound[i - 1] = Integer.parseInt(inputData[i]);
-    }
-    int winPoints = Integer.parseInt(inputData[inputData.length - 1]);
-
-    OutputLog data = new OutputLog(rounds, pointsPerRound, winPoints);
-    data.printStartData();
-
-    // Hauptalgorithm
-
-    for (int round = 0; round < rounds; round ++) {
-        
-        HashSet<int[]> bitArrays = intToBitArrays(round);
-        for (int[] bitArray : bitArrays){
-            Boolean[] playthrough = playthroughState(bitArray, rounds);
-            int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
-
-            ArrayList<OutputLog> outputs = new ArrayList<>();
-            if (sumOfWonRounds < winPoints) {
-
-                PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
-                ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
-
-                ArrayList<Integer> redundantRounds = new ArrayList<>();
-                for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                    redundantRounds.add(DP.redundantRound(i));
-                }
-                
-
-                if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
-                    outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
-                }     
-            }
-
-                
-            for ( int i = 0; i < outputs.size(); i++) {
-                outputs.get(i).printPlaythrough();
-            }
+        int rounds = Integer.parseInt(inputData[0]);
+        int[] pointsPerRound = new int[rounds];
+        for (int i = 1; i <= rounds; i++) {
+            pointsPerRound[i - 1] = Integer.parseInt(inputData[i]);
         }
+        int winPoints = Integer.parseInt(inputData[inputData.length - 1]);
+
+        OutputLog data = new OutputLog(rounds, pointsPerRound, winPoints);
+        data.printStartData();
+
+        // mainalgorithm
+
+        for (int round = 0; round < rounds; round ++) {
+
+            HashSet<int[]> bitArrays = intToBitArrays(round);
+
+            for (int[] bitArray : bitArrays) {
+                Boolean[] playthrough = playthroughState(bitArray, rounds);
+                int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
+
+                ArrayList<OutputLog> outputs = new ArrayList<>();
+
+                if (sumOfWonRounds < winPoints) {
+
+                    PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
+                    ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
+
+                    ArrayList<Integer> redundantRounds = new ArrayList<>();
+                    for (PlaythroughEnd i : reachesWinPointsThisRound) {
+                        redundantRounds.add(DP.redundantRound(i));
+                    }
+                
+
+                    if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
+                        outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
+                    }     
+                }
+
+                for ( int i = 0; i < outputs.size(); i++) {
+                    outputs.get(i).printPlaythrough();
+                }
+            }
         }
     }
    
