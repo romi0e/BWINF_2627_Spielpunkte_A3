@@ -14,8 +14,10 @@ class PointsToWinDPtm {
         this.sumOfWonRounds = sumOfWonRounds;
         this.startRound = startRound;
         this.winPoints = winPoints;
-        for (int i : pointsPerRound) {
-            this.pointsPerRound.add(i);
+        if (pointsPerRound.length != 0) {
+            for (int i : pointsPerRound) {
+                this.pointsPerRound.add(i);
+            }
         }
     }
 
