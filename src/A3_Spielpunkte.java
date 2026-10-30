@@ -130,6 +130,18 @@ private static HashSet<int[]> intToBitArrays(int digits){
         return usedRounds;
     }
 
+    private static Boolean equalRedundantRound (HashSet<Integer> usedRounds, ArrayList<Integer> redundantRounds) {
+        
+        for (int usedRound : usedRounds) {
+            for (int redundantRound : redundantRounds) {
+                if ( usedRound == redundantRound) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
 
 }
 
