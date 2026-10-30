@@ -31,7 +31,7 @@ public class A3_Spielpunkte {
 
         // mainalgorithm
 
-        HashSet<Integer> allRedundantRounds = new HashSet<>();
+        ArrayList<Integer> allRedundantRounds = new ArrayList<>();
         HashSet<Integer> noRedundantRounds = new HashSet<>();
 
         for (int round = 0; round < rounds; round ++) {
@@ -73,7 +73,11 @@ public class A3_Spielpunkte {
 
         // 2. Task output: 
 
+        if (equalRedundantRound(noRedundantRounds, allRedundantRounds)) {
 
+        } else {
+
+        }
 
 
     }
