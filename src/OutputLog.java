@@ -44,7 +44,7 @@ public class OutputLog {
     public void printStartData() {
         System.out.println("Input Data:");
         System.out.println("Rounds: " + rounds);
-        System.out.println("Points given in each round: ");
+        System.out.print("Points given in each round: ");
         System.out.print("{ " );
         for (int i : pointsPerRound) {
             System.out.print(i + " ");
