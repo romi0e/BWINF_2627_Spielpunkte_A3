@@ -31,6 +31,9 @@ public class A3_Spielpunkte {
 
         // mainalgorithm
 
+        ArrayList<Integer> allRedundantRounds = new ArrayList<>();
+        ArrayList<PlaythroughEnd> noRedundantRounds = new ArrayList<>();
+
         for (int round = 0; round < rounds; round ++) {
 
             HashSet<int[]> bitArrays = intToBitArrays(round);
@@ -45,18 +48,16 @@ public class A3_Spielpunkte {
 
                     PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
-
-                    ArrayList<Integer> redundantRounds = new ArrayList<>();
-                    for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                        redundantRounds.add(DP.redundantRound(i));
-                    }
                 
-
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
+                        ArrayList<Integer> redundantRounds = new ArrayList<>();
+                        for (PlaythroughEnd i : reachesWinPointsThisRound) {
+                            redundantRounds.add(DP.redundantRound(i));
+                            allRedundantRounds.add(DP.redundantRound(i));
+                        }
                         outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
-                    }     
+                    }                
                 }
-
                 for ( int i = 0; i < outputs.size(); i++) {
                     outputs.get(i).printPlaythrough();
                 }
@@ -112,20 +113,6 @@ private static HashSet<int[]> intToBitArrays(int digits){
             }
         }
         return sumOfWonRounds;
-    }
-
-    private static Boolean eqaulRedundantRound (ArrayList<Integer> redundantRounds, ArrayList<PlaythroughEnd> reachesWinPoints) {
-        PointsToWinDPtm redundant = new PointsToWinDPtm(0, 0,     null, 0);
-
-        for (int i = 0; i < reachesWinPoints.size(); i++) {
-            if () {
-
-            }
-        }
-
-        // an alle redundant rounds aus allen playthroughstates ranjkommen und diese dann vergleichen mal gucken ugh
-
-        return true;
     }
 
 }
