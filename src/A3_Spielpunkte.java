@@ -74,9 +74,9 @@ public class A3_Spielpunkte {
         // 2. Task output: 
 
         if (equalRedundantRound(noRedundantRounds, allRedundantRounds)) {
-
+            System.out.println("Round " + allRedundantRounds.get(0) + " is always redundant independent of the playthroughstate.");
         } else {
-
+            System.out.println("No round is redundant independent from the playthroughstate.");
         }
 
 
