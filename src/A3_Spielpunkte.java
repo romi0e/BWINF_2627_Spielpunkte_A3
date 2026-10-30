@@ -49,6 +49,7 @@ public class A3_Spielpunkte {
                     PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
                 
+
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
                         ArrayList<Integer> redundantRounds = new ArrayList<>();
                         for (PlaythroughEnd i : reachesWinPointsThisRound) {
@@ -114,6 +115,21 @@ private static HashSet<int[]> intToBitArrays(int digits){
         }
         return sumOfWonRounds;
     }
+
+    private static HashSet<Integer> noRedundantRounds (ArrayList<PlaythroughEnd> reachesWinPoints) {
+        PointsToWinDPtm DP = new PointsToWinDPtm(0, 0, null, 0);
+        HashSet<Integer> usedRounds = new HashSet<>();
+
+        for (PlaythroughEnd playthroughEnd : reachesWinPoints) {
+            if (DP.redundantRound(playthroughEnd) == -1) {
+                for (int i : playthroughEnd.usedRounds) {
+                    usedRounds.add(i);
+                }
+            }
+        }
+        return usedRounds;
+    }
+
 
 }
 
