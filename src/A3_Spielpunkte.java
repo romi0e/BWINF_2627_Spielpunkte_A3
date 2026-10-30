@@ -48,17 +48,14 @@ public class A3_Spielpunkte {
 
                     PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
-                
-                    for (PlaythroughEnd i : reachesWinPointsThisRound) {    
-                        if (DP.redundantRound(i) != -1) {
-                            allRedundantRounds.add(DP.redundantRound(i));
-                        }
-                    }
 
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
                         ArrayList<Integer> redundantRounds = new ArrayList<>();
                         for (PlaythroughEnd i : reachesWinPointsThisRound) {
                             redundantRounds.add(DP.redundantRound(i));
+                            if (DP.redundantRound(i) != -1) {
+                                allRedundantRounds.add(DP.redundantRound(i));
+                            }
                         }
                         outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
                     }  
@@ -137,9 +134,9 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
 
     // lokal sammeln
-    private static HashSet<Integer> noRedundantRounds (ArrayList<PlaythroughEnd> reachesWinPoints, int[] pointsPerRound) {
+    private static ArrayList<Integer> noRedundantRounds (ArrayList<PlaythroughEnd> reachesWinPoints, int[] pointsPerRound) {
         PointsToWinDPtm DP = new PointsToWinDPtm(0, 0, pointsPerRound, 0);
-        HashSet<Integer> usedRounds = new HashSet<>();
+        ArrayList<Integer> usedRounds = new ArrayList<>();
 
         for (PlaythroughEnd playthroughEnd : reachesWinPoints) {
             if (DP.redundantRound(playthroughEnd) == -1) {
