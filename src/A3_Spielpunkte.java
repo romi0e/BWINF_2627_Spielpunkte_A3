@@ -14,7 +14,7 @@ public class A3_Spielpunkte {
 
         //String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "punkte00.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "punkte02.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
@@ -49,8 +49,10 @@ public class A3_Spielpunkte {
                     PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
                 
-                    for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                        allRedundantRounds.add(DP.redundantRound(i));
+                    for (PlaythroughEnd i : reachesWinPointsThisRound) {    
+                        if (DP.redundantRound(i) != -1) {
+                            allRedundantRounds.add(DP.redundantRound(i));
+                        }
                     }
 
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
