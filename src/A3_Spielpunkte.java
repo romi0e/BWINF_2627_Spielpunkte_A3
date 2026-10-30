@@ -148,15 +148,20 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
 
     // global auf beide Tests angleichen
-    private static Boolean equalRedundantRound (HashSet<Integer> AllUsedRounds, ArrayList<Integer> AllRedundantRounds) {    
+    private static Boolean equalRedundantRound (HashSet<Integer> allUsedRounds, ArrayList<Integer> allRedundantRounds) {    
         
-        for (int i = 0; i < AllRedundantRounds.size() - 1; i++) {
-            if (AllRedundantRounds.get(i) != AllRedundantRounds.get(i + 1)) {
-                return false;
+        if (allRedundantRounds.size() == 0) { 
+            return false;
+        } else if (allRedundantRounds.size() == 1) {
+        } else {
+            for (int i = 0; i < allRedundantRounds.size() - 1; i++) {
+                if (allRedundantRounds.get(i) != allRedundantRounds.get(i + 1)) {
+                    return false;
+                }
             }
         }
-        for (int usedRound : AllUsedRounds) {
-            for (int redundantRound : AllRedundantRounds) {
+        for (int usedRound : allUsedRounds) {
+            for (int redundantRound : allRedundantRounds) {
                 if ( usedRound == redundantRound) {
                     return false;
                 }
