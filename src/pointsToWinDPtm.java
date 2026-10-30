@@ -58,6 +58,9 @@ class PointsToWinDPtm {
         int redundantRound = -1;
 
         for (int j = 0; j < playthroughEnd.usedRounds.size(); j++) {
+            if (pointsPerRound == null) {
+                continue;
+            }
             if ( playthroughEnd.overshoot >= pointsPerRound.get(playthroughEnd.usedRounds.get(j))) {
                 redundantRound = playthroughEnd.usedRounds.get(j);
             }

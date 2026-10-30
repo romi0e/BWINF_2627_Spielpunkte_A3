@@ -59,7 +59,7 @@ public class A3_Spielpunkte {
                         outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
                     }  
                     
-                    HashSet<Integer> usedRounds = new HashSet<>(noRedundantRounds(reachesWinPointsThisRound));
+                    HashSet<Integer> usedRounds = new HashSet<>(noRedundantRounds(reachesWinPointsThisRound, pointsPerRound));
                     for (int i : usedRounds) {
                         noRedundantRounds.add(i);
                     }
@@ -133,8 +133,8 @@ private static HashSet<int[]> intToBitArrays(int digits){
     }
 
     // lokal sammeln
-    private static HashSet<Integer> noRedundantRounds (ArrayList<PlaythroughEnd> reachesWinPoints) {
-        PointsToWinDPtm DP = new PointsToWinDPtm(0, 0, null, 0);
+    private static HashSet<Integer> noRedundantRounds (ArrayList<PlaythroughEnd> reachesWinPoints, int[] pointsPerRound) {
+        PointsToWinDPtm DP = new PointsToWinDPtm(0, 0, pointsPerRound, 0);
         HashSet<Integer> usedRounds = new HashSet<>();
 
         for (PlaythroughEnd playthroughEnd : reachesWinPoints) {
