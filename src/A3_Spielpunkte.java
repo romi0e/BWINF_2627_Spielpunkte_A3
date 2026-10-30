@@ -31,8 +31,8 @@ public class A3_Spielpunkte {
 
         // mainalgorithm
 
-        ArrayList<Integer> allRedundantRounds = new ArrayList<>();
-        ArrayList<PlaythroughEnd> noRedundantRounds = new ArrayList<>();
+        HashSet<Integer> allRedundantRounds = new HashSet<>();
+        HashSet<Integer> noRedundantRounds = new HashSet<>();
 
         for (int round = 0; round < rounds; round ++) {
 
@@ -57,13 +57,25 @@ public class A3_Spielpunkte {
                             allRedundantRounds.add(DP.redundantRound(i));
                         }
                         outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
-                    }                
+                    }  
+                    
+                    HashSet<Integer> usedRounds = new HashSet<>(noRedundantRounds(reachesWinPointsThisRound));
+                    for (int i : usedRounds) {
+                        noRedundantRounds.add(i);
+                    }
+
                 }
                 for ( int i = 0; i < outputs.size(); i++) {
                     outputs.get(i).printPlaythrough();
                 }
             }
         }
+
+        // 2. Task output: 
+
+
+
+
     }
    
 private static HashSet<int[]> intToBitArrays(int digits){
@@ -116,6 +128,7 @@ private static HashSet<int[]> intToBitArrays(int digits){
         return sumOfWonRounds;
     }
 
+    // lokal sammeln
     private static HashSet<Integer> noRedundantRounds (ArrayList<PlaythroughEnd> reachesWinPoints) {
         PointsToWinDPtm DP = new PointsToWinDPtm(0, 0, null, 0);
         HashSet<Integer> usedRounds = new HashSet<>();
@@ -130,10 +143,16 @@ private static HashSet<int[]> intToBitArrays(int digits){
         return usedRounds;
     }
 
-    private static Boolean equalRedundantRound (HashSet<Integer> usedRounds, ArrayList<Integer> redundantRounds) {
+    // global auf beide Tests angleichen
+    private static Boolean equalRedundantRound (HashSet<Integer> AllUsedRounds, ArrayList<Integer> AllRedundantRounds) {    
         
-        for (int usedRound : usedRounds) {
-            for (int redundantRound : redundantRounds) {
+        for (int i = 0; i < AllRedundantRounds.size() - 1; i++) {
+            if (AllRedundantRounds.get(i) != AllRedundantRounds.get(i + 1)) {
+                return false;
+            }
+        }
+        for (int usedRound : AllUsedRounds) {
+            for (int redundantRound : AllRedundantRounds) {
                 if ( usedRound == redundantRound) {
                     return false;
                 }
@@ -141,7 +160,6 @@ private static HashSet<int[]> intToBitArrays(int digits){
         }
         return true;
     }
-
 
 }
 
