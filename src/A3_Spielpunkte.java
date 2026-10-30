@@ -14,7 +14,7 @@ public class A3_Spielpunkte {
 
         //String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "punkte02.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "punkte00.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
@@ -75,7 +75,7 @@ public class A3_Spielpunkte {
         // 2. Task output: 
 
         if (equalRedundantRound(noRedundantRounds, allRedundantRounds)) {
-            System.out.println("Round " + allRedundantRounds.get(0) + " is always redundant independent of the playthroughstate.");
+            System.out.println("Round " + (allRedundantRounds.get(0) + 1) + " is always redundant independent of the playthroughstate.");
         } else {
             System.out.println("No round is redundant independent from the playthroughstate.");
         }
