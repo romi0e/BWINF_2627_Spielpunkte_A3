@@ -42,9 +42,9 @@ This is printed out in following order:
 > [3.1.1] A possible combination of rounds that could reach the needed points to win  
 > Either no round was redundant or a repeating redundant round is stated  
 >
-> [3.1.1]
-> [3.1. ...]  
-> [3.1.n]
+> [3.1.1]  
+> [3.1. ...]    
+> [3.1.n]  
 >
 > [4.1] Stating the redundant round for every Solution of the given playthroughstate and round [r.1].
 
