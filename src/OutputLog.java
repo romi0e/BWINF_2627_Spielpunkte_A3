@@ -65,9 +65,7 @@ public class OutputLog {
 
     public void printPlaythrough () {
 
-        System.out.println(" ");
         System.out.println("Current unplayed round: " + (currentRound + 1) );
-        System.out.println();
         System.out.println("Current state of the game:");
 
         if (playthroughstate.size() == 0) {
@@ -75,18 +73,15 @@ public class OutputLog {
         }
 
         for (int i = 0; i < playthroughstate.size(); i++) {
-                System.out.println("Round " + (i + 1) + " with " + pointsPerRound.get(i) + " points was " +  playthroughstate.get(i));
+                System.out.println("Round " + (i + 1) + " with " + pointsPerRound.get(i) + " point(s) was " +  playthroughstate.get(i));
         }
 
         System.out.println();
-        System.out.println("At this point of the game it's possible to win the game with these combinations of won rounds: ");
-        System.out.println(" ");
+        System.out.println("With this state, the game can be won in following ways: ");
         
-        int currentRedundantRound = -1;
-
         for (int i = 0; i < reachesWinPoints.size(); i++) {
-            currentRedundantRound = redundantRounds.get(i);
-            System.out.println("Combination of rounds that can be won to win the game: ");
+            int currentRedundantRound = redundantRounds.get(i);
+            System.out.println("Rounds that still need to be won to win the game: ");
 
             for (int j = 0; j < reachesWinPoints.get(i).usedRounds.size(); j++) {
                 System.out.println( "Round " + (reachesWinPoints.get(i).usedRounds.get(j) + 1) + " with " + pointsPerRound.get(reachesWinPoints.get(i).usedRounds.get(j)) + " Points" );
@@ -101,8 +96,7 @@ public class OutputLog {
             System.out.println();
         }
 
-        System.out.println();
-        System.out.println("With this State of the game " + (redundantRound + 1) + " is redundant in every combination of rounds that can still win the game");
+        System.out.println("With this State of the game " + (redundantRound + 1) + " is redundant in every combination of rounds that can still win the game while including " + (redundantRound + 1));
         System.out.println();
         System.out.println();
     }   
