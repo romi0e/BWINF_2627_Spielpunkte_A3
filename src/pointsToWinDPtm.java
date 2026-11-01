@@ -5,7 +5,6 @@ class PointsToWinDPtm {
     int sumOfWonRounds;
     int startRound;
     int winPoints;
-
     ArrayList<PlaythroughEnd> collectedPlaythroughEnds = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
@@ -14,10 +13,10 @@ class PointsToWinDPtm {
         this.sumOfWonRounds = sumOfWonRounds;
         this.startRound = startRound;
         this.winPoints = winPoints;
+
         for (int i : pointsPerRound) {
             this.pointsPerRound.add(i);
         }
-        
     }
 
     public ArrayList<PlaythroughEnd> DP (int currentRound, int reachedSum, ArrayList<Integer> usedRounds) {
@@ -29,6 +28,7 @@ class PointsToWinDPtm {
 
         reachesWinPoints.addAll(DP(currentRound + 1, reachedSum, new ArrayList<>(usedRounds)));
         usedRounds.add(currentRound);
+
         if (updateReachedSum(reachedSum, currentRound) < winPoints) {
                 reachesWinPoints.addAll(DP(currentRound + 1, updateReachedSum(reachedSum, currentRound), new ArrayList<>(usedRounds)));
         } else if (updateReachedSum(reachedSum, currentRound) >= winPoints) {
@@ -39,7 +39,9 @@ class PointsToWinDPtm {
     }
 
     private int updateReachedSum(int reachedSum, int currentRound) {
+
         int updatedReachedSum = reachedSum + pointsPerRound.get(currentRound); 
+
         return updatedReachedSum;
     }
 
@@ -49,6 +51,7 @@ class PointsToWinDPtm {
         for (int round : usedRounds){
             sum += pointsPerRound.get(round);
         }
+
         int overshoot = sum - winPoints;
         return overshoot;
     }
@@ -57,16 +60,15 @@ class PointsToWinDPtm {
         int redundantRound = -1;
 
         for (int j = 0; j < playthroughEnd.usedRounds.size(); j++) {
-            
             if ( playthroughEnd.overshoot >= pointsPerRound.get(playthroughEnd.usedRounds.get(j))) {
                 redundantRound = playthroughEnd.usedRounds.get(j);
             }
         }
+
         return redundantRound;
     }
 
     public Boolean compareRedundantRounds(ArrayList<PlaythroughEnd> playthroughEnds ) {
-
         Boolean redundantRoundExists = false;
         int lastRedundant = -1;
         ArrayList<Integer> redundantRounds = new ArrayList<>();
@@ -77,6 +79,7 @@ class PointsToWinDPtm {
 
         for (PlaythroughEnd i : playthroughEnds) {
             redundantRounds.add(redundantRound(i));
+
             if (redundantRound(i) != -1) {
                 lastRedundant = redundantRound(i);
                 redundantRoundExists = true;
@@ -92,7 +95,7 @@ class PointsToWinDPtm {
                 return false;
             }
         }
+
         return true;
     }
-
 }
