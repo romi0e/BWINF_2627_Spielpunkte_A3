@@ -59,8 +59,7 @@ public class OutputLog {
         System.out.print("}" );
         System.out.println();
         System.out.println("Points needed to win: " + winPoints);
-        System.out.println();
-        System.out.println( "Playthroughs where a round becomes redundant for every possible way to win:");
+        System.out.println( "Playthroughs where a round becomes redundant for the win:");
         System.out.println();
     }
 
