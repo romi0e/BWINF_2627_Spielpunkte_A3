@@ -81,7 +81,7 @@ public class OutputLog {
 
         for (int i = 0; i < reachesWinPoints.size(); i++) {
             int currentRedundantRound = redundantRounds.get(i);
-            System.out.println("Rounds that still need to be won to win the game: ");
+            System.out.println("Possible order of won rounds that reach winpoints: ");
 
             for (int j = 0; j < reachesWinPoints.get(i).usedRounds.size(); j++) {
                 System.out.println( "Round " + (reachesWinPoints.get(i).usedRounds.get(j) + 1) + " with " + pointsPerRound.get(reachesWinPoints.get(i).usedRounds.get(j)) + " Points" );
