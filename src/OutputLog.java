@@ -76,9 +76,9 @@ public class OutputLog {
                 System.out.println("Round " + (i + 1) + " with " + pointsPerRound.get(i) + " point(s) was " +  playthroughstate.get(i));
         }
 
-        System.out.println();
         System.out.println("With this state, the game can be won in following ways: ");
-        
+        System.out.println();
+
         for (int i = 0; i < reachesWinPoints.size(); i++) {
             int currentRedundantRound = redundantRounds.get(i);
             System.out.println("Rounds that still need to be won to win the game: ");
