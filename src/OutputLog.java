@@ -96,7 +96,7 @@ public class OutputLog {
             System.out.println();
         }
 
-        System.out.println("With this State of the game " + (redundantRound + 1) + " is redundant in every combination of rounds that can still win the game while including " + (redundantRound + 1));
+        System.out.println("With this state of the game " + (redundantRound + 1) + " is redundant in every combination of rounds that can still win the game while including round" + (redundantRound + 1));
         System.out.println();
         System.out.println();
     }   
