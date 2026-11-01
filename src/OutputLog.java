@@ -11,6 +11,7 @@ public class OutputLog {
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
 
+    // constructor for input data
     public OutputLog (int rounds, int[] pointsPerRound, int winPoints) {
         this.rounds = rounds;
         this.winPoints = winPoints;
@@ -20,6 +21,7 @@ public class OutputLog {
         }
     }
 
+    // constructor for solution
     public OutputLog (int currentRound, Boolean[] playthroughstate, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, ArrayList<Integer> redundantRound) {
         this.currentRound = currentRound;
         this.redundantRounds = new ArrayList<>(redundantRound);
@@ -43,8 +45,7 @@ public class OutputLog {
         }
     }
 
-
-    public void printStartData() {
+    public void printInputData() {
 
         System.out.println("Input Data:");
         System.out.println("Rounds: " + rounds);
@@ -102,7 +103,7 @@ public class OutputLog {
         }
 
         System.out.println();
-        System.out.println("Since round " + (redundantRound + 1) + " was redundant in every possibility to still win the game, it's always unentertaining to watch.");
+        System.out.println("With this State of the game " + (redundantRound + 1) + " is redundant in every combination of rounds that can still win the game");
         System.out.println();
         System.out.println();
     }   

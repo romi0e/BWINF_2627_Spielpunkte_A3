@@ -28,7 +28,7 @@ public class A3_Spielpunkte {
 
         // printing out the input data
         OutputLog data = new OutputLog(rounds, pointsPerRound, winPoints);
-        data.printStartData();
+        data.printInputData();
 
         // mainalgorithm
         ArrayList<Integer> allRedundantRounds = new ArrayList<>();
