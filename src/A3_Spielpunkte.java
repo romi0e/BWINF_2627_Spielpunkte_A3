@@ -14,13 +14,15 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "punkte00.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "additionalPunkte00.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
         int rounds = Integer.parseInt(inputData[0]);
         int[] pointsPerRound = new int[rounds];
         int winPoints = Integer.parseInt(inputData[inputData.length - 1]);
+
+        Boolean noRedundantRounds = true;
 
         for (int i = 1; i <= rounds; i++) {
             pointsPerRound[i - 1] = Integer.parseInt(inputData[i]);
@@ -67,14 +69,18 @@ public class A3_Spielpunkte {
                     }
                 }
 
-                if (outputs.size() == 0) {
-                    System.out.println("There exists no combination of won rounds, where a round becomes redundant for the win");
+                if (outputs.size() != 0) {
+                    noRedundantRounds = false;
                 } else {
                     for ( int i = 0; i < outputs.size(); i++) {
                         outputs.get(i).printPlaythrough();
                     }
                 }
             }
+        }
+
+        if (noRedundantRounds) {
+            System.out.println("There exists no combination of won rounds, where a round becomes redundant for the win");
         }
 
         // 2. task output: 
