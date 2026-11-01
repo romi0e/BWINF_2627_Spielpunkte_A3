@@ -67,8 +67,12 @@ public class A3_Spielpunkte {
                     }
                 }
 
-                for ( int i = 0; i < outputs.size(); i++) {
-                    outputs.get(i).printPlaythrough();
+                if (outputs.size() == 0) {
+                    System.out.println("There exists no combination of won rounds, where a round becomes redundant for the win");
+                } else {
+                    for ( int i = 0; i < outputs.size(); i++) {
+                        outputs.get(i).printPlaythrough();
+                    }
                 }
             }
         }
