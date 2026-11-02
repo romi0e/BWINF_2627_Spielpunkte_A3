@@ -76,14 +76,39 @@
 
 \section{L\"osungsidee}
 
+\subsection{Primäre Aufgabe}
 
+Die entwickelte Lösungsidee basiert darauf, dass für jeden Stand den das Spiel der Aufgabe, während des Spiels annehmen kann, geprüft wird,
+ob im folgenden Verlauf eine Runde $r$ für alle Möglichkeiten das Spiel zu gewinnen überflüssig wird. Um diese Spielverläufe zu finden,
+werden für jede ganze Zahl $r_0 \leq r \leq r_n$, die die jeweilige Anzahl an gespielten Runde darstellen, alle möglichen Kombinationen an 
+Bit Arrays $B$ generiert, wobei ein Wert $b_r=1$ für eine gewonnene Runde und der Wert $b_r=0$ für eine verlorene Runde steht. Jedes der erstellten 
+Arrays $b$ kann dann genutzt werden, um die bereits erreichten Punkte in diesem Spielverlauf $s_p$ zu berechnen. Dabei gilt für jedes $b_r=1$ des Bit Arrays
+mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, ..., p_n\}$:
 
-\subsection{Hauptalgorithmus}
+$$ \sum_{b_r=0}^{m} \ \  p_r \ = s_p $$
 
+Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$ durch ein Dynamic Pruning auf die Spielverläufe, die 
+die Bedingungen der Aufgabe erfüllen $S_{reduced} \in S$ reduziert werden. Sollte die aktuelle Summe der gewonnenen Punkte noch $s_p < p_w$ erfüllen,
+wobei $p_w$ die nötigen Gewinnpunkte sind, wird der DP pro aktueller Runde $r$ mit jeder $s_p$ angewandt werden.
+\newline
+Der DP erkundet mit den Eingabewerten der Runde, jede Möglichkeit zukünftige Runden zu gewinnen, sodass $s_p \geq p_w$ gilt. Dazu werden ausgehend von 
+der aktuellen Runde $r$, bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden dessen Summe $s_r \geq p_w - s_p$. Um jede Mögliche 
+Kombination an Runden $R$ zu finden nutzt der DP mehrfache Rekursion, um jede Runde einmal zu gewinnen und einmal zu verlieren. Wird eine 
+Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit dem Betrag $k = (s_p + s_r) - p_w$, der den Überschuss der 
+Summe darstellt gespeichert.
+\newline
+Daraus entsteht die Menge $S_{reduced}$ für jede aktuelle Runde. Um zu wissen, ob eine Runde überflüssig ist, für den Gewinn des Spiels mit vorhergehendem
+Spielverlauf $b \in B$, muss jedes mögliche Spielende $s_e \in S_{reduced}$ die gleiche überflüssige Runde $r_r$ enthalten. Eine Runde ist überflüssig 
+wenn ein Element $r \in R_{used}$, die Bedingung $p_r \leq k$. Haben alle $s_e \in S_{reduced}$ die gleiche überflüssige Runde oder Elemente die
+keine überflüssige Runde haben während $ r_r \notin R_{used}$ dann hat dieser Spieldurchlauf eine Runde, die nicht unterhaltend wäre, da sie nicht zum 
+Gewinn beiträgt. 
 
+\subsection{Sekundäre Aufgabe}
 
-\subsection{Rekursiver/s ?? }
-
+Damit eine überflüssige Runde in allen Spieldurchläufen überflüssig ist, müssen zwei Kriterien erfüllt sei. Alle gesammelten überflüssigen 
+Runden der Spieldurchläufe der primären Aufgabe müssen die gleich sein: $ r_{r1} = r_{r2} = ... = r_{n}$. Gleichzeitig muss $ r_r \notin R_{used}$
+für alle $R_{used}$ die ohne überschüssige Runde $p_w$ erreichen gelten. Zusätzlich darf die Menge aller überflüssigen Runden $R_{redundant}$ nicht 
+leer sein.
 
 
 \section{Laufzeitanalyse}
