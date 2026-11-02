@@ -71,10 +71,10 @@ public class A3_Spielpunkte {
 
                 if (outputs.size() != 0) {
                     noRedundantRounds = false;
-                } else {
-                    for ( int i = 0; i < outputs.size(); i++) {
-                        outputs.get(i).printPlaythrough();
-                    }
+                }
+                
+                for ( int i = 0; i < outputs.size(); i++) {
+                    outputs.get(i).printPlaythrough();
                 }
             }
         }
