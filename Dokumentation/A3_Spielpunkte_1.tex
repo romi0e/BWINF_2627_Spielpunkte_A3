@@ -113,21 +113,24 @@ leer sein.
 
 \section{Laufzeitanalyse}
 
+Dauert lange
+
 \section{Umsetzung}
 
 \subsection{Objektorientierter Entwurf}
 
 Die Lösung der Aufgabe basiert auf einer objektorientierten Herangehensweise, die 
 die Lesbarkeit des Codes und des Hauptalgorithmus erhöht. Zusammengehörende Prozesse 
-wie das Finden aller auf die Summe kommenden Spielverläufe und die Prüfung nach einem 
-Rest bei den gewonnenen Punkten, können dadurch effizienter und lesbarer verknüpft werden.
+wie das Finden aller auf die Gewinnsumme kommenden Spielverläufe und die Prüfung nach einem 
+Rest bei den gewonnenen Punkten, können dadurch effizienter und lesbarer verknüpft werden. Zusätzlich 
+lässt sich das speichern rundenspezifischer Daten effizienter gestalten.
 
 \subsection{Datenstrukturen}
 
 \subsubsection{Struktur \enquote{FileReader}}
 
-Die FileReader Klasse ist auf das Format der Beispiele eines Spieles ausgerichtet.
-In seiner Methode "AllLinesToString" ließt er 3 Zeilen ein und trennt alle enthaltenen Zahlenwerte. 
+Die FileReader Klasse ist auf das Format der Beispiele eines Spieles spezialisiert.
+In der Methode "AllLinesToString" werden 3 Zeilen eingelesen und alle enthaltenen Zahlenwerte der 2. Zeile getrennt. 
 Sie gibt ein String Array aus, wobei das erste Element die Rundenanzahl, das letzte Element die 
 Gewinnpunkte des Spiels und alle Elemente dazwischen die Punkte pro Runde in Reihenfolge sind. 
 
@@ -136,21 +139,22 @@ Gewinnpunkte des Spiels und alle Elemente dazwischen die Punkte pro Runde in Rei
 Die PointsToWinDPtm Klasse dient dazu von einem momentanen Spielstand aus, alle 
 möglichen Gewinnkombinationen der Folgerunden, die die Gewinnpunkte erreichen können 
 zu finden und diese, sollten sie überflüssige Runden enthalten als ein Objekt der 
-PlaythroughEnd Klasse, zu speichern. Dazu werden Folgenden Daten durch den Konstruktor übergeben: 
+PlaythroughEnd Klasse, zu speichern. Dazu werden folgende Daten durch den Konstruktor übergeben: 
 
 \begin{itemize}
   \item \texttt{pointsPerRound} - Punkte die pro Runde gewonnen werden können.(ArrayList<Integer>) \\
-  \item \texttt{sumOfWonRounds} - Die Punkte die im momentanen Spieldurchlauf schon gewonnen wurden.(int) \\
+  \item \texttt{sumOfWonRounds} - Die Summe an Punkten die im aktuellen Spieldurchlauf schon gewonnen wurden.(int) \\
   \item \texttt{winPoints} - Die Punkte, die insgesamt gewonnen werden müssen, um das Spiel zu gewinnen.(int) 
 \end{itemize}
 
-In der Methode DP werden dann rekursiv alle Möglichkeiten erkundet, auf die man die Runden
-noch gewinnen oder verlieren könnten. Die Methode beginnt von der ausgehenden Runde die Punkte der 
-jeweils nächsten zu \texttt{sumOfWonRounds} zu addieren. Gleichzeitig wird pro durchlauf auch immer ein 
-Pfad erkundet, indem die momentane Runde nicht gewonnen wurde. 
-Sollte $\texttt{sumOfWonRounds + Punkte der momentanen Runde >= winPoints}$,
-werden die Methoden \texttt{overshoot} und \texttt{redundantRound} benutzt, um ein Objekt der 
-Klasse \texttt{PlaythroughEnd} zu speichern. Daraufhin wird durch die Rekursion der Methode 
+In der Methode DP werden dann rekursiv alle Möglichkeiten an gewonnenen Runden erkundet, mit 
+denen man das Spiel noch gewinnen kann. Die Methode beginnt von der ausgehenden Runde die Punkte der 
+jeweils nächsten zu \texttt{sumOfWonRounds} zu addieren. Gleichzeitig wird pro Durchlauf auch immer ein 
+Pfad erkundet, indem die aktuelle Runde nicht gewonnen wurde. 
+Sollte \texttt{sumOfWonRounds + Punkte der momentanen Runde >= winPoints},
+wird die Methode \texttt{overshoot} benutzt, um ein Objekt der 
+Klasse \texttt{PlaythroughEnd} zu speichern und einer am Ende auszugebenden ArrayList hinzuzufügen.
+Daraufhin wird durch die Rekursion der Methode 
 alternative Wege erkundet, diese Bedingung zu erreichen, indem die Runde die im momentanen Durchlauf 
 die \texttt{winPoints} überschritten hat, als verloren gewertet wird. \newline 
 Die rekursiven calls beschränken sich auf die folgenden Optionen: 
@@ -160,21 +164,21 @@ Die rekursiven calls beschränken sich auf die folgenden Optionen:
 \end{lstlisting}
 
 Die Methode \texttt{overshoot} nimmt eine im DP erstellte lokale \texttt{ArrayList<Integer> usedRounds} 
-an und berechnet $$\sum_{i = 0}^{n} \texttt{usedRounds}(i) $$ mit $n \equiv$ Rundenanzahl. Die Differenz $sum - winPoints$
+an und berechnet $$\sum_{i = 0}^{n} \texttt{pointsPerRound(usedRounds}(i)) $$ mit $n \equiv$ Rundenanzahl. Die Differenz $sum - winPoints$
 stellt den \texttt{overshoot} des Spieldurchlaufes da und wird von der Methode als int ausgegeben. \newline
 \hfill \break 
 Die Methode \texttt{redundantRounds} nimmt den \texttt{overshoot} und die \texttt{ArrayList<Integer> usedRounds} an und
 sucht die letzte Runde des Arrays, die $$\texttt{usedRounds}(i) <= \texttt{overshoot}$$ erfüllt. Diese wird dann als 
 int ausgegeben. Da die auszugebende Variable von der Methode auf $-1$ gesetzt wird, wird im Fall, dass keine
-Runde im Verlauf überflüssig war, auch $-1$ als Abgrenzungswert ausgegeben.
+Runde im Verlauf überflüssig war, auch $-1$ als Flag ausgegeben.
 
-Die Rekursion läuft dabei bis die letzte Runde des Spiels erreicht ist und gibt dann die \texttt{PlaythroughEnd}
-Objekte aus, die alle Bedingungen erfüllen.
+Die Rekursion läuft dabei bis die letzte Runde des Spiels erreicht ist und gibt dann alle \texttt{PlaythroughEnd}
+Objekte aus, die die Bedingungen erfüllen.
 
 \subsubsection{Struktur \enquote{PlaythroughEnd}}
 
-Ein Objekt der Klasse \texttt{PlaythroughEnd} speichert die \texttt{usedRounds} und die \texttt{redundantRound}
-der DP und redundantRound Methode.
+Ein Objekt der Klasse \texttt{PlaythroughEnd} speichert die \texttt{usedRounds} als ArrayList<Integer> und den \texttt{overshot} als int,
+eines Spieldurchlaufes der die Gewinnsumme erreicht.
 
 \subsubsection{Struktur \enquote{Outputlog}}
 
