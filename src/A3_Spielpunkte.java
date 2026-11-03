@@ -14,7 +14,7 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "additionalPunkte00.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "Punkte02.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
@@ -32,7 +32,7 @@ public class A3_Spielpunkte {
         OutputLog data = new OutputLog(rounds, pointsPerRound, winPoints);
         data.printInputData();
 
-        // mainalgorithm
+        // main algorithm
         ArrayList<Integer> allRedundantRounds = new ArrayList<>();
         HashSet<Integer> usefulRounds = new HashSet<>();
 
@@ -91,42 +91,41 @@ public class A3_Spielpunkte {
         }
     }
    
-private static HashSet<int[]> intToBitArrays(int digits){
-        HashSet<int[]> BitArrays = new HashSet<>();
+    private static HashSet<int[]> intToBitArrays(int digits){
+            HashSet<int[]> BitArrays = new HashSet<>();
 
-        if ( digits == 0) {
-            BitArrays.add(new int[0]);
-        }
-
-        for (int i = 0; i < Math.pow(2, digits) ; i++){
-            int num = i;
-            int[] bitArray = new int[digits];
-
-            for (int j = 0; j < digits; j++){
-                bitArray[j] = num % 2;
-                num = (num + 1) / 2;
-                BitArrays.add(bitArray);
+            if ( digits == 0) {
+                BitArrays.add(new int[0]);
             }
-        }
 
+            for (int i = 0; i < Math.pow(2, digits) ; i++){
+                int num = i;
+                int[] bitArray = new int[digits];
+
+                for (int j = 0; j < digits; j++){
+                    bitArray[j] = num % 2;
+                    num = (num + 1) / 2;
+                    BitArrays.add(bitArray);
+                }
+            }
         return BitArrays;
     }
 
     private static Boolean[] playthroughState(int[] bitArray, int rounds){
-            Boolean[] playthrough = new Boolean[rounds];
+        Boolean[] playthrough = new Boolean[rounds];
 
-            for (int i = 0; i < bitArray.length; i++) {
-                if (bitArray[i] == 1) {
-                    playthrough[i] = true;
-                } else if (bitArray[i] == 0) {
-                    playthrough[i] = false;
-                }
+        for (int i = 0; i < bitArray.length; i++) {
+            if (bitArray[i] == 1) {
+                playthrough[i] = true;
+            } else if (bitArray[i] == 0) {
+                playthrough[i] = false;
             }
-            
-            for (int i = bitArray.length ; i < rounds; i++) {
-                playthrough[i] = null;
-            }   
-         
+        }
+        
+        for (int i = bitArray.length ; i < rounds; i++) {
+            playthrough[i] = null;
+        }   
+
         return playthrough;
     }
 
