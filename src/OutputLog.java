@@ -6,6 +6,7 @@ public class OutputLog {
     int rounds;
     int winPoints;
     int redundantRound = -1;
+    int sumOfWonRounds;
     ArrayList<Integer> redundantRounds;
     ArrayList<String> playthroughstate = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
@@ -22,15 +23,16 @@ public class OutputLog {
     }
 
     // constructor for solution
-    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, ArrayList<Integer> redundantRound) {
+    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, ArrayList<Integer> redundantRound, int sumOfWonRounds) {
         this.currentRound = currentRound;
         this.redundantRounds = new ArrayList<>(redundantRound);
+        this.sumOfWonRounds = sumOfWonRounds;
 
         for (int i = 0; i < bitArray.length; i++) {
             if ( bitArray[i] == 1 ) {
-                this.playthroughstate.add("won.");
+                this.playthroughstate.add(" won");
             } else if ( bitArray[i] == 0 ) {
-                this.playthroughstate.add("lost.");
+                this.playthroughstate.add("lost");
             }
         }
 
@@ -64,16 +66,38 @@ public class OutputLog {
 
     public void printPlaythrough () {
 
-        System.out.println("Current unplayed round: " + (currentRound + 1) );
+        System.out.println("New Playthrough:");
+        System.out.println();
+        System.out.println("Current unplayed round: |    " + (currentRound + 1) );
         System.out.println("Current state of the game:");
 
-        if (playthroughstate.size() == 0) {
+        if (currentRound == 0) {
             System.out.println("No Rounds were played yet.");
+        } else {
+            System.out.printf("%n");
+            System.out.print("Round: | ");
+            for (int i = 0; i < pointsPerRound.size(); i++) {
+                System.out.printf("%3d   |  ", (i + 1));
+            }
+            System.out.println();
+            System.out.print("State: | ");
+            for (int i = 0; i < playthroughstate.size(); i++) {
+                System.out.printf( "%3s  |  ", playthroughstate.get(i));
+            }
+            System.out.println();
+            System.out.println();
+            System.out.println("current won points:     |    " + sumOfWonRounds);
+            
+            
+            
         }
 
-        for (int i = 0; i < playthroughstate.size(); i++) {
-                System.out.println("Round " + (i + 1) + " with " + pointsPerRound.get(i) + " point(s) was " +  playthroughstate.get(i));
-        }
+
+
+        System.out.println();
+    }
+
+    public void printPlaythroughold () {
 
         System.out.println("With this state, the game can be won in following ways: ");
         System.out.println();

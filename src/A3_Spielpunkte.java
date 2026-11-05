@@ -59,7 +59,7 @@ public class A3_Spielpunkte {
                             }
                         }
 
-                        outputs.add(new OutputLog(round, bitArray, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
+                        outputs.add(new OutputLog(round, bitArray, reachesWinPointsThisRound, pointsPerRound, redundantRounds, sumOfWonRounds));
                     }  
                     
                     HashSet<Integer> usedRounds = new HashSet<>(neededUsedRounds(reachesWinPointsThisRound, pointsPerRound));
