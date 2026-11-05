@@ -46,8 +46,8 @@ public class OutputLog {
     public void printInputData() {
 
         System.out.println("Input Data:");
-        System.out.println("Rounds: " + rounds);
-        System.out.print("Points given in each round: ");
+        System.out.println("Rounds:                        " + "| " + rounds);
+        System.out.print("Points given in each round:    ");
         System.out.print("{ " );
 
         for (int i : pointsPerRound) {
@@ -56,8 +56,9 @@ public class OutputLog {
 
         System.out.print("}" );
         System.out.println();
-        System.out.println("Points needed to win: " + winPoints);
-        System.out.println( "Playthroughs where a round becomes redundant for the win:");
+        System.out.println("Points needed to win:          | " + winPoints);
+        System.out.println();
+        System.out.println( "Playthroughs where a round becomes redundant before the game is won:");
         System.out.println();
     }
 
