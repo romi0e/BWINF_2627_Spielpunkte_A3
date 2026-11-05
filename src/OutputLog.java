@@ -23,9 +23,10 @@ public class OutputLog {
     }
 
     // constructor for solution
-    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, ArrayList<Integer> redundantRound, int sumOfWonRounds) {
+    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> reachesWinpoints, int[] pointsPerRound, ArrayList<Integer> redundantRound, int sumOfWonRounds) {
         this.currentRound = currentRound;
         this.redundantRounds = new ArrayList<>(redundantRound);
+        this.reachesWinPoints = new ArrayList<>(reachesWinpoints);
         this.sumOfWonRounds = sumOfWonRounds;
 
         for (int i = 0; i < bitArray.length; i++) {
@@ -38,10 +39,6 @@ public class OutputLog {
 
         for (int i = 0; i < pointsPerRound.length; i++) {
             this.pointsPerRound.add(pointsPerRound[i]);
-        }
-
-        for (int i = 0; i < playthroughEnd.size(); i++) {
-            this.reachesWinPoints.add(playthroughEnd.get(i));
         }
     }
 
