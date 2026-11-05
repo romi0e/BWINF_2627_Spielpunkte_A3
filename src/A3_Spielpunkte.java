@@ -83,7 +83,9 @@ public class A3_Spielpunkte {
         }
 
         // 2. task output: 
-        data.equalRoundCheck(equalRedundantRound(usefulRounds, allRedundantRounds), allRedundantRounds.get(0));
+        if (allRedundantRounds.size() != 0) {
+            data.equalRoundCheck(equalRedundantRound(usefulRounds, allRedundantRounds), allRedundantRounds.get(0));
+        }
     }
    
     private static HashSet<int[]> intToBitArrays(int digits){
