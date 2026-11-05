@@ -25,10 +25,10 @@ public class OutputLog {
     // constructor for solution
     public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> reachesWinpoints, int[] pointsPerRound, ArrayList<Integer> redundantRound, int sumOfWonRounds) {
         this.currentRound = currentRound;
+        this.sumOfWonRounds = sumOfWonRounds;
         this.redundantRounds = new ArrayList<>(redundantRound);
         this.reachesWinPoints = new ArrayList<>(reachesWinpoints);
-        this.sumOfWonRounds = sumOfWonRounds;
-
+        
         for (int i = 0; i < bitArray.length; i++) {
             if ( bitArray[i] == 1 ) {
                 this.playthroughstate.add(" won");
