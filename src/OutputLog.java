@@ -22,16 +22,14 @@ public class OutputLog {
     }
 
     // constructor for solution
-    public OutputLog (int currentRound, Boolean[] playthroughstate, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, ArrayList<Integer> redundantRound) {
+    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> playthroughEnd, int[] pointsPerRound, ArrayList<Integer> redundantRound) {
         this.currentRound = currentRound;
         this.redundantRounds = new ArrayList<>(redundantRound);
 
-        for (int i = 0; i < playthroughstate.length; i++) {
-            if ( playthroughstate[i] == null ) {
-                continue;
-            } else if ( playthroughstate[i] == true ) {
+        for (int i = 0; i < bitArray.length; i++) {
+            if ( bitArray[i] == 1 ) {
                 this.playthroughstate.add("won.");
-            } else if ( playthroughstate[i] == false ) {
+            } else if ( bitArray[i] == 0 ) {
                 this.playthroughstate.add("lost.");
             }
         }
