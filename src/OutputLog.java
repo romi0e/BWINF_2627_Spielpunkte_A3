@@ -5,7 +5,6 @@ public class OutputLog {
     int currentRound;
     int rounds;
     int winPoints;
-    int redundantRound = -1;
     int sumOfWonRounds;
     ArrayList<Integer> redundantRounds;
     ArrayList<String> playthroughstate = new ArrayList<>();
@@ -76,53 +75,83 @@ public class OutputLog {
         } else {
             System.out.printf("%n");
             System.out.print("Round: | ");
-            for (int i = 0; i < pointsPerRound.size(); i++) {
+
+            for (int i = 0; i < playthroughstate.size(); i++) {
                 System.out.printf("%3d   |  ", (i + 1));
             }
+
+            System.out.println();
+            System.out.print("-------+-------+");
+
+            for (int i = 1; i < playthroughstate.size(); i++) {
+                System.out.printf("%3s", "--------+");
+            }
+
             System.out.println();
             System.out.print("State: | ");
+
             for (int i = 0; i < playthroughstate.size(); i++) {
                 System.out.printf( "%3s  |  ", playthroughstate.get(i));
             }
             System.out.println();
             System.out.println();
             System.out.println("current won points:     |    " + sumOfWonRounds);
-            
-            
-            
         }
 
+        System.out.println("Win can be achieved in following ways: ");
+        System.out.printf("%n");
+        System.out.print("Round:      | ");
 
+        for (int i = currentRound; i < pointsPerRound.size(); i++) {
+            System.out.printf("%3d   |  ", (i + 1));
+        }
+        System.out.printf("%3s|", "redundant round: ");
 
+        System.out.println();
+        System.out.print("            +");
+        
+        for (int i = currentRound; i < pointsPerRound.size(); i++) {
+
+            System.out.printf("%3s", "-------+-");
+        }
+
+        System.out.printf("%3s", "------------------+");
+
+        for (int playthroughEnd = 0; playthroughEnd < reachesWinPoints.size(); playthroughEnd++) {
+            System.out.println();
+            System.out.print("Won points: | ");
+
+            for (int i = currentRound; i < pointsPerRound.size(); i++) {
+
+                Boolean roundIncluded = false;
+                for (int j : reachesWinPoints.get(playthroughEnd).usedRounds) {
+                    if (j == i) {
+                        roundIncluded = true;
+                    }
+                }   
+                    
+                if (roundIncluded) {
+                    System.out.printf( "%3d   |  ", pointsPerRound.get(i));
+                } else {
+                    System.out.printf( "%3s   |  ", " /");
+                }
+            }
+            
+            if (redundantRounds.get(playthroughEnd) != -1) {
+                System.out.printf("     %3d         |", (redundantRounds.get(playthroughEnd) + 1) );
+            } else {
+                System.out.printf("     %3s         |", " /");
+            }
+        }
+            
+        System.out.println();
+        
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
         System.out.println();
     }
-
-    public void printPlaythroughold () {
-
-        System.out.println("With this state, the game can be won in following ways: ");
-        System.out.println();
-
-        for (int i = 0; i < reachesWinPoints.size(); i++) {
-            int currentRedundantRound = redundantRounds.get(i);
-            System.out.println("Possible order of won rounds that reach winpoints: ");
-
-            for (int j = 0; j < reachesWinPoints.get(i).usedRounds.size(); j++) {
-                System.out.println( "Round " + (reachesWinPoints.get(i).usedRounds.get(j) + 1) + " with " + pointsPerRound.get(reachesWinPoints.get(i).usedRounds.get(j)) + " Points" );
-            }
-
-            if (currentRedundantRound != -1) {
-                System.out.println("In this playthroughend, round " + (currentRedundantRound + 1) + " was redundant");
-                redundantRound = currentRedundantRound;
-            } else {
-                System.out.println("In this playthroughend, no round was redundant");
-            }
-            System.out.println();
-        }
-
-        System.out.println("With this state of the game " + (redundantRound + 1) + " is redundant in every combination of rounds that can still win the game while including round " + (redundantRound + 1));
-        System.out.println();
-        System.out.println();
-    }   
 
     public void equalRoundCheck(Boolean equalRedundantRound, int redundantRound) {
         
