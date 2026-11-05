@@ -107,4 +107,8 @@ public class OutputLog {
             System.out.println("No round is redundant independent from the playthroughstate.");
         }
     }
+
+    public void amountOfSolutions(int outputSize) {
+        // Problem: Solution wird jeweils lokal ausgegeben, also gibt es nie eine komplette array list ?? 
+    }
 }
