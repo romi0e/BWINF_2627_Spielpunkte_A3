@@ -6,6 +6,7 @@ public class OutputLog {
     int rounds;
     int winPoints;
     int sumOfWonRounds;
+    int redundantRound;
     ArrayList<Integer> redundantRounds;
     ArrayList<String> playthroughstate = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
@@ -64,6 +65,9 @@ public class OutputLog {
     }
 
     public void printPlaythrough () {
+
+        System.out.println();
+        System.out.println();
 
         System.out.println("New Playthrough:");
         System.out.println();
@@ -139,16 +143,16 @@ public class OutputLog {
             
             if (redundantRounds.get(playthroughEnd) != -1) {
                 System.out.printf("     %3d         |", (redundantRounds.get(playthroughEnd) + 1) );
+                redundantRound = redundantRounds.get(playthroughEnd);
             } else {
                 System.out.printf("     %3s         |", " /");
             }
         }
             
         System.out.println();
-        
+        System.out.println();
+        System.out.println("Round " + (redundantRound + 1) + " is always redundant in this playthrough and therefore unentertaining to watch.");
 
-        System.out.println();
-        System.out.println();
         System.out.println();
         System.out.println();
     }
@@ -160,6 +164,7 @@ public class OutputLog {
         } else {
             System.out.println("No round is redundant independent from the playthroughstate.");
         }
+    System.out.println();
     }
 
     public void amountOfSolutions(int outputSize) {
