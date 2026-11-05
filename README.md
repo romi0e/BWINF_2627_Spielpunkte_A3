@@ -30,23 +30,21 @@ Outputlog first prints out the labeled input Data as follows:
 >Points given in each round  
 >points needed to win the game
 
-The following output prints out every playthroughstate where a certain combination of rounds
-reaches the needed winpoints with either the same round being redundant in every option or
-an option having no redundant round while not including the round that is redundant for the other options.
-This is printed out in blocks where there is multiple options for each current round.
+The following output prints out every state of the game, where a round has become completely redundant to reach
+the win sum.
 
-Each block is structured like this:
+> current round  
+> current state of game table:
+> | round: | 1 | ... | n |
+> | :-----: | :-----: | :-----: | :----: |
+> | State: | won/lost | ... | won/lost |
 
-> Current unplayed Round  
->
-> Current state of the game, telling you which rounds have been won in the previous rounds  
->
-> A possible combination of rounds that could reach the needed points to win  
-> Either no round was redundant or a repeating redundant round is stated  
->
-> Stating the redundant round of the given playthroughstate and round.
+Every possible way to reach the win sum is shown in a table with following structure
 
-This structure repeats for all possible playthroughstates and possible combinations of rounds that satisfy the task.
+> | round: | n+1 | ... | last round | redunant round |
+> | :---: | :---: | :---: | :---: | :---: |
+> | playthroughend 1: | points won/ no points | ... | points won/ no points | redundant round/ no round |
+> | ... | | | | |
 
 Additionally, the last line in terminal displays whether a round is always redundant regardless of the
 way the game has played out until a certain point.
