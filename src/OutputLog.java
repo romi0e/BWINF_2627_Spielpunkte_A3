@@ -98,4 +98,13 @@ public class OutputLog {
         System.out.println();
         System.out.println();
     }   
+
+    public void equalRoundCheck(Boolean equalRedundantRound, int redundantRound) {
+        
+         if (equalRedundantRound) {
+            System.out.println("Round " + (redundantRound + 1) + " is always redundant independent of the playthroughstate.");
+        } else {
+            System.out.println("No round is redundant independent from the playthroughstate.");
+        }
+    }
 }

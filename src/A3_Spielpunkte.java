@@ -83,11 +83,7 @@ public class A3_Spielpunkte {
         }
 
         // 2. task output: 
-        if (equalRedundantRound(usefulRounds, allRedundantRounds)) {
-            System.out.println("Round " + (allRedundantRounds.get(0) + 1) + " is always redundant independent of the playthroughstate.");
-        } else {
-            System.out.println("No round is redundant independent from the playthroughstate.");
-        }
+        data.equalRoundCheck(equalRedundantRound(usefulRounds, allRedundantRounds), allRedundantRounds.get(0));
     }
    
     private static HashSet<int[]> intToBitArrays(int digits){
