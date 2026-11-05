@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 
 class PointsToWinDPtm {
 
@@ -71,6 +72,7 @@ class PointsToWinDPtm {
     public Boolean compareRedundantRounds(ArrayList<PlaythroughEnd> playthroughEnds ) {
         Boolean redundantRoundExists = false;
         int lastRedundant = -1;
+        HashSet<Integer> neededUsedRounds = new HashSet<>();
         ArrayList<Integer> redundantRounds = new ArrayList<>();
 
         if (playthroughEnds.isEmpty()) {
@@ -83,6 +85,10 @@ class PointsToWinDPtm {
             if (redundantRound(i) != -1) {
                 lastRedundant = redundantRound(i);
                 redundantRoundExists = true;
+            } else {
+                for (int round : i.usedRounds) {
+                    neededUsedRounds.add(round);
+                }
             }
         }
         
@@ -95,6 +101,14 @@ class PointsToWinDPtm {
                 return false;
             }
         }
+
+        for (int i : neededUsedRounds) {
+            if ( i == lastRedundant) {
+                return false;
+            }
+        }
+        
+
 
         return true;
     }
