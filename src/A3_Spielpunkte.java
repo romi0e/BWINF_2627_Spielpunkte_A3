@@ -40,8 +40,7 @@ public class A3_Spielpunkte {
 
             HashSet<int[]> bitArrays = intToBitArrays(round);
             for (int[] bitArray : bitArrays) {
-                Boolean[] playthrough = playthroughState(bitArray, rounds);
-                int sumOfWonRounds = sumOfWonRounds(playthrough, pointsPerRound);
+                int sumOfWonRounds = sumOfWonRounds(bitArray, pointsPerRound);
 
                 ArrayList<OutputLog> outputs = new ArrayList<>();
                 if (sumOfWonRounds < winPoints) {
@@ -60,7 +59,7 @@ public class A3_Spielpunkte {
                             }
                         }
 
-                        outputs.add(new OutputLog(round, playthrough, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
+                        outputs.add(new OutputLog(round, bitArray, reachesWinPointsThisRound, pointsPerRound, redundantRounds));
                     }  
                     
                     HashSet<Integer> usedRounds = new HashSet<>(neededUsedRounds(reachesWinPointsThisRound, pointsPerRound));
@@ -111,31 +110,13 @@ public class A3_Spielpunkte {
         return BitArrays;
     }
 
-    private static Boolean[] playthroughState(int[] bitArray, int rounds){
-        Boolean[] playthrough = new Boolean[rounds];
-
-        for (int i = 0; i < bitArray.length; i++) {
-            if (bitArray[i] == 1) {
-                playthrough[i] = true;
-            } else if (bitArray[i] == 0) {
-                playthrough[i] = false;
-            }
-        }
-        
-        for (int i = bitArray.length ; i < rounds; i++) {
-            playthrough[i] = null;
-        }   
-
-        return playthrough;
-    }
-
-    private static int sumOfWonRounds(Boolean[] playthrough, int[] pointsPerRound){
+    private static int sumOfWonRounds(int[] bitArray, int[] pointsPerRound){
         int sumOfWonRounds = 0;
 
-        for (int i = 0; i < pointsPerRound.length; i++) {
-            if (playthrough[i] == null || playthrough[i] == false) {
+        for (int i = 0; i < bitArray.length; i++) {
+            if (bitArray[i] == 0 ) {
                 continue;
-            } else if (playthrough[i] == true) {
+            } else if (bitArray[i] == 1) {
                 sumOfWonRounds += pointsPerRound[i];
             }
         }
