@@ -1,6 +1,6 @@
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.nio.file.Path;
+import java.util.HashSet;
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
@@ -14,7 +14,7 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "Punkte00.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "Punkte06.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
@@ -38,7 +38,7 @@ public class A3_Spielpunkte {
 
         for (int round = 0; round < rounds; round ++) {
 
-            HashSet<int[]> bitArrays = intToBitArrays(round);
+            ArrayList<int[]> bitArrays = intToBitArrays(round);
             for (int[] bitArray : bitArrays) {
                 int sumOfWonRounds = sumOfWonRounds(bitArray, pointsPerRound);
 
@@ -88,8 +88,8 @@ public class A3_Spielpunkte {
         }
     }
    
-    private static HashSet<int[]> intToBitArrays(int digits){
-            HashSet<int[]> BitArrays = new HashSet<>();
+    private static ArrayList<int[]> intToBitArrays(int digits){
+            ArrayList<int[]> BitArrays = new ArrayList<>();
 
             if ( digits == 0) {
                 BitArrays.add(new int[0]);
