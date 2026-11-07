@@ -79,37 +79,48 @@
 \subsection{Primäre Aufgabe}
 
 Die entwickelte Lösungsidee basiert darauf, dass für jeden Stand den das Spiel der Aufgabe, während des Spiels annehmen kann, geprüft wird,
-ob im folgenden Verlauf eine Runde $r$ für alle Möglichkeiten das Spiel zu gewinnen überflüssig wird. Um diese Spielverläufe zu finden,
-werden für jede ganze Zahl $r_0 \leq r \leq r_n$, die die jeweilige Anzahl an gespielten Runde darstellen, alle möglichen Kombinationen an 
+ob im folgenden Verlauf eine Runde $r$ für alle Möglichkeiten das Spiel zu gewinnen überflüssig wird. Um das zu prüfen, müssen folgende Bedingungen
+des Spielstandes erfüllt sein. \newline 
+Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sein, da das Spiel sonst bereits vorbei wäre. Vom Spielstand aus, müssen dann
+alle möglichen Spielverläufe gefunden werden, die $p_w$ erreichen. Um diese Spielverläufe zu finden,
+werden für jede ganze Zahl $r_0 \leq r \leq r_n$, die die jeweilige Anzahl an gespielten Runden darstellen, alle möglichen Kombinationen an 
 Bit Arrays $B$ generiert, wobei ein Wert $b_r=1$ für eine gewonnene Runde und der Wert $b_r=0$ für eine verlorene Runde steht. Jedes der erstellten 
 Arrays $b$ kann dann genutzt werden, um die bereits erreichten Punkte in diesem Spielverlauf $s_p$ zu berechnen. Dabei gilt für jedes $b_r=1$ des Bit Arrays
-mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, ..., p_n\}$:
+mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, \ ... \ , p_n\}$:
 
-$$ \sum_{b_r=0}^{m} \ \  p_r \ = s_p $$
+$$ \sum_{r=0}^{m} \ \  p_{r} \ = s_p $$
 
-Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$ durch ein Dynamic Pruning auf die Spielverläufe, die 
-die Bedingungen der Aufgabe erfüllen $S_{reduced} \in S$ reduziert werden. Sollte die aktuelle Summe der gewonnenen Punkte noch $s_p < p_w$ erfüllen,
-wobei $p_w$ die nötigen Gewinnpunkte sind, wird der DP pro aktueller Runde $r$ mit jeder $s_p$ angewandt werden.
+Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$ durch ein Dynamic Pruning reduziert werden. Die Spielverläufe, die 
+die Bedingungen der Aufgabe erfüllen werden als $S_{reduced} \in S$ bezeichnet.
 \newline
-Der DP erkundet mit den Eingabewerten der Runde, jede Möglichkeit zukünftige Runden zu gewinnen, sodass $s_p \geq p_w$ gilt. Dazu werden ausgehend von 
-der aktuellen Runde $r$, bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden dessen Summe $s_r \geq p_w - s_p$. Um jede Mögliche 
-Kombination an Runden $R$ zu finden nutzt der DP mehrfache Rekursion, um jede Runde einmal zu gewinnen und einmal zu verlieren. Wird eine 
-Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit dem Betrag $k = (s_p + s_r) - p_w$, der den Überschuss der 
-Summe darstellt gespeichert.
+Der DP erkundet mit den Eingabewerten der Runde und des Spielverlaufs, jede Möglichkeit zukünftige Runden zu gewinnen, sodass $s_p \geq p_w$ gilt. Dazu werden ausgehend von 
+der aktuellen Runde $r$, bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden, dessen Summe $s_n \geq p_w - s_p$. Um jede Mögliche 
+Kombination an Runden $R$ zu finden nutzt der DP eine mehrfache Rekursion, um jede Runde einmal zu gewinnen und einmal zu verlieren und dann mit der 
+Folgerunde $r_{next} = r+1$ erneut zu testen, ob die Bedingungen mit dieser Runde erfüllt werden. Wird eine
+Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit dem Betrag $k = (s_p + s_R) - p_w$, der den Überschuss der 
+Summe über die Gewinnsumme darstellt gespeichert. Dabei ist $s_R$ die Summe der Runden $R_{used}$.
 \newline
-Daraus entsteht die Menge $S_{reduced}$ für jede aktuelle Runde. Um zu wissen, ob eine Runde überflüssig ist, für den Gewinn des Spiels mit vorhergehendem
-Spielverlauf $b \in B$, muss jedes mögliche Spielende $s_e \in S_{reduced}$ die gleiche überflüssige Runde $r_r$ enthalten. Eine Runde ist überflüssig 
-wenn ein Element $r \in R_{used}$, die Bedingung $p_r \leq k$. Haben alle $s_e \in S_{reduced}$ die gleiche überflüssige Runde oder Elemente die
-keine überflüssige Runde haben während $ r_r \notin R_{used}$ dann hat dieser Spieldurchlauf eine Runde, die nicht unterhaltend wäre, da sie nicht zum 
-Gewinn beiträgt. 
+Daraus entsteht die Menge $S_{reduced}$ für jede aktuelle Runde. Um zu wissen, ob eine Runde überflüssig für den Gewinn des Spiels mit vorhergehendem
+Spielverlauf $b \in B$ ist, muss jedes mögliche Spielende $s_e \in S_{reduced}$ die gleiche überflüssige Runde $r_e$ enthalten. Eine Runde ist überflüssig 
+wenn ein Element $r \in R_{used}$, die Bedingung $p_r \leq k$ erfüllt. Haben alle $s_e \in S_{reduced}$ die gleiche überflüssige Runde oder Elemente die
+keine überflüssige Runde haben während $ r_e \notin R_{used}$, dann hat dieser Spieldurchlauf eine Runde, die nicht unterhaltend wäre, da sie nicht zum 
+Gewinn beiträgt.
 
 \subsection{Sekundäre Aufgabe}
 
 Damit eine überflüssige Runde in allen Spieldurchläufen überflüssig ist, müssen zwei Kriterien erfüllt sei. Alle gesammelten überflüssigen 
-Runden der Spieldurchläufe der primären Aufgabe müssen die gleich sein: $ r_{r1} = r_{r2} = ... = r_{n}$. Gleichzeitig muss $ r_r \notin R_{used}$
-für alle $R_{used}$ die ohne überschüssige Runde $p_w$ erreichen gelten. Zusätzlich darf die Menge aller überflüssigen Runden $R_{redundant}$ nicht 
-leer sein.
+Runden der Spieldurchläufe der primären Aufgabe müssen die gleiche sein: $ r_{e1} = r_{e2} = ... = r_{en}$. Gleichzeitig muss $ r_e \notin R_{used}$
+für alle $R_{used}$, die ohne überschüssige Runde $p_w$ erreichen, gelten. Zusätzlich darf die Menge aller überflüssigen Runden $R_{redundant}$ nicht leer sein.
 
+\subsection{Limitierungen}
+
+Die vorgestellte Lösungsidee erkennt nicht alle Runden, die überflüssig sind um ein Spiel zu gewinnen. Für das Beispiel "punkte06" mit den
+Rundenpunkten $$P = \{ 20, 20, 20, 20, 1, 2, 2, 2, 2\}$$ mit $p_w=40$, wird
+ausgegeben, dass es keine überflüssigen Runden gibt. Dabei sind alle Runden, ab Runde $r=5$ in jedem Spielverlauf überflüssig, da ihre 
+Summe $s<20$ ist und die vorherigen Verläufe entweder $s_r=20$ oder einen Gewinn des Spiels ergeben. Somit tauchen keiner der Runden
+in einer Rundenkombination auf, die die Gewinnpunkte erreicht. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und
+sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als überflüssig erkannt. Gleichzeitig ist der Spielausgang in diesem
+Fall nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt.   
 
 \section{Laufzeitanalyse}
 
@@ -195,9 +206,21 @@ eines Spieldurchlaufes der die Gewinnsumme erreicht.
 
 \section{Werkzeuge}
 
-Mein wichtigstes und liebstes Werkzeug über den gesamten Prozess hinweg, war unser Teamleiter Jonathan Salomo, der 
-als mehrfache BWINF Legende zwar eine wertvolle Hilfe war.
-
+Für die Entwicklung der Lösungsidee wurde zunächst ein mehrjährig gut trainiertes Werkzeug names Jonathan Salomo angestrengt, als
+Vergeltungsmaßnahme für die Teilnahme und Arbeitszeit an diesem Projekt. Anstatt diverse Köpfe zu zerreißen, wurden annäherungsweise
+15 A4 zettel Papier zerrissen, die sich in der anfänglichen Projektplanung als besonders ergiebiges Werkzeug herausgestellt haben, obwohl
+keine der inkludierten Ideen es je in das Projekt geschafft haben. Was es hingegen in die Lösung geschafft hat, ist die verwendete
+Programmiersprache Java, die mit entsprechenden Erweiterungen in Visual Studio Code verwendet wurde. Zum Schreiben der Dokumentation
+wurde \LaTeX verwendet. \newline
+KI wurde ausschließlich verwendet, um das 2 stündige suchen von Syntaxfehlern und unbekannten Fehlermeldungen(Alle Fehlermeldungen sind mir 
+unbekannt) zu vermeiden, damit sich auf Logik und Funktion konzentriert werden konnte. Werkzeuge wie GitHub Copilot oder Autocomplete
+wurden nicht verwendet, um Code zu schreiben. \newline
+Weniger Affirmativ als jede KI, war jedoch das mehrjährig gut trainierte Werkzeug meiner Wahl, welcher nicht nur für das 
+in den Boden Roasten meines Codes, sondern auch in wichtigen Code-Ästhetik Fragen zur Seite stand. \newline
+Das einzige Werkzeug, was diese unheilige Arbeit am Laufen hielt, war mein Spotify Premium Abo, das im Oktober alleine 
+22,123 Minuten gehörte Musik verzeichnete, was 15/31 Tagen sind. Eine besonders ergiebige Woche erreichte mit 101 Stunden die 4 von 7 Tage Marke.\newline
+Die Zeit, die nicht als mentale Unterstützung während der Arbeit dienten, wurden genutzt, um den erlittenen Schaden musikalisch 
+zu verarbeiten. Damit habe ich im Endeffekt 50\% meines Oktobers damit verbracht durch diese Höllenqual zu leiden. 
 
 \section{Beispiele}
 \subsection{Beispiel \texttt{<Name>}}
