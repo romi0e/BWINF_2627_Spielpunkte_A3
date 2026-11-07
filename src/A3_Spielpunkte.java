@@ -14,16 +14,14 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "Punkte06.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "additionalPunkte00.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
         int rounds = Integer.parseInt(inputData[0]);
-        int[] pointsPerRound = new int[rounds];
         int winPoints = Integer.parseInt(inputData[inputData.length - 1]);
 
-        Boolean noRedundantRounds = true;
-
+        int[] pointsPerRound = new int[rounds];
         for (int i = 1; i <= rounds; i++) {
             pointsPerRound[i - 1] = Integer.parseInt(inputData[i]);
         }
@@ -33,6 +31,7 @@ public class A3_Spielpunkte {
         data.printInputData();
 
         // main algorithm
+        Boolean noRedundantRounds = true;
         ArrayList<Integer> allRedundantRounds = new ArrayList<>();
         HashSet<Integer> usefulRounds = new HashSet<>();
 

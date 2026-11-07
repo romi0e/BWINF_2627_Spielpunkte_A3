@@ -108,8 +108,6 @@ class PointsToWinDPtm {
             }
         }
         
-
-
         return true;
     }
 }
