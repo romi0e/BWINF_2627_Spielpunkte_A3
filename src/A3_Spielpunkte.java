@@ -1,5 +1,5 @@
-import java.util.ArrayList;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashSet;
 
 public class A3_Spielpunkte {
