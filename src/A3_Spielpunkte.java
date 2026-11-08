@@ -26,12 +26,11 @@ public class A3_Spielpunkte {
             pointsPerRound[i - 1] = Integer.parseInt(inputData[i]);
         }
 
-        // printing out the input data
         OutputLog data = new OutputLog(rounds, pointsPerRound, winPoints);
-        data.printInputData();
 
         // main algorithm
         Boolean noRedundantRounds = true;
+        int AmountOfSolutions = 0;
         ArrayList<Integer> allRedundantRounds = new ArrayList<>();
         HashSet<Integer> usefulRounds = new HashSet<>();
 
@@ -73,6 +72,7 @@ public class A3_Spielpunkte {
                 
                 for ( int i = 0; i < outputs.size(); i++) {
                     outputs.get(i).printPlaythrough();
+                    AmountOfSolutions += 1;
                 }
             }
         }
@@ -85,6 +85,11 @@ public class A3_Spielpunkte {
         if (allRedundantRounds.size() != 0) {
             data.equalRoundCheck(equalRedundantRound(usefulRounds, allRedundantRounds), allRedundantRounds.get(0));
         }
+
+        // printing out the input data
+        data.printInputData(filepath);
+        data.printAmountOfSolutions(AmountOfSolutions);
+        data.printPlaythrough();
     }
    
     private static ArrayList<int[]> intToBitArrays(int digits){

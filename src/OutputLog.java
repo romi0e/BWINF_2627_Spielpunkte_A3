@@ -42,9 +42,9 @@ public class OutputLog {
         }
     }
 
-    public void printInputData() {
+    public void printInputData(String filename) {
 
-        System.out.println("Input Data:");
+        System.out.println("Input Data from:  " + filename );
         System.out.println("Rounds:                        " + "| " + rounds);
         System.out.print("Points given in each round:    ");
         System.out.print("{ " );
@@ -57,7 +57,6 @@ public class OutputLog {
         System.out.println();
         System.out.println("Points needed to win:          | " + winPoints);
         System.out.println();
-        System.out.println( "Playthroughs where a round becomes redundant before the game is won:");
         System.out.println();
     }
 
@@ -73,6 +72,7 @@ public class OutputLog {
 
         if (currentRound == 0) {
             System.out.println("No Rounds were played yet.");
+            System.out.println();
         } else {
             System.out.printf("%n");
             System.out.print("Round: | ");
@@ -169,7 +169,11 @@ public class OutputLog {
     System.out.println();
     }
 
-    public void amountOfSolutions(int outputSize) {
-        // Problem: Solution wird jeweils lokal ausgegeben, also gibt es nie eine komplette array list ?? 
+    public void printAmountOfSolutions(int outputSize) {
+        System.out.println("Amount of Playthroughstates with redundant rounds:  " + outputSize);
+    }
+
+    public void printRuntime () {
+
     }
 }
