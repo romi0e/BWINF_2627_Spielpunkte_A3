@@ -6,7 +6,6 @@ public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
         long start = System.nanoTime();
 
-    // mystisch herausfinden, wie man FilePaths übergibt: 
 
     //if (args == null || args.length == 0) {
     //    System.err.println("no passed filepath");

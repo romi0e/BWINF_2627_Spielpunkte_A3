@@ -33,7 +33,7 @@ class PointsToWinDPtm {
         if (updateReachedSum(reachedSum, currentRound) < winPoints) {
                 reachesWinPoints.addAll(DP(currentRound + 1, updateReachedSum(reachedSum, currentRound), new ArrayList<>(usedRounds)));
         } else if (updateReachedSum(reachedSum, currentRound) >= winPoints) {
-            reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
+            reachesWinPoints.add(new PlaythroughEnd(overshot(usedRounds), new ArrayList<>(usedRounds)));
         }
         
         return reachesWinPoints;
@@ -46,7 +46,7 @@ class PointsToWinDPtm {
         return updatedReachedSum;
     }
 
-    private int overshoot(ArrayList<Integer> usedRounds) {
+    private int overshot(ArrayList<Integer> usedRounds) {
         int sum = sumOfWonRounds;
 
         for (int round : usedRounds){
