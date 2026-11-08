@@ -77,22 +77,26 @@ public class OutputLog {
             System.out.printf("%n");
             System.out.print("Round: | ");
 
-            for (int i = 0; i < playthroughstate.size(); i++) {
+            for (int i = 0; i < pointsPerRound.size(); i++) {
                 System.out.printf("%3d   |  ", (i + 1));
             }
 
             System.out.println();
             System.out.print("-------+-------+");
 
-            for (int i = 1; i < playthroughstate.size(); i++) {
+            for (int i = 1; i < pointsPerRound.size(); i++) {
                 System.out.printf("%3s", "--------+");
             }
 
             System.out.println();
             System.out.print("State: | ");
 
-            for (int i = 0; i < playthroughstate.size(); i++) {
-                System.out.printf( "%3s  |  ", playthroughstate.get(i));
+            for (int i = 0; i < pointsPerRound.size(); i++) {
+                if (i < playthroughstate.size()) {
+                    System.out.printf( "%3s  |  ", playthroughstate.get(i));
+                } else {
+                    System.out.printf( "%3s  |  ", " /  ");
+                }
             }
             System.out.println();
             System.out.println();
@@ -103,7 +107,7 @@ public class OutputLog {
         System.out.printf("%n");
         System.out.print("Round:      | ");
 
-        for (int i = currentRound; i < pointsPerRound.size(); i++) {
+        for (int i = 0; i < pointsPerRound.size(); i++) {
             System.out.printf("%3d   |  ", (i + 1));
         }
         System.out.printf("%3s|", "redundant round: ");
@@ -111,8 +115,7 @@ public class OutputLog {
         System.out.println();
         System.out.print("            +");
         
-        for (int i = currentRound; i < pointsPerRound.size(); i++) {
-
+        for (int i = 0; i < pointsPerRound.size(); i++) {
             System.out.printf("%3s", "-------+-");
         }
 
@@ -122,7 +125,7 @@ public class OutputLog {
             System.out.println();
             System.out.print("Won points: | ");
 
-            for (int i = currentRound; i < pointsPerRound.size(); i++) {
+            for (int i = 0; i < pointsPerRound.size(); i++) {
 
                 Boolean roundIncluded = false;
                 for (int j : reachesWinPoints.get(playthroughEnd).usedRounds) {
@@ -130,14 +133,16 @@ public class OutputLog {
                         roundIncluded = true;
                     }
                 }   
-                    
-                if (roundIncluded) {
+                
+                if (i < currentRound) {
+                    System.out.printf( "%3s   |  ", "//");
+                } else if (roundIncluded) {
                     System.out.printf( "%3d   |  ", pointsPerRound.get(i));
                 } else {
                     System.out.printf( "%3s   |  ", " /");
                 }
             }
-            
+
             if (redundantRounds.get(playthroughEnd) != -1) {
                 System.out.printf("     %3d         |", (redundantRounds.get(playthroughEnd) + 1) );
                 redundantRound = redundantRounds.get(playthroughEnd);
@@ -148,7 +153,7 @@ public class OutputLog {
             
         System.out.println();
         System.out.println();
-        System.out.println("Round " + (redundantRound + 1) + " is always redundant in this playthrough and therefore unentertaining to watch.");
+        System.out.println("Round " + (redundantRound + 1) + " is always redundant with this Playthroughstate and therefore unentertaining to watch.");
 
         System.out.println();
         System.out.println();
