@@ -4,6 +4,7 @@ import java.util.HashSet;
 
 public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
+        long start = System.nanoTime();
 
     // mystisch herausfinden, wie man FilePaths übergibt: 
 
@@ -89,7 +90,7 @@ public class A3_Spielpunkte {
         // printing out the input data
         data.printInputData(filepath);
         data.printAmountOfSolutions(AmountOfSolutions);
-        data.printRuntime();
+        data.printRuntime(start, System.nanoTime());
     }
    
     private static ArrayList<int[]> intToBitArrays(int digits){

@@ -172,8 +172,9 @@ public class OutputLog {
         System.out.println("Amount of Playthroughstates with redundant rounds:  " + outputSize);
     }
 
-    public void printRuntime () {
-        System.out.println();
+    public void printRuntime (long start, long end) {
+        long runtime = (end - start)/(10000000);
+        System.out.println("Runtime: " + runtime + "ms");
         System.out.println();
     }
 }
