@@ -124,7 +124,25 @@ Fall nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in d
 
 \section{Laufzeitanalyse}
 
-Dauert lange
+\subsection{Laufzeit ohne Filter}
+
+Ohne das einberechnen von mehrfachen filtern, ergibt sich die theoretische Laufzeit für eine Datenmenge der größe $n$ aus
+folgenden Programmbausteinen: \newline
+
+\begin{array}{ll}
+  \text{Programmbaustein} & \text{laufzeit zu diesem Punkt} \\
+  \texttt{for round r} & \mathcal{O}(n) \\
+  \ \ \  \texttt{2 * for Bit Array generation} & \mathcal{O}(n^3) \\
+  \ \ \ \ \ \ \texttt{for summation of won points} & \mathcal{O}(n^4) \\
+  \ \ \ \ \ \ \texttt{2 recursion calls for every sum} & \mathcal{O}(2^n \cdot n^5) \\
+  \ \ \ \ \ \ \texttt{for every solution of recursion} & \mathcal{O}(2^n \cdot n^6) \\
+  \ \ \ \ \ \ \texttt{for every used round in solution of recursion} & \mathcal{O}(2^n \cdot n^7) \\
+  \ \ \  \texttt{for recursive solutions new list} & \mathcal{O}(2^n \cdot (n^4)(n^3 + n^2)) \\ 
+  \ \ \  \texttt{for every element in new list} & \mathcal{O}(2^n \cdot (n^4)(n^3 + n^2 + n) \\
+  \ \ \  \texttt{for every solution} & \mathcal{O}(2^n \cdot (n^4)(n^3 + n^2 + 2n))
+\end{array}
+
+\subsection{Realistische Laufzeiteingrenzung}
 
 \section{Umsetzung}
 
@@ -293,7 +311,13 @@ jeden Spielstand ermitteln. \newline
 Dieser hat folgenden Aufbau:
 
 \begin{lstlisting}
-  
+  for aktuelle Runde
+      for jeden moeglichen Spielverlauf bis zur aktuellen Runde
+          Rekursion mit PointsToWinDP
+          Nach Aufgabenbedingungen filtern
+            OutputLogs initialisieren
+      OutputLogs geben Loesungen der Runde aus
+  Ausgabe restlicher Daten
 \end{lstlisting}
 
 
