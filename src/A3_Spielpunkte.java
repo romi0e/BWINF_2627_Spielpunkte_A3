@@ -89,7 +89,7 @@ public class A3_Spielpunkte {
         // printing out the input data
         data.printInputData(filepath);
         data.printAmountOfSolutions(AmountOfSolutions);
-        data.printPlaythrough();
+        data.printRuntime();
     }
    
     private static ArrayList<int[]> intToBitArrays(int digits){

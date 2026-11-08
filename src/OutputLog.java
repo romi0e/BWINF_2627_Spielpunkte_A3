@@ -57,7 +57,6 @@ public class OutputLog {
         System.out.println();
         System.out.println("Points needed to win:          | " + winPoints);
         System.out.println();
-        System.out.println();
     }
 
     public void printPlaythrough () {
@@ -174,6 +173,7 @@ public class OutputLog {
     }
 
     public void printRuntime () {
-
+        System.out.println();
+        System.out.println();
     }
 }
