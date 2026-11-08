@@ -23,15 +23,8 @@ structure:
 The output from each possible playthroughstate is stored in an object of
 the `outputlog` class and returned in terminal.
 
-Outputlog first prints out the labeled input Data as follows:
-
->Input Data:  
->Rounds  
->Points given in each round  
->points needed to win the game
-
 The following output prints out every state of the game, where a round has become completely redundant to reach
-the win sum.
+the win sum. Rounds that have not been played yet are marked by `/`.
 
 > current round  
 > current state of game table:
@@ -39,17 +32,33 @@ the win sum.
 > | :-----: | :-----: | :-----: | :----: |
 > | State: | won/lost | ... | won/lost |
 
-Every possible way to reach the win sum is shown in a table with following structure
+Additional information about the current state of the game:
 
-> | round: | n+1 | ... | last round | redunant round |
+> Sum of Points at this state of the game.
+
+Every possible way to reach the win sum is shown in a table with following structure.  
+Rounds that have already been played are marked by `//`, rounds that are lost in a possible
+way to win the game are marked by `/`. Won Rounds display the amount of points won.
+
+> | round: | 1 | ... | n | redunant round |
 > | :---: | :---: | :---: | :---: | :---: |
 > | playthroughend 1: | points won/ no points | ... | points won/ no points | redundant round/ no round |
 > | ... | | | | |
 
-Additionally, the last line in terminal displays whether a round is always redundant regardless of the
+Additionally, the last line in terminal before the input data displays whether a round is always redundant regardless of the
 way the game has played out until a certain point.
 
-> Displays whether there exists a round that is always redundant.
+> Displays whether there exists a round that is redundant independent of playthroughstate.
+
+The Last Lines print out the input Data, filename, runtime and amount of solutions for a given file:
+
+>Input Data: filename  
+>Rounds:  
+>Points given in each round:  
+>points needed to win the game:  
+>
+>amount of Solutions:  
+>runtime:
 
 ## References
 
