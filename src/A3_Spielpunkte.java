@@ -15,7 +15,7 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "Punkte02.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "Punkte05.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
@@ -106,10 +106,11 @@ public class A3_Spielpunkte {
 
                 for (int j = 0; j < digits; j++){
                     bitArray[j] = num % 2;
-                    num = (num + 1) / 2;
-                    BitArrays.add(bitArray);
+                    num /= 2;
                 }
+            BitArrays.add(bitArray);
             }
+
         return BitArrays;
     }
 
