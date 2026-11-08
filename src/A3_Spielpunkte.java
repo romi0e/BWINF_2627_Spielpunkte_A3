@@ -144,7 +144,8 @@ public class A3_Spielpunkte {
     }
 
     private static Boolean equalRedundantRound (HashSet<Integer> allUsedRounds, ArrayList<Integer> allRedundantRounds) {    
-        
+        int equalround = -1;
+
         if (allRedundantRounds.size() == 0) {
             return false;
         } else if (allRedundantRounds.size() != 1) {
@@ -156,12 +157,11 @@ public class A3_Spielpunkte {
         }
 
         for (int usedRound : allUsedRounds) {
-            for (int redundantRound : allRedundantRounds) {
-                if (usedRound == redundantRound) {
-                    return false;
-                }
+            if (usedRound == allRedundantRounds.get(0)) {
+                return false;
             }
         }
+        
 
         return true;
     }
