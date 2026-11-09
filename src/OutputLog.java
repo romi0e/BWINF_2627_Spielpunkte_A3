@@ -99,7 +99,7 @@ public class OutputLog {
             }
             System.out.println();
             System.out.println();
-            System.out.println("current won points:     |    " + sumOfWonRounds);
+            System.out.println("current points:         |    " + sumOfWonRounds);
         }
 
         System.out.println("Win can be achieved in following ways: ");

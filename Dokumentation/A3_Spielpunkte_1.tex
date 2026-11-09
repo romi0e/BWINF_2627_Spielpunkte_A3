@@ -20,7 +20,7 @@
 % Stammdaten für Titelkopf
 \newcommand{\Aufgabe}{A3 Spielpunkte}
 \newcommand{\TeamId}{00389}
-\newcommand{\TeamName}{Bugbusters\_1}
+\newcommand{\TeamName}{BugBusters\_ONE}
 \newcommand{\Bearbeiter}{Jonathan Salomo, Ronja Johanna Ester}
 
 % Kopf- und Fußzeilen
@@ -63,6 +63,7 @@
  \title{\textbf{\Huge\Aufgabe}}
 \author{\LARGE Team-ID: \LARGE \TeamId \\\\ 
   \LARGE Team-Name: \LARGE \TeamName \\\\ 
+  \includegraphics[width=0.22\textwidth]{BugBustersLogo.png} \\
   \LARGE Bearbeiter/-innen: \\ 
   \LARGE \Bearbeiter\\}
 \date{\LARGE\today}
@@ -393,7 +394,7 @@ Round: |   1   |    2   |    3   |
 -------+-------+--------+--------+
 State: |  won  |   /    |   /    |  
 
-current won points:     |    1
+current points:        |    1
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |  redundant round: |
@@ -412,14 +413,50 @@ Points given in each round:    { 1 2 3 }
 Points needed to win:          | 4
 
 Amount of Playthroughstates with redundant rounds:  1
-Runtime: 6ms
+Runtime: 7ms
+
+PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1> ^C
+PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1> 
+PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1>  c:; cd 'c:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1'; & 'C:\Program Files\Java\jdk-25.0.5\bin\java.exe' '-XX:+ShowCodeDetailsInExceptionMessages' '-cp' 'C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1\bin' 'A3_Spielpunkte' 
+
+
+New Playthrough:
+
+Current unplayed round: |    2
+Current state of the game:
+
+Round: |   1   |    2   |    3   |  
+-------+-------+--------+--------+
+State: |  won  |   /    |   /    |  
+
+current points:         |    1
+Win can be achieved in following ways: 
+
+Round:      |   1   |    2   |    3   |  redundant round: |
+            +-------+--------+--------+-------------------+
+Won points: |  //   |    /   |    3   |         /         |
+Won points: |  //   |    2   |    3   |         2         |
+
+Round 2 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+
+
+No round is redundant independent from the playthroughstate.
+
+Input Data from:  Example_Files_BWINF\Punkte00.txt
+Rounds:                        | 3
+Points given in each round:    { 1 2 3 }
+Points needed to win:          | 4
+
+Amount of Playthroughstates with redundant rounds:  1
+Runtime: 9ms
 
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte01}}
 
 \begin{lstlisting}
-  New Playthrough:
+  
+New Playthrough:
 
 Current unplayed round: |    3
 Current state of the game:
@@ -428,7 +465,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |   won  |   /    |   /    |   /    |   /    |  
 
-current won points:     |    5
+current points:         |    5
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -453,7 +490,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |  lost  |  lost  |   /    |   /    |   /    |  
 
-current won points:     |    0
+current points:         |    0
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -475,7 +512,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |   won  |  lost  |   /    |   /    |   /    |  
 
-current won points:     |    5
+current points:         |    5
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -497,7 +534,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |   won  |   won  |   /    |   /    |   /    |  
 
-current won points:     |    18
+current points:         |    18
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -520,7 +557,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: |  won  |  lost  |  lost  |  lost  |   /    |   /    |  
 
-current won points:     |    9
+current points:         |    9
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -542,7 +579,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: |  won  |   won  |  lost  |  lost  |   /    |   /    |  
 
-current won points:     |    14
+current points:         |    14
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -564,7 +601,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |  lost  |   won  |  lost  |   /    |   /    |  
 
-current won points:     |    13
+current points:         |    13
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -586,7 +623,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |   won  |   won  |  lost  |   /    |   /    |  
 
-current won points:     |    18
+current points:         |    18
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -608,7 +645,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |  lost  |  lost  |   won  |   /    |   /    |  
 
-current won points:     |    7
+current points:         |    7
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -630,7 +667,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: |  won  |  lost  |  lost  |   won  |   /    |   /    |  
 
-current won points:     |    16
+current points:         |    16
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -652,7 +689,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |   won  |  lost  |   won  |   /    |   /    |  
 
-current won points:     |    12
+current points:         |    12
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -674,7 +711,7 @@ Round: |   1   |    2   |    3   |    4   |    5   |    6   |
 -------+-------+--------+--------+--------+--------+--------+
 State: | lost  |  lost  |   won  |   won  |   /    |   /    |  
 
-current won points:     |    20
+current points:         |    20
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round: |
@@ -752,7 +789,7 @@ Round: |   1   |    2   |    3   |    4   |
 -------+-------+--------+--------+--------+
 State: | lost  |   /    |   /    |   /    |  
 
-current won points:     |    0
+current points:         |    0
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |  redundant round: |
@@ -774,7 +811,7 @@ Round: |   1   |    2   |    3   |    4   |
 -------+-------+--------+--------+--------+
 State: |  won  |   /    |   /    |   /    |  
 
-current won points:     |    10
+current points:         |    10
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |  redundant round: |
@@ -797,7 +834,7 @@ Round: |   1   |    2   |    3   |    4   |
 -------+-------+--------+--------+--------+
 State: |  won  |  lost  |   /    |   /    |  
 
-current won points:     |    10
+current points:         |    10
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |  redundant round: |
@@ -819,7 +856,7 @@ Round: |   1   |    2   |    3   |    4   |
 -------+-------+--------+--------+--------+
 State: | lost  |   won  |   /    |   /    |  
 
-current won points:     |    10
+current points:         |    10
 Win can be achieved in following ways: 
 
 Round:      |   1   |    2   |    3   |    4   |  redundant round: |
@@ -838,13 +875,14 @@ Points given in each round:    { 10 10 1 10 }
 Points needed to win:          | 20
 
 Amount of Playthroughstates with redundant rounds:  6
-Runtime: 18ms
+Runtime: 13ms
 
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte03}}
 
 \begin{lstlisting}
+
 There exists no combination of won rounds, where a round becomes redundant for the win
 Input Data from:  Example_Files_BWINF\Punkte03.txt
 Rounds:                        | 18
@@ -859,6 +897,7 @@ Runtime: 11ms
 \subsection{Beispiel \texttt{Punkte04}}
 
 \begin{lstlisting}
+
 There exists no combination of won rounds, where a round becomes redundant for the win
 Input Data from:  Example_Files_BWINF\Punkte04.txt
 Rounds:                        | 15
@@ -872,50 +911,10 @@ Runtime: 35ms
 
 \subsection{Beispiel \texttt{Punkte05}}
 
-Beispiel Punkte05 enthält eine Anzahl an Lösungen, die nicht vollständig ausgegeben werden, können.
+Beispiel Punkte05 enthält eine hohe Anzahl an Lösungen, die nicht vollständig in der Dokumentation dargestellt ist. Die Vollständige
+Lösung findet sich in beigelegter //.txt Datei. Im Folgenden werden ausgewählte Lösungen exemplarisch angegeben.
 
 \begin{lstlisting}
-New Playthrough:
-
-Current unplayed round: |    14
-Current state of the game:
-
-Round: |   1   |    2   |    3   |    4   |    5   |    6   |    7   |    8   |    9   |   10   |   11   |   12   |   13   |   14   |   15   |  
--------+-------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
-State: |  won  |   won  |   won  |  lost  |   won  |  lost  |  lost  |  lost  |  lost  |  lost  |   won  |  lost  |   won  |   /    |   /    |  
-
-current won points:     |    179
-Win can be achieved in following ways: 
-
-Round:      |   1   |    2   |    3   |    4   |    5   |    6   |    7   |    8   |    9   |   10   |   11   |   12   |   13   |   14   |   15   |  redundant round: |
-            +-------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+-------------------+
-Won points: |  //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |    /   |   39   |         /         |
-Won points: |  //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   38   |   39   |        14         |
-
-Round 14 is always redundant with this Playthroughstate and therefore unentertaining to watch.
-
-
-
-
-New Playthrough:
-
-Current unplayed round: |    14
-Current state of the game:
-
-Round: |   1   |    2   |    3   |    4   |    5   |    6   |    7   |    8   |    9   |   10   |   11   |   12   |   13   |   14   |   15   |  
--------+-------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
-State: |  won  |   won  |   won  |   won  |  lost  |  lost  |  lost  |  lost  |  lost  |  lost  |  lost  |   won  |   won  |   /    |   /    |  
-
-current won points:     |    179
-Win can be achieved in following ways: 
-
-Round:      |   1   |    2   |    3   |    4   |    5   |    6   |    7   |    8   |    9   |   10   |   11   |   12   |   13   |   14   |   15   |  redundant round: |
-            +-------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+-------------------+
-Won points: |  //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |    /   |   39   |         /         |
-Won points: |  //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   //   |   38   |   39   |        14         |
-
-Round 14 is always redundant with this Playthroughstate and therefore unentertaining to watch.
-
 
 No round is redundant independent from the playthroughstate.
 
@@ -1280,8 +1279,187 @@ Runtime: 3ms
 %% JA nein?
 \subsection{OutputLog}
 
-\begin{lstlisting}[language=Java, caption={Hauptlogik-Template}]
-code
+\begin{lstlisting}
+
+    public class OutputLog {
+    
+    int currentRound;
+    int rounds;
+    int winPoints;
+    int sumOfWonRounds;
+    int redundantRound;
+    ArrayList<Integer> redundantRounds;
+    ArrayList<String> playthroughstate = new ArrayList<>();
+    ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
+    ArrayList<Integer> pointsPerRound = new ArrayList<>();
+
+    // constructor for input data
+    public OutputLog (int rounds, int[] pointsPerRound, int winPoints) {
+        this.rounds = rounds;
+        this.winPoints = winPoints;
+
+        for (int i = 0; i < pointsPerRound.length; i++) {
+            this.pointsPerRound.add(pointsPerRound[i]);
+        }
+    }
+
+    // constructor for solution
+    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> reachesWinpoints, int[] pointsPerRound, ArrayList<Integer> redundantRound, int sumOfWonRounds) {
+        this.currentRound = currentRound;
+        this.sumOfWonRounds = sumOfWonRounds;
+        this.redundantRounds = new ArrayList<>(redundantRound);
+        this.reachesWinPoints = new ArrayList<>(reachesWinpoints);
+        
+        for (int i = 0; i < bitArray.length; i++) {
+            if ( bitArray[i] == 1 ) {
+                this.playthroughstate.add(" won");
+            } else if ( bitArray[i] == 0 ) {
+                this.playthroughstate.add("lost");
+            }
+        }
+
+        for (int i = 0; i < pointsPerRound.length; i++) {
+            this.pointsPerRound.add(pointsPerRound[i]);
+        }
+    }
+
+    public void printInputData(String filename) {
+
+        System.out.println("Input Data from:  " + filename );
+        System.out.println("Rounds:                        " + "| " + rounds);
+        System.out.print("Points given in each round:    ");
+        System.out.print("{ " );
+
+        for (int i : pointsPerRound) {
+            System.out.print(i + " ");
+        }
+
+        System.out.print("}" );
+        System.out.println();
+        System.out.println("Points needed to win:          | " + winPoints);
+        System.out.println();
+    }
+
+    public void printPlaythrough () {
+
+        System.out.println();
+        System.out.println();
+
+        System.out.println("New Playthrough:");
+        System.out.println();
+        System.out.println("Current unplayed round: |    " + (currentRound + 1) );
+        System.out.println("Current state of the game:");
+
+        if (currentRound == 0) {
+            System.out.println("No Rounds were played yet.");
+            System.out.println();
+        } else {
+            System.out.printf("%n");
+            System.out.print("Round: | ");
+
+            for (int i = 0; i < pointsPerRound.size(); i++) {
+                System.out.printf("%3d   |  ", (i + 1));
+            }
+
+            System.out.println();
+            System.out.print("-------+-------+");
+
+            for (int i = 1; i < pointsPerRound.size(); i++) {
+                System.out.printf("%3s", "--------+");
+            }
+
+            System.out.println();
+            System.out.print("State: | ");
+
+            for (int i = 0; i < pointsPerRound.size(); i++) {
+                if (i < playthroughstate.size()) {
+                    System.out.printf( "%3s  |  ", playthroughstate.get(i));
+                } else {
+                    System.out.printf( "%3s  |  ", " /  ");
+                }
+            }
+            System.out.println();
+            System.out.println();
+            System.out.println("current points:         |    " + sumOfWonRounds);
+        }
+
+        System.out.println("Win can be achieved in following ways: ");
+        System.out.printf("%n");
+        System.out.print("Round:      | ");
+
+        for (int i = 0; i < pointsPerRound.size(); i++) {
+            System.out.printf("%3d   |  ", (i + 1));
+        }
+        System.out.printf("%3s|", "redundant round: ");
+
+        System.out.println();
+        System.out.print("            +");
+        
+        for (int i = 0; i < pointsPerRound.size(); i++) {
+            System.out.printf("%3s", "-------+-");
+        }
+
+        System.out.printf("%3s", "------------------+");
+
+        for (int playthroughEnd = 0; playthroughEnd < reachesWinPoints.size(); playthroughEnd++) {
+            System.out.println();
+            System.out.print("Won points: | ");
+
+            for (int i = 0; i < pointsPerRound.size(); i++) {
+
+                Boolean roundIncluded = false;
+                for (int j : reachesWinPoints.get(playthroughEnd).usedRounds) {
+                    if (j == i) {
+                        roundIncluded = true;
+                    }
+                }   
+                
+                if (i < currentRound) {
+                    System.out.printf( "%3s   |  ", "//");
+                } else if (roundIncluded) {
+                    System.out.printf( "%3d   |  ", pointsPerRound.get(i));
+                } else {
+                    System.out.printf( "%3s   |  ", " /");
+                }
+            }
+
+            if (redundantRounds.get(playthroughEnd) != -1) {
+                System.out.printf("     %3d         |", (redundantRounds.get(playthroughEnd) + 1) );
+                redundantRound = redundantRounds.get(playthroughEnd);
+            } else {
+                System.out.printf("     %3s         |", " /");
+            }
+        }
+            
+        System.out.println();
+        System.out.println();
+        System.out.println("Round " + (redundantRound + 1) + " is always redundant with this Playthroughstate and therefore unentertaining to watch.");
+
+        System.out.println();
+        System.out.println();
+    }
+
+    public void equalRoundCheck(Boolean equalRedundantRound, int redundantRound) {
+        
+         if (equalRedundantRound) {
+            System.out.println("Round " + (redundantRound + 1) + " is always redundant independent of the playthroughstate.");
+        } else {
+            System.out.println("No round is redundant independent from the playthroughstate.");
+        }
+    System.out.println();
+    }
+
+    public void printAmountOfSolutions(int outputSize) {
+        System.out.println("Amount of Playthroughstates with redundant rounds:  " + outputSize);
+    }
+
+    public void printRuntime (long start, long end) {
+        long runtime = (end - start)/(10000000);
+        System.out.println("Runtime: " + runtime + "ms");
+        System.out.println();
+    }
+}
+
 \end{lstlisting}
 
 \bibliographystyle{plain}
