@@ -71,7 +71,12 @@
 \begin{document}
 
 \maketitle
+
+\newpage
+
 \tableofcontents
+
+\newpage
 
 \vspace{0.5cm}
 
@@ -384,42 +389,6 @@ einen möglichen Spielstand da, in dem eine Runde in jeder Gewinnkombination üb
 \subsection{Beispiel \texttt{Punkte00}}
 
 \begin{lstlisting}
-
-New Playthrough:
-
-Current unplayed round: |    2
-Current state of the game:
-
-Round: |   1   |    2   |    3   |  
--------+-------+--------+--------+
-State: |  won  |   /    |   /    |  
-
-current points:        |    1
-Win can be achieved in following ways: 
-
-Round:      |   1   |    2   |    3   |  redundant round: |
-            +-------+--------+--------+-------------------+
-Won points: |  //   |    /   |    3   |         /         |
-Won points: |  //   |    2   |    3   |         2         |
-
-Round 2 is always redundant with this Playthroughstate and therefore unentertaining to watch.
-
-
-No round is redundant independent from the playthroughstate.
-
-Input Data from:  Example_Files_BWINF\Punkte00.txt
-Rounds:                        | 3
-Points given in each round:    { 1 2 3 }
-Points needed to win:          | 4
-
-Amount of Playthroughstates with redundant rounds:  1
-Runtime: 7ms
-
-PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1> ^C
-PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1> 
-PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1>  c:; cd 'c:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1'; & 'C:\Program Files\Java\jdk-25.0.5\bin\java.exe' '-XX:+ShowCodeDetailsInExceptionMessages' '-cp' 'C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1\bin' 'A3_Spielpunkte' 
-
-
 New Playthrough:
 
 Current unplayed round: |    2
@@ -448,14 +417,12 @@ Points given in each round:    { 1 2 3 }
 Points needed to win:          | 4
 
 Amount of Playthroughstates with redundant rounds:  1
-Runtime: 9ms
-
+Runtime: 7ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte01}}
 
 \begin{lstlisting}
-  
 New Playthrough:
 
 Current unplayed round: |    3
@@ -731,13 +698,11 @@ Points needed to win:          | 22
 
 Amount of Playthroughstates with redundant rounds:  12
 Runtime: 24ms
-
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte02}}
 
 \begin{lstlisting}
-
 New Playthrough:
 
 Current unplayed round: |    1
@@ -876,13 +841,11 @@ Points needed to win:          | 20
 
 Amount of Playthroughstates with redundant rounds:  6
 Runtime: 13ms
-
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte03}}
 
 \begin{lstlisting}
-
 There exists no combination of won rounds, where a round becomes redundant for the win
 Input Data from:  Example_Files_BWINF\Punkte03.txt
 Rounds:                        | 18
@@ -891,13 +854,11 @@ Points needed to win:          | 2
 
 Amount of Playthroughstates with redundant rounds:  0
 Runtime: 11ms
-
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte04}}
 
 \begin{lstlisting}
-
 There exists no combination of won rounds, where a round becomes redundant for the win
 Input Data from:  Example_Files_BWINF\Punkte04.txt
 Rounds:                        | 15
@@ -906,7 +867,6 @@ Points needed to win:          | 428
 
 Amount of Playthroughstates with redundant rounds:  0
 Runtime: 35ms
-
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte05}}
@@ -915,7 +875,6 @@ Beispiel Punkte05 enthält eine hohe Anzahl an Lösungen, die nicht vollständig
 Lösung findet sich in beigelegter //.txt Datei. Im Folgenden werden ausgewählte Lösungen exemplarisch angegeben.
 
 \begin{lstlisting}
-
 No round is redundant independent from the playthroughstate.
 
 Input Data from:  Example_Files_BWINF\Punkte05.txt
@@ -925,13 +884,11 @@ Points needed to win:          | 218
 
 Amount of Playthroughstates with redundant rounds:  166
 Runtime: 403ms
-
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte06}}
 
 \begin{lstlisting}
-
 There exists no combination of won rounds, where a round becomes redundant for the win
 Input Data from:  Example_Files_BWINF\Punkte06.txt
 Rounds:                        | 9
@@ -940,7 +897,6 @@ Points needed to win:          | 40
 
 Amount of Playthroughstates with redundant rounds:  0
 Runtime: 3ms
-
 \end{lstlisting}
 
 \section{Quellcode}
@@ -949,7 +905,6 @@ Runtime: 3ms
 
 %% args header ist noch unvollständig
 \begin{lstlisting}
-
   public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
         long start = System.nanoTime();
@@ -1106,13 +1061,11 @@ Runtime: 3ms
         return true;
     }
 }
-
 \end{lstlisting}
 
 \subsection{PointsToWinDPtm}
 
 \begin{lstlisting}
-
   class PointsToWinDPtm {
 
     int sumOfWonRounds;
@@ -1223,13 +1176,11 @@ Runtime: 3ms
         return true;
     }
 }
-
 \end{lstlisting}
 
 \subsection{PlaythroughEnd}
 
 \begin{lstlisting}
-
   public class PlaythroughEnd {
     public ArrayList<Integer> usedRounds;
     public int overshoot;
@@ -1239,13 +1190,11 @@ Runtime: 3ms
         this.overshoot = overshoot;
     }
 }
-
 \end{lstlisting}
 
 \subsection{FileReader}
 
 \begin{lstlisting}
-
   public class FileReader {
 
     public static String[] AllLinesToString(String filePath){
@@ -1273,14 +1222,12 @@ Runtime: 3ms
         return lines.toArray(new String[0]);
     }
 }
-
 \end{lstlisting}
 
 %% JA nein?
 \subsection{OutputLog}
 
 \begin{lstlisting}
-
     public class OutputLog {
     
     int currentRound;
@@ -1459,7 +1406,6 @@ Runtime: 3ms
         System.out.println();
     }
 }
-
 \end{lstlisting}
 
 \bibliographystyle{plain}
