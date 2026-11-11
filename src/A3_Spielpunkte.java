@@ -1,3 +1,4 @@
+import java.io.PrintStream;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -16,6 +17,8 @@ public class A3_Spielpunkte {
 
         String filepath = Path.of("Example_Files_BWINF", "Punkte05.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
+
+        System.setOut(new PrintStream(Path.of("Dokumentation","Punkte05_Solutions").toString()));
     
         // sorting data into datastructures to work with
         int rounds = Integer.parseInt(inputData[0]);
