@@ -131,28 +131,19 @@ Fall nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in d
 
 \section{Laufzeitanalyse}
 
-\subsection{Laufzeit ohne Filter}
+Bei der Input Datenmenge $n$, die die Anzahl an Runden darstellt,
+iteriert das gesamte Programm zunächst über $n-1$. für jede Runde von $n$ wird für den aktuellen Wert von $n$ jedes mögliche Bit Array 
+der Länge des aktuellen $n$ erstellt. Für die Datenmenge $n$ gibt es $2^n$ Bit Arrays. Damit liegt die Laufzeit hier bereits bei 
+$\mathcal{O}(2^n)$, wenn man die insignifikanten Polynomausdrücke der integrierten for-Schleifen auslässt. \newline 
+Im Verlauf des Programms wird mit der erstellten Menge an Bit Arrays weiter iteriert, was ebenfalls mit $\mathcal{O}(2^n+n^2)$ insignifikant ist. \newline
+Für jedes Bit Array wird die Methode \texttt{DP} ausgeführt, welche sich selbst zwei Mal rekursiv aufruft. Daraus ergibt sich 
+eine signifikante Laufzeit von $\mathcal{O}(2^n \cdot 2^n) \equiv \mathcal{O}(2^{2n})$. Da $n \to \infty$, wird der Faktor $2$ hier 
+ebenfalls insignifikant, weshalb die Laufzeit zu diesem Punkt $\mathcal{O}(2^n)$ beträgt. \newline
+In Folgeschritten wird mehrfach über die Datenmenge $n$ iteriert, was in jedem Fall ausschließlich zu polynomialen Ausdrücken
+führt, die relativ zu der bereits exponentiellen Laufzeit insignifikant sind. \newline
+Damit beträgt die Laufzeit des Programmes annäherungsweise $\mathcal{O}(2^n)$. \newline 
+Die langsamere Laufzeit von $\mathcal{O}(2^n)$ ist bei den Beispieldatensätzen von maximal $n=15$ kaum von ein Hindernis. 
 
-Spoiler: lang. \newline
-Ohne das einberechnen von mehrfachen filtern, ergibt sich die theoretische Laufzeit für eine Datenmenge der Größe $n$ aus
-folgenden Programmbausteinen: \newline
-
-\begin{array}{ll}
-  \text{Programmbaustein} & \text{laufzeit zu diesem Punkt} \\
-  \texttt{for round r} & \mathcal{O}(n) \\
-  \ \ \  \texttt{2 * for Bit Array generation} & \mathcal{O}(n^3) \\
-  \ \ \ \ \ \ \texttt{for summation of won points} & \mathcal{O}(n^4) \\
-  \ \ \ \ \ \ \texttt{2 recursion calls for every sum} & \mathcal{O}(2^n \cdot n^5) \\
-  \ \ \ \ \ \ \texttt{for every solution of recursion} & \mathcal{O}(2^n \cdot n^6) \\
-  \ \ \ \ \ \ \texttt{for every used round in solution of recursion} & \mathcal{O}(2^n \cdot n^7) \\
-  \ \ \  \texttt{for recursive solutions new list} & \mathcal{O}(2^n \cdot (n^4)(n^3 + n^2)) \\ 
-  \ \ \  \texttt{for every element in new list} & \mathcal{O}(2^n \cdot (n^4)(n^3 + n^2 + n) \\
-  \ \ \  \texttt{for every solution} & \mathcal{O}(2^n \cdot (n^4)(n^3 + n^2 + 2n))
-\end{array}
-
-\subsection{Realistische Laufzeiteingrenzung}
-bla bla bla da wird ja 20 mal zwischen gefiltert also in Praxis ist es kürzer: andererseits Dass alle Bit Arrays benutzt werden erhöht
-ja sozusagen die eingabemenge an Daten?
 
 \section{Umsetzung}
 
