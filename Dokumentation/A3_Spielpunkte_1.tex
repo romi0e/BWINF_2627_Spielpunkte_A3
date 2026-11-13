@@ -90,7 +90,7 @@ für einen Spielstandes erfüllt sein. \newline
 Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sein, da das Spiel sonst bereits vorbei wäre. Vom Spielstand aus, müssen dann
 alle möglichen Spielverläufe gefunden werden, die durch Rundengewinne $p_w$ erreichen. Um diese Spielverläufe zu finden,
 werden für jede Runde $$r_0 \leq r \leq r_n \ , \ r \in \mathbb{Z}$$ alle möglichen Kombinationen an 
-Bit Arrays $b \in B$ generiert, wobei ein Wert $b_r = 1$ für eine gewonnene Runde und der Wert $b_r = 0$ für eine verlorene Runde steht. Jedes der erstellten 
+Bit Arrays $b \in B$ erstellt, wobei ein Wert $b_r = 1$ für eine gewonnene Runde und der Wert $b_r = 0$ für eine verlorene Runde steht. Jedes der erstellten 
 Arrays $b$ kann dann genutzt werden, um die bereits erreichten Punkte in diesem Spielverlauf $s_p$ zu berechnen. Dabei gilt für jedes $b_r=1$ des Bit Arrays
 mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, \ ... \ , p_n\}$:
 
