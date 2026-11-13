@@ -115,18 +115,19 @@ keine überflüssige Runde haben und gleichzeitig $ r_e \notin R_{used}$ erfüll
 \subsection{Sekundäre Aufgabe}
 
 Damit eine Runde in allen Spieldurchläufen überflüssig ist, müssen zwei Kriterien erfüllt sei. Alle gesammelten überflüssigen 
-Runden $r_e$ der Spieldurchläufe $S_r$ müssen die gleiche sein: $ r_{e1} = r_{e2} = ... = r_{en}$. Gleichzeitig muss $ r_e \notin R_{used}$
+Runden $r_e$ der Spieldurchläufe $S_{reduced}$ müssen die gleiche sein: $$ r_{e1} = r_{e2} = ... = r_{en}$$ Gleichzeitig muss $ r_e \notin R_{used} $
 für alle $R_{used}$, die ohne überschüssige Runde $p_w$ erreichen, gelten. Zusätzlich darf die Menge aller überflüssigen Runden $R_{redundant}$ nicht leer sein.
 
 \subsection{Limitierungen}
 
-Die vorgestellte Lösungsidee erkennt nicht alle Runden, die überflüssig sind um ein Spiel zu gewinnen. Für das Beispiel "punkte06" mit den
+Die vorgestellte Lösungsidee erkennt nicht alle Runden, die überflüssig in einem Spiel sein können. Für das Beispiel "punkte06" mit den
 Rundenpunkten $$P = \{ \ 20, \ 20, \ 20, \ 20, \ 1, \ 2, \ 2, \ 2, \ 2\}$$ mit $p_w=40$, wird
 ausgegeben, dass es keine überflüssigen Runden nach den Bedingungen der Aufgabenstellung gibt. Dabei sind alle Runden, ab Runde $r=5$ in jedem Spielverlauf überflüssig, da ihre 
-Summe $s<20$ ist und die vorherigen Verläufe entweder $s_r=20$ oder einen Gewinn des Spiels ergeben. Somit tauchen keiner der Runden
-in einer Rundenkombination auf, die die Gewinnpunkte erreicht. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und
-sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als überflüssig erkannt. Gleichzeitig ist der Spielausgang in diesem
-Fall nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt.   
+Summe $s<20$ ist und die vorherigen Verläufe entweder $s_p=20$ oder einen Gewinn des Spiels ergeben. Somit tauchen keiner der Runden
+in einer Rundenkombination auf, die die Gewinnpunkte erreicht, da sie nie zu einem Gewinn führen können. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und
+sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als überflüssig erkannt. Der Spielausgang in diesem
+Fall nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt. Diese Aufgabe stellt somit einen
+besonderen Fall dar, da es einen klaren Cutoff Point gibt, ab dem alle Runden überflüssig werden, sollte das Spiel noch nicht vor ihm gewonnen sein.
 
 \section{Laufzeitanalyse}
 
@@ -151,8 +152,8 @@ Die langsamere Laufzeit von $\mathcal{O}(2^n)$ ist bei den Beispieldatensätzen 
 Die Lösung der Aufgabe basiert auf einer objektorientierten Herangehensweise, die 
 die Lesbarkeit des Codes und des Hauptalgorithmus erhöht. Zusammengehörende Prozesse 
 wie das Finden aller auf die Gewinnsumme kommenden Spielverläufe und die Prüfung nach einem 
-Rest bei den gewonnenen Punkten, können dadurch effizienter und lesbarer verknüpft werden. Zusätzlich 
-lässt sich das speichern zusammengehöriger Daten effizienter gestalten. Als Resultat sind viele kleine Methoden
+Rest bei den gewonnenen Punkten, können dadurch effizienter und lesbarer gebündelt werden. Zusätzlich 
+lässt sich das Speichern zusammengehöriger Daten effizienter gestalten. Als Resultat sind viele segmentierte Methoden
 für spezifische Zwecke entstanden.
 
 \subsection{Datenstrukturen}
@@ -161,9 +162,10 @@ für spezifische Zwecke entstanden.
 
 Die FileReader Klasse ist auf das Format der Beispiele eines Spieles angepasst. \newline
 Sie ist statisch und nimmt keine Daten an. \newline
-In der Methode "AllLinesToString" werden 3 Zeilen eingelesen und alle enthaltenen Zahlenwerte der 2. Zeile getrennt. 
+
+In der Methode "AllLinesToString" werden 3 Zeilen eingelesen und alle enthaltenen Zahlenwerte einer Zeile getrennt. 
 Sie gibt ein \texttt{String[]} aus, wobei das erste Element die Rundenanzahl \texttt{rounds}, das letzte Element die 
-Gewinnpunkte \texttt{winPoints} des Spiels und alle Elemente dazwischen die Punkte pro Runde in Reihenfolge sind. Die Punkte
+Gewinnpunkte \texttt{winPoints} des Spiels und alle Elemente dazwischen die Punkte pro Runde in Reihenfolge darstellen. Die Punkte
 pro Runde werden im Hauptprogramm als \texttt{int[] pointsPerRound} gespeichert.
 
 \subsubsection{Struktur \enquote{PlaythroughEnd}}
