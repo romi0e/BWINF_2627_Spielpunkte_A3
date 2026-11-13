@@ -53,10 +53,11 @@ public class A3_Spielpunkte {
                         ArrayList<Integer> redundantRounds = new ArrayList<>();
 
                         for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                            redundantRounds.add(DP.redundantRound(i));
+                            int redundantRound = DP.redundantRound(i);
+                            redundantRounds.add(redundantRound);
 
-                            if (DP.redundantRound(i) != -1) {
-                                allRedundantRounds.add(DP.redundantRound(i));
+                            if (redundantRound != -1) {
+                                allRedundantRounds.add(redundantRound);
                             }
                         }
 
@@ -94,7 +95,7 @@ public class A3_Spielpunkte {
         data.printAmountOfSolutions(AmountOfSolutions);
         data.printRuntime(start, System.nanoTime());
     }
-   
+
     private static ArrayList<int[]> intToBitArrays(int digits){
             ArrayList<int[]> BitArrays = new ArrayList<>();
 
