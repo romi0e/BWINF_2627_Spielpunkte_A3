@@ -8,7 +8,7 @@ corresponding name.
 The project receives a List of points given in each consecutive round
 of a gameshow and finds each possible state of the game, where a round becomes 
 redundant for the Future win. The respective round is redundant despite the fact that
-the outcome is still undertain.
+the outcome is still uncertain.
 
 ## Input Format
 
@@ -42,7 +42,7 @@ Rounds that have already been played are marked by `//`, rounds that are lost in
 way to win the game are marked by `/`. Won Rounds display the amount of points won. The
 last column displays either a consistent redundant round or none at all, marked by ˋ/ˋ.
 
-> | round: | 1 | ... | n | redunant round |
+> | round: | 1 | ... | n | redundant round |
 > | :---: | :---: | :---: | :---: | :---: |
 > | playthroughend 1: | points won/ no points | ... | points won/ no points | redundant round/ no round |
 > | ... | | | | |

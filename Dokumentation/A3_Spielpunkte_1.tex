@@ -82,14 +82,14 @@
 
 \section{L\"osungsidee}
 
-\subsection{Primäre Aufgabe}
+\subsection{Primäre Aufgabe \cite{task} }
 
 Die entwickelte Lösungsidee basiert darauf, dass für jeden Stand den das Spiel, annehmen kann, geprüft wird,
 ob im folgenden Verlauf eine Runde $r$ für alle Möglichkeiten das Spiel zu gewinnen überflüssig wird. Um das zu prüfen, müssen folgende Bedingungen
 für einen Spielstandes erfüllt sein. \newline 
 Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sein, da das Spiel sonst bereits vorbei wäre. Vom Spielstand aus, müssen dann
 alle möglichen Spielverläufe gefunden werden, die durch Rundengewinne $p_w$ erreichen. Um diese Spielverläufe zu finden,
-werden für jede Runde $$r_0 \leq r \leq r_n \ , \ r \in \mathbb{Z}$$ alle möglichen Kombinationen an 
+werden für jede Runde $$r_0 \leq r \leq r_n-1 \ , \ r \in \mathbb{Z}$$ alle möglichen Kombinationen an 
 Bit Arrays $b \in B$ erstellt, wobei ein Wert $b_r = 1$ für eine gewonnene Runde und der Wert $b_r = 0$ für eine verlorene Runde steht. Jedes der erstellten 
 Arrays $b$ kann dann genutzt werden, um die bereits erreichten Punkte in diesem Spielverlauf $s_p$ zu berechnen. Dabei gilt für jedes $b_r=1$ des Bit Arrays
 mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, \ ... \ , p_n\}$:
@@ -97,7 +97,7 @@ mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, \
 $$ \sum_{r=0}^{m} \ \  p_{r} \ = s_p $$
 
 Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$ durch ein Dynamic Pruning auf die Bedingungen
-der Aufgabe reduziert werden. Die Menge $S$ enthält Spielverläufe, die nicht in einem Gewinn enden, welche für die Aufgabe überflüssig werden. Die Spielverläufe, die 
+der Aufgabe reduziert werden. Die Menge $S$ enthält auch Spielverläufe, die nicht in einem Gewinn enden, welche für die Aufgabe überflüssig werden. Die Spielverläufe, die 
 die Bedingungen der Aufgabe erfüllen werden als $S_{reduced} \in S$ bezeichnet.
 \newline \newline 
 Der DP erkundet mit den Eingabewerten der Runde und der bereits gewonnenen Punktsumme $s_p$, jede Möglichkeit zukünftige Runden zu gewinnen, sodass $s_p \geq p_w$ gilt. Dazu werden ausgehend von 
@@ -109,13 +109,14 @@ Summe über die Gewinnsumme darstellt, gespeichert.
 \newline \newline 
 Daraus entsteht die Menge an Spielverläufen $S_{reduced}$ für jede aktuelle Runde. Um zu wissen, ob eine Runde überflüssig für den Gewinn des Spiels mit vorhergehendem
 Spielverlauf $b$ ist, muss jedes mögliche Spielende $S_e \in S_{reduced}$ von $b$ die gleiche überflüssige Runde $r_e$ haben. Eine Runde ist überflüssig 
-wenn eine Runde $r \in R_{used}$, die Bedingung $p_r \leq k$ erfüllt. Haben alle $s_e \in S_{reduced}$ entweder die gleiche überflüssige Runde oder Elemente die
-keine überflüssige Runde haben und gleichzeitig $ r_e \notin R_{used}$ erfüllen, hat dieser Spieldurchlauf eine Runde, die nicht unterhaltend wäre, da sie unabhängig vom folgenden Spielverlauf nicht zu einer Weise zu Gewinnen beiträgt.
+wenn eine Runde $r \in R_{used}$, die Bedingung $p_r \leq k$ erfüllt. Haben alle $S_e \in S_{reduced}$ entweder die gleiche überflüssige Runde oder Elemente die
+keine überflüssige Runde haben und gleichzeitig $ r_e \notin R_{used}$ erfüllen, hat dieser Spieldurchlauf eine Runde, die nicht unterhaltend wäre. 
+Diese Runde trägt unabhängig vom folgenden Spielverlauf nicht zu einer Möglichkeit zu Gewinnen bei.
 
-\subsection{Sekundäre Aufgabe}
+\subsection{Sekundäre Aufgabe \cite{task} }
 
-Damit eine Runde in allen Spieldurchläufen überflüssig ist, müssen zwei Kriterien erfüllt sei. Alle gesammelten überflüssigen 
-Runden $r_e$ der Spieldurchläufe $S_{reduced}$ müssen die gleiche sein: $$ r_{e1} = r_{e2} = ... = r_{en}$$ Gleichzeitig muss $ r_e \notin R_{used} $
+Damit eine Runde in allen Spieldurchläufen überflüssig wird, müssen zwei Kriterien erfüllt sein. Alle gesammelten überflüssigen 
+Runden $r_e$ aller Spieldurchläufe $S_{reduced}$ müssen die gleiche sein: $$ r_{e1} = r_{e2} = ... = r_{en}$$ Gleichzeitig muss $ r_e \notin R_{used} $
 für alle $R_{used}$, die ohne überschüssige Runde $p_w$ erreichen, gelten. Zusätzlich darf die Menge aller überflüssigen Runden $R_{redundant}$ nicht leer sein.
 
 \subsection{Limitierungen}
@@ -124,17 +125,21 @@ Die vorgestellte Lösungsidee erkennt nicht alle Runden, die überflüssig in ei
 Rundenpunkten $$P = \{ \ 20, \ 20, \ 20, \ 20, \ 1, \ 2, \ 2, \ 2, \ 2\}$$ mit $p_w=40$, wird
 ausgegeben, dass es keine überflüssigen Runden nach den Bedingungen der Aufgabenstellung gibt. Dabei sind alle Runden, ab Runde $r=5$ in jedem Spielverlauf überflüssig, da ihre 
 Summe $s<20$ ist und die vorherigen Verläufe entweder $s_p=20$ oder einen Gewinn des Spiels ergeben. Somit tauchen keiner der Runden
-in einer Rundenkombination auf, die die Gewinnpunkte erreicht, da sie nie zu einem Gewinn führen können. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und
+in einer Rundenkombination $R_{used}$ auf, die die Gewinnpunkte erreicht. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und
 sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als überflüssig erkannt. Der Spielausgang in diesem
-Fall nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt. Diese Aufgabe stellt somit einen
+Fall außerdem nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt. Diese Aufgabe stellt somit einen
 besonderen Fall dar, da es einen klaren Cutoff Point gibt, ab dem alle Runden überflüssig werden, sollte das Spiel noch nicht vor ihm gewonnen sein.
 
 \section{Laufzeitanalyse}
 
 Bei der Input Datenmenge $n$, die die Anzahl an Runden darstellt,
-iteriert das gesamte Programm zunächst über $n-1$. für jede Runde von $n$ wird für den aktuellen Wert von $n$ jedes mögliche Bit Array 
-der Länge des aktuellen $n$ erstellt. Für die Datenmenge $n$ gibt es $2^n$ Bit Arrays. Damit liegt die Laufzeit hier bereits bei 
-$\mathcal{O}(2^n)$, wenn man die insignifikanten Polynomausdrücke der integrierten for-Schleifen auslässt. \newline 
+iteriert das gesamte Programm zunächst über $n-1$. für jede Runde von $n$ wird für den aktuellen Betrag der Runde, jedes mögliche Bit Array 
+der Länge dieser Runde erstellt. Für die Datenmenge $n$ gibt es demnach $2^{n-1}$ Bit Arrays. Die Konstante $-1$ wird
+im Fall von $n \to \infty$ insignifikant. Damit liegt die Laufzeit hier bereits bei 
+$\mathcal{O}((2^n)(n))$. \newline 
+
+%% hier rest der polynomausdrücke hinzufügen ?? 
+
 Im Verlauf des Programms wird mit der erstellten Menge an Bit Arrays weiter iteriert, was ebenfalls mit $\mathcal{O}(2^n+n^2)$ insignifikant ist. \newline
 Für jedes Bit Array wird die Methode \texttt{DP} ausgeführt, welche sich selbst zwei Mal rekursiv aufruft. Daraus ergibt sich 
 eine signifikante Laufzeit von $\mathcal{O}(2^n \cdot 2^n) \equiv \mathcal{O}(2^{2n})$. Da $n \to \infty$, wird der Faktor $2$ hier 
@@ -152,32 +157,31 @@ Die langsamere Laufzeit von $\mathcal{O}(2^n)$ ist bei den Beispieldatensätzen 
 Die Lösung der Aufgabe basiert auf einer objektorientierten Herangehensweise, die 
 die Lesbarkeit des Codes und des Hauptalgorithmus erhöht. Zusammengehörende Prozesse 
 wie das Finden aller auf die Gewinnsumme kommenden Spielverläufe und die Prüfung nach einem 
-Rest bei den gewonnenen Punkten, können dadurch effizienter und lesbarer gebündelt werden. Zusätzlich 
-lässt sich das Speichern zusammengehöriger Daten effizienter gestalten. Als Resultat sind viele segmentierte Methoden
-für spezifische Zwecke entstanden.
+Rest bei diesen, können dadurch effizienter und lesbarer gebündelt werden. Zusätzlich 
+lässt sich das Speichern zusammengehöriger Daten effizienter gestalten.
 
 \subsection{Datenstrukturen}
 
 \subsubsection{Struktur \enquote{FileReader}}
 
-Die FileReader Klasse ist auf das Format der Beispiele eines Spieles angepasst. \newline
+Die \texttt{FileReader} Klasse ist auf das Format der Beispiele eines Spieles angepasst. \newline
 Sie ist statisch und nimmt keine Daten an. \newline
 
-In der Methode "AllLinesToString" werden 3 Zeilen eingelesen und alle enthaltenen Zahlenwerte einer Zeile getrennt. 
+In der Methode \texttt{AllLinesToString} werden 3 Zeilen eingelesen und alle enthaltenen Zahlenwerte einer Zeile getrennt. 
 Sie gibt ein \texttt{String[]} aus, wobei das erste Element die Rundenanzahl \texttt{rounds}, das letzte Element die 
-Gewinnpunkte \texttt{winPoints} des Spiels und alle Elemente dazwischen die Punkte pro Runde in Reihenfolge darstellen. Die Punkte
-pro Runde werden im Hauptprogramm als \texttt{int[] pointsPerRound} gespeichert.
+Gewinnpunkte \texttt{winPoints} des Spiels und alle Elemente dazwischen die Punkte pro Runde in Reihenfolge darstellen.
 
 \subsubsection{Struktur \enquote{PlaythroughEnd}}
 
-Ein Objekt der Klasse \texttt{PlaythroughEnd} speichert eine Übergebene \texttt{ArrayList<Integer>} und eine übergebene \texttt{int}.
+Ein Objekt der Klasse \texttt{PlaythroughEnd} speichert eine übergebene \texttt{ArrayList<Integer> usedRounds} und eine übergebene \texttt{int overshoot}.
 Jedes Objekt der Klasse PlaythroughEnd stellt einen möglichen Spielverlauf, der in einem Gewinn endet dar.
-Die \texttt{ArrayList<Integer>} speichert die Runden, die noch gewonnen werden müssen, um zu gewinnen. Die \texttt{int} speichert
+Die \texttt{ArrayList<Integer> usedRounds} speichert die Runden, die noch gewonnen werden müssen, um vom aktuellen 
+Spielstand aus, zu gewinnen. Die \texttt{int overshoot} speichert
 um wie viele Punkte die Summe mit der gewonnen wurde, über der benötigten Gewinnpunktzahl liegt.
 
 \subsubsection{Struktur \enquote{PointsToWinDPtm}}
 
-Die PointsToWinDPtm Klasse dient dazu von einem aktuellen Spielstand aus, alle 
+Die \texttt{PointsToWinDPtm} Klasse dient dazu von einem aktuellen Spielstand aus, alle 
 möglichen Gewinnkombinationen der Folgerunden, die die Gewinnpunkte erreichen können 
 zu finden. Sollten sie überflüssige Runden enthalten, werden sie als ein Objekt der 
 Klasse \texttt{PlaythroughEnd} gespeichert. Dazu werden folgende Daten durch den Konstruktor übergeben: 
@@ -188,42 +192,44 @@ Klasse \texttt{PlaythroughEnd} gespeichert. Dazu werden folgende Daten durch den
   \item \texttt{sumOfWonRounds} - Die Summe an Punkten die im aktuellen Spieldurchlauf schon gewonnen wurden (\texttt{int}). \\
   \item \texttt{winPoints} - Die Punkte, die insgesamt gewonnen werden müssen, um das Spiel zu gewinnen (\texttt{int}). 
 \end{itemize}
+\hfill \break 
 
 Die Klasse verfügt über folgende Methoden, um diese Daten zu verarbeiten:
 \newline
-Die Methode \texttt{overshot} nimmt eine in der Methode \texttt{DP} erstellte lokale \texttt{ArrayList<Integer> usedRounds} 
+
+Die Methode \texttt{overshoot} nimmt eine in der Methode \texttt{DP} erstellte lokale \texttt{ArrayList<Integer> usedRounds} 
 an und berechnet $$\sum_{i = 0}^{n} \texttt{pointsPerRound(usedRounds}(i)) = sum $$ mit $n \equiv$ \texttt{usedRounds.size()}. 
-Die Differenz $sum - winPoints$ stellt den \texttt{overshot} des Spieldurchlaufes da und wird von der Methode als \texttt{int} ausgegeben. 
+Die Differenz $sum + s_p - winPoints$ stellt den \texttt{overshoot} des Spieldurchlaufes da und wird von der Methode als \texttt{int} ausgegeben. 
 \newline
 \hfill \break
 
-Die Methode \texttt{redundantRounds} nimmt den \texttt{overshot} und die \texttt{ArrayList<Integer> usedRounds} an und
+Die Methode \texttt{redundantRounds} nimmt den \texttt{overshoot} und die \texttt{ArrayList<Integer> usedRounds} an und
 sucht die letzte Runde des Arrays, die $$\texttt{usedRounds}(i) \leq \texttt{overshoot}$$ erfüllt. Diese wird dann als 
-\texttt{int} ausgegeben. Da die auszugebende \texttt{int} \texttt{redundantRound} von der Methode mit dem Wert $-1$ initialisiert wird, wird im Fall, dass keine
+\texttt{int} ausgegeben. Da die auszugebende \texttt{int redundantRound} von der Methode mit dem Wert $-1$ initialisiert wird, wird im Fall, dass keine
 Runde im Verlauf überflüssig war, auch $-1$ als Flag ausgegeben.
 \newline
 \hfill \break
 
 Die Methode \texttt{updateReachedSum} nimmt die aktuelle Runde und die \texttt{sumOfWonRounds} an und addiert zu \texttt{sumOfWonRounds} die 
-Punkte der aktuellen Runde. Das Ergebnis wird als \texttt{int} ausgegeben.
+Punkte der aktuellen Runde \texttt{pointsPerRound(round)}. Das Ergebnis wird als \texttt{int} ausgegeben.
 \newline
 \hfill \break
 
-Die Methode \texttt{DP} nimmt die aktuelle Runde, die erreichte Summe an Punkten und eine \texttt{ArrayList<Integer>}
-an und gibt am Ende eine \texttt{ArrayList<PlaythroughEnd>} aus. Diese enthält alle Möglichkeiten
-, um die Gewinnsumme mit verschiedenen Runden zu erreichen. Dafür wird zunächst überprüft, ob
-die aktuelle Runde die letzte ist oder nicht. Ist sie das, wird die Methode abgebrochen und die \texttt{ArrayList<PlaythroughEnd>}
+Die Methode \texttt{DP} nimmt die aktuelle Runde, die erreichte Summe an Punkten und eine \texttt{ArrayList<Integer> usedRounds}
+an und gibt am Ende eine \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} aus. Diese enthält alle Möglichkeiten,
+ um die Gewinnsumme mit verschiedenen Runden zu erreichen. Dafür wird zunächst überprüft, ob
+die aktuelle Runde die letzte ist oder nicht. Ist sie das, wird die Methode abgebrochen und die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints}
 ausgegeben. 
 \newline
-Der DP ruft sich selbst im folgenden eine Runde weiter mit gleichem Punktestand auf. Dieser Schritt sorgt dafür,
+Der DP ruft sich selbst im folgenden eine Runde weiter mit gleichem Punktestand rekursiv auf. Dieser Schritt sorgt dafür,
 dass Pfade, in denen die aktuelle Runde verloren und damit übersprungen wird, erkundet werden.
 \newline
 Die aktuelle Runde wird danach zu einer \texttt{ArrayList<Integer> usedRounds} hinzugefügt, die alle Runden, die gewonnen
 wurden speichert.
 Ebenfalls wird geprüft, ob das addieren der Punkte der aktuellen Runde die Gesamtsumme auf die Gewinnpunkte bringt.
-Ist das der Fall, wird ein Objekt der \texttt{PlaythroughEnd} Klasse erzeugt. Dieses speichert dann die Runden \texttt{usedRounds}, die gebraucht wurden, um
-auf diese Summe zu kommen und speichert mithilfe der overshot Methode, den Überschuss. \newline
-Wird die Gewinnsumme nicht erreicht ruft der DP sich ebenfalls rekursiv selbst auf. Dabei wird die aktuelle Runde um 1 erhöht 
+Ist das der Fall, wird ein Objekt der \texttt{PlaythroughEnd} Klasse erzeugt. Dieses speichert die Runden \texttt{usedRounds}, die gebraucht wurden, um
+auf diese Summe zu kommen und speichert mithilfe der overshoot Methode, den Überschuss. \newline
+Wird die Gewinnsumme nicht erreicht ruft der DP sich ebenfalls rekursiv auf. Dabei wird die aktuelle Runde um 1 erhöht 
 und die bereits erreichte Punktzahl wird mithilfe der \texttt{updateReachedSum} Methode mit den Punkten der aktuellen Runde ergänzt.
 In diesem Pfad wird die Möglichkeit,
 dass eine Beliebige Runde gewonnen wurde erkundet. Dieser Zyklus wird für alle Möglichkeiten Runden zu gewinnen und zu verlieren
@@ -231,30 +237,31 @@ wiederholt, um alle Verläufe, die das Spiel gewinnen können zu finden.
 \newline
 \hfill \break
 
-Die Methode \texttt{compareRedundantRounds} nimmt die \texttt{ArrayList<PlaythroughEnd>} der DP Methode an und prüft zunächst,
-ob alle \texttt{PlaythroughEnd} Objekte die gleiche überflüssige Runde haben. Dafür wird die Methode \texttt{redundantRound}
-verwendet und geprüft, ob das sie entweder $-1$ oder eine weitere beliebige Runde \texttt{lastRedundant} ausgibt. Ist \texttt{lastRedundant} nicht für 
+Die Methode \texttt{compareRedundantRounds} nimmt die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} der DP Methode an und prüft zunächst,
+ob alle \texttt{PlaythroughEnd} Objekte die gleiche überflüssige Runde, oder gar keine haben. Dafür wird die Methode \texttt{redundantRound}
+verwendet und geprüft, ob entweder $r=-1$ oder eine weitere beliebige Runde $r=$\texttt{lastRedundant} ausgibt. Ist \texttt{lastRedundant} nicht für 
 alle die gleiche, gibt die Methode \texttt{false} aus. Sind alle gleich wird geprüft, ob die \texttt{PlaythroughEnd} Objekte, die keine 
 überflüssige Runde enthalten, \texttt{lastRedundant} in ihren \texttt{usedRounds} enthalten. Gibt es ein \texttt{PlaythroughEnd}
-bei dem das der Fall ist, gibt die Methode ebenfalls \texttt{false} aus. Ebenfalls wird \texttt{false} ausgegeben, wenn es keine 
-überflüssige Runde gibt, indem eine \texttt{Boolean}, die mit dem Wert \texttt{false} initialisiert wird, als Flag dient. Ist eine überflüssige
-Runde gefunden, wird diese auf \texttt{true} gesetzt. Wenn bei keinem der Filter \texttt{false} ausgegeben wurde, wird \texttt{true} 
+bei dem das der Fall ist, gibt die Methode ebenfalls \texttt{false} aus. Zusätzlich wird \texttt{false} ausgegeben, wenn es keine 
+überflüssige Runde gibt. Dafür wird eine \texttt{Boolean redundantRoundExists}, die mit dem Wert \texttt{false} initialisiert wird, als Flag genutzt.
+ Ist eine überflüssige Runde gefunden, wird diese auf \texttt{true} gesetzt. Wenn bei keinem Schritt \texttt{false} ausgegeben wurde, wird \texttt{true} 
 ausgegeben. Das bedeutet, dass für den eingehenden Spielstand eine bestimmte Runde in jeder Kombination, mit der man gewinnen kann, überflüssig
 ist.
 
 \subsubsection{Struktur \enquote{OutputLog}}
 
 Die \texttt{OutputLog} Klasse verfügt über zwei Konstruktoren. Mit dem ersten, werden die Eingabedaten eines Spiels übergeben und zur Ausgabe
-gespeichert. Mit dem zweiten werden folgende lokal gesammelte Daten eines Spieldurchlaufes als OutputLog Objekt gespeichert.
+gespeichert. Mit dem zweiten werden folgende lokal gesammelte Daten eines Spieldurchlaufes als OutputLog Objekt gespeichert:
 
 \begin{itemize}
-  \item \texttt{currentRound} - aktuelle Runde (\texttt{int}). \\
-  \item \texttt{bitArray} - der Spielstand (\texttt{int[]}). \\
-  \item \texttt{reachesWinRounds} - Alle Spieldurchläufe, die auf die bei diesem Spielstand auf die Winpoints kommen (\texttt{ArrayList<PlaythroughEnd>}). \\
+  \item \texttt{currentRound} - Aktuelle Runde (\texttt{int}). \\
+  \item \texttt{bitArray} - Der Spielstand (\texttt{int[]}). \\
+  \item \texttt{reachesWinRounds} - Alle Spieldurchläufe, die auf die bei diesem Spielstand einen Gewinn erzielen. (\texttt{ArrayList<PlaythroughEnd>}). \\
   \item \texttt{pointPerRound} - Punkte pro Runde.(\texttt{int[]}) \\
   \item \texttt{redundantRounds} - Alle überflüssigen Runden des Spielstandes (\texttt{ArrayList<Integer>}). \\
-  \item \texttt{sumOfWonRounds} - Summe der aktuellen Runde (\texttt{int}). \\
+  \item \texttt{sumOfWonRounds} - Summe des aktuellen Spielstandes (\texttt{int}). \\
 \end{itemize}
+\hfill \break 
 
 Die Methode \texttt{printInputData} gibt die Eingabedaten im Terminal aus.
 \newline
@@ -264,7 +271,7 @@ Die Methode \texttt{printPlaythrough} gibt alle Möglichkeiten das Spiel vom akt
 die zugehörige Überflüssige Runde aus.
 
 Ebenfalls verfügt \texttt{OutputLog} über die Methoden \texttt{printAmountOfSolutions} und \texttt{printRuntime}, die 
-Die Menge an Lösungen und die Runtime einer Eingabedatei ausgeben.
+Die Menge an Lösungen und die Runtime einer Eingabedatei als Nachricht ausgeben.
 
 \subsubsection{Methoden im Hauptprogramm}
 
@@ -272,43 +279,43 @@ Das Hauptprogramm verfügt über folgende statische Methoden:
 \newline
 
 Die Methode \texttt{intToBitArrays} nimmt die aktuelle Runde an und generiert jedes 
-mögliche Bit Array in Form einer \texttt{ArrayList<>int[]}, wobei jedes \texttt{int[]}
+mögliche Bit Array in Form einer \texttt{ArrayList<>int[] bitArrays}, wobei jedes \texttt{int[] bitArray}
 eine mögliche Kombination aus $1$ und $0$ ist. Dieser Prozess wird für jedes Bit Array
-der Länge der angenommenen \texttt{int} durchgeführt. Sinngemäß entspricht eine $1$
+der Länge der angenommenen \texttt{int round} durchgeführt. Sinngemäß entspricht eine $1$
 einer gewonnenen Runde und jede $0$ einer verlorenen Runde. Diese Liste wird 
 ausgegeben.
 \newline 
 \hfill \break
 
-Die Methode \texttt{sumOfWonRounds} nimmt jeweils ein Bit Array und die Liste
+Die Methode \texttt{sumOfWonRounds} nimmt jeweils ein \texttt{bitArray} und die Liste
 an Punkten pro Runde an. Sie berechnet dann die Summe aus den Punkten jeder Runde,
 für die das Bit Array den Wert $1$ annimmt und gibt diese aus.
 \newline 
 \hfill \break
 
-Die Methode \texttt{neededUsedRounds} nimmt die vom PointsToWintm erstellte 
+Die Methode \texttt{neededUsedRounds} nimmt die vom \texttt{PointsToWinDPtm} erstellte 
 \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} und die Liste an Punkten pro Runde an. Sie prüft
 für jedes \texttt{PlaythroughEnd} Objekt, ob es eine Überflüssige Runde hat. Ist das 
-nicht der Fall, werden alle \texttt{usedRounds} einer \texttt{ArrayList<Integer>}
+nicht der Fall, werden alle \texttt{usedRounds} einer \texttt{ArrayList<Integer> neededRounds}
 hinzugefügt und ausgegeben. Diese Liste stellt alle Runden dar, die in mindestens einem
 Spieldurchlauf nötig waren. Diese Runden können nicht unabhängig vom Spielverlauf überflüssig sein.
 \newline
 \hfill \break 
 
 Die Methode \texttt{equalRedundantRound} dient zur Auswertung der sekundären Aufgabe.
-Sie prüft, ob eine Runde in jedem Fall überflüssig für den Gewinn ist, indem zunächst
-geprüft wird, ob es überhaupt überflüssige Runden gibt. Dafür nimmt die Methode ein 
-\texttt{HashSet<Integer> allUsedRounds} und eine \texttt{ArrayList<Integer> allRedundantRounds}
+Sie prüft, ob eine Runde in jedem Fall überflüssig für den Gewinn ist. Dazu wird zunächst
+geprüft, ob es überhaupt überflüssige Runden gibt. Dafür nimmt die Methode ein 
+\texttt{HashSet<Integer> neededRounds} und eine \texttt{ArrayList<Integer> allRedundantRounds}
 an und prüft ob \texttt{allRedundantRounds.size} $ \neq ( 0 \lor 1 )$. Andernfalls 
 werden erst alle Elemente von \texttt{allRedundantRounds} verglichen. Enthält die Liste
-unterschiedliche Werte, wird \texttt{false} ausgegeben. Wenn nicht wird geprüft, ob die 
-Überflüssige Runde in \texttt{allUsedRounds} enthalten ist. Ist das der Fall, wird ebenfalls
+unterschiedliche Werte, wird \texttt{false} ausgegeben. Wenn nicht, wird geprüft, ob die 
+Überflüssige Runde in \texttt{neededRounds} enthalten ist. Ist das der Fall, wird ebenfalls
 \texttt{false} ausgegeben. Werden beide Tests bestanden, wird \texttt{true} ausgegeben. 
 In dem Fall ist eine Runde in jedem Spielverlauf, der zum Gewinn führt Überflüssig gewesen.
 
 \subsubsection{Einlesen der Datei}
 
-Die Datei wird über args im Terminal übergeben.
+Die Datei wird über args im Terminal übergeben. %% daaaas habe ich immernoch nicht richtig implementiert btw
 Die Daten der Datei werden mithilfe des FileReaders eingelesen und als \texttt{String[]} ausgegeben. Der
 erste Wert wird als Rundenanzahl \texttt{rounds}(\texttt{int}) gespeichert. Der letzte Wert wird als 
 Gewinnsumme \texttt{winPoints}(\texttt{int}) gespeichert. Alle Werte dazwischen werden der Reihe nach in ein
@@ -316,37 +323,39 @@ Gewinnsumme \texttt{winPoints}(\texttt{int}) gespeichert. Alle Werte dazwischen 
 
 \subsubsection{Hauptalgorithmus}
 
-Der Hauptalgorithmus besteht aus mehrfachen for Schleifen, die für jede Runde 
-jeden Spielstand ermitteln. \newline
-Dieser hat folgenden Aufbau: \newline
+Der Hauptalgorithmus besteht aus verketteten for-Schleifen, die für jede Runde alle möglichen Spielstände
+und dessen Lösungen ermitteln. \newline
+Dieser hat folgenden groben Aufbau: \newline
 
 \begin{lstlisting}
   for: aktuelle Runde
       for: jeden moeglichen Spielverlauf bis zur aktuellen Runde
           Rekursion mit PointsToWinDP
           Nach Aufgabenbedingungen filtern
-          pro Spielstand OutputLogs initialisieren
+          pro Aufgabenloesung ein Outputlog Objekt initialisieren
       for: OutputLogs geben Loesungen der Runde aus
   Ausgabe restlicher Daten
 \end{lstlisting}
 
-die äußerste Schleife zählt von $0$ bis zur vorletzten Runde. Innerhalb dieser Schleife werden für den
+Die äußerste Schleife zählt von $0$ bis zur vorletzten Runde \texttt{text}$- 1$. Innerhalb dieser Schleife werden für den
 Betrag der Runde mit der Methode \texttt{intToBitArrays()} alle Bit Arrays erzeugt. \newline
-Durch die Bit Arrays wird dann ebenfalls über eine for Schleife iteriert. Für jedes Bit Array wird die 
+Durch die Bit Arrays wird dann ebenfalls über eine for-Schleife iteriert. Für jedes Bit Array wird die 
 Summe der erreichten Punkte mit \texttt{sumOfWonRounds()} berechnet. Sollte die \texttt{sumOfWonRounds} $<$ \texttt{winPoints}
-sein, wird die \texttt{sumOfWonRounds} als input für den Konstruktor der \texttt{PointsToWinDPtm} Klasse verwendet.
-Diese führt dann \texttt{DP()} aus die resultierende \texttt{ArrayList<PlaythroughEnd>} wird gespeichert.
+sein, wird die \texttt{sumOfWonRounds} der \texttt{PointsToWinDPtm} Klasse übergeben.
+Diese führt dann \texttt{DP()} aus und die resultierende \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} wird gespeichert.
 \newline
 Diese Liste wird mithilfe von \texttt{compareRedundantRounds()} verglichen. Sollte diese \texttt{true} ausgeben
 werden die überflüssigen Runden dieses Spielstandes in \texttt{ArrayList<Integer> redundantRounds} gespeichert. Zusätzlich werden
 die überflüssigen Runden, die $\neq -1$ sind, in einem separaten \texttt{HashSet<Integer> allRedundantRounds}, das 
 global initialisiert wird, gespeichert. Gleichzeitig wird ein Objekt der Klasse \texttt{OutputLog} erstellt, das
-alle Daten des Spielstandes und der Durchläufe annimmt. Dieses wird dann in einer \texttt{ArrayList<OutputLog>} gespeichert.
+alle Daten des Spielstandes annimmt. Dieses wird dann in einer \texttt{ArrayList<OutputLog> outputs} gespeichert.
 \newline 
 Außerhalb der Schleife des spezifischen Spielstandes werden durch \texttt{printPlaythrough()}
 alle Lösungen für die primäre Aufgabe ausgegeben. Auf dieser Ebene gibt es zusätzlich eine Flag für
-die Existenz von Überflüssigen Runden, falls es keine gibt. \newline
-Außerhalb der primären for Schleife für die aktuelle Runde wird das Ergebnis der sekundären Aufgabe ausgegeben. Im Fall, dass
+die Existenz von Überflüssigen Runden, sollte es keine geben. Wird diese für keinen Durchlauf der primären for-Schleife
+auf \texttt{true} gesetzt, wird am Ende ausgegeben, dass es keinen Durchlauf gibt, der das Aufgabenkriterium erfüllt. 
+\newline
+Außerhalb der primären for-Schleife für die aktuelle Runde wird das Ergebnis der sekundären Aufgabe ausgegeben. Im Fall, dass
 es keine Spieldurchläufe mit überflüssigen Runden gibt, wird dies ausgegeben.
 
 \section{Werkzeuge}
@@ -375,7 +384,7 @@ gleicher Frage, die ich mir stelle denn sei.
 
 \section{Beispiele}
 
-Eingabedaten und Zusammenfassung erfolgt am Ende jedes Beispiels. Jeder \enquote{New Playthrough} stellt
+Eingabedaten, Menge an Lösungen und die Laufzeit wird am Ende jedes Beispiels ausgegeben. Jeder \enquote{New Playthrough} stellt
 einen möglichen Spielstand da, in dem eine Runde in jeder Gewinnkombination überflüssig wird. 
 
 \subsection{Beispiel \texttt{Punkte00}}
@@ -398,7 +407,8 @@ Round:      |   1   |    2   |    3   |  redundant round: |
 Won points: |  //   |    /   |    3   |         /         |
 Won points: |  //   |    2   |    3   |         2         |
 
-Round 2 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 2 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 No round is redundant independent from the playthroughstate.
@@ -435,7 +445,8 @@ Won points: |  //   |   //   |   13   |    /   |    /   |   15   |         /    
 Won points: |  //   |   //   |   13   |    /   |    1   |   15   |         5         |
 Won points: |  //   |   //   |   13   |    7   |    /   |    /   |         /         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -457,7 +468,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |    7   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |    7   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -479,7 +491,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |    7   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |    7   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -502,7 +515,8 @@ Won points: |  //   |   //   |   //   |    /   |    /   |   15   |         /    
 Won points: |  //   |   //   |   //   |    /   |    1   |   15   |         5         |
 Won points: |  //   |   //   |   //   |    7   |    /   |    /   |         /         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -524,7 +538,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |   //   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |   //   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -546,7 +561,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |   //   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |   //   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -568,7 +584,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |   //   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |   //   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -590,7 +607,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |   //   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |   //   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -612,7 +630,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |   //   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |   //   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -634,7 +653,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |   //   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |   //   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -656,7 +676,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |   //   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |   //   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -678,7 +699,8 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |   //   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |   //   |    1   |   15   |         5         |
 
-Round 5 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 5 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 No round is redundant independent from the playthroughstate.
@@ -711,7 +733,8 @@ Won points: |  10   |    /   |    /   |   10   |         /         |
 Won points: |  10   |    /   |    1   |   10   |         3         |
 Won points: |  10   |   10   |    /   |    /   |         /         |
 
-Round 3 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 3 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -732,7 +755,8 @@ Won points: |  10   |    /   |    /   |   10   |         /         |
 Won points: |  10   |    /   |    1   |   10   |         3         |
 Won points: |  10   |   10   |    /   |    /   |         /         |
 
-Round 3 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 3 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -754,7 +778,8 @@ Round:      |   1   |    2   |    3   |    4   |  redundant round: |
 Won points: |  //   |   10   |    /   |   10   |         /         |
 Won points: |  //   |   10   |    1   |   10   |         3         |
 
-Round 3 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 3 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -777,7 +802,8 @@ Won points: |  //   |    /   |    /   |   10   |         /         |
 Won points: |  //   |    /   |    1   |   10   |         3         |
 Won points: |  //   |   10   |    /   |    /   |         /         |
 
-Round 3 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 3 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -799,7 +825,8 @@ Round:      |   1   |    2   |    3   |    4   |  redundant round: |
 Won points: |  //   |   //   |    /   |   10   |         /         |
 Won points: |  //   |   //   |    1   |   10   |         3         |
 
-Round 3 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 3 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 
@@ -821,7 +848,8 @@ Round:      |   1   |    2   |    3   |    4   |  redundant round: |
 Won points: |  //   |   //   |    /   |   10   |         /         |
 Won points: |  //   |   //   |    1   |   10   |         3         |
 
-Round 3 is always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round 3 is always redundant with this Playthroughstate and therefore unentertaining to 
+watch.
 
 
 Round 3 is always redundant independent of the playthroughstate.
@@ -864,7 +892,7 @@ Runtime: 35ms
 \subsection{Beispiel \texttt{Punkte05}}
 
 Beispiel Punkte05 enthält eine hohe Anzahl an Lösungen, die nicht vollständig in der Dokumentation dargestellt ist. Die Vollständige
-Lösung findet sich in beigelegter //.txt Datei. Im Folgenden werden ausgewählte Lösungen exemplarisch angegeben.
+Lösung findet sich in beigelegter Punkte05\_Solutions.txt Datei. Im Folgenden wird die Zusammenfassung der Lösungen angegeben. \newline
 
 \begin{lstlisting}
 No round is redundant independent from the playthroughstate.
@@ -897,13 +925,13 @@ Runtime: 3ms
 
 %% args header ist noch unvollständig
 \begin{lstlisting}
-  public class A3_Spielpunkte {
+public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
         long start = System.nanoTime();
 
     if (args == null || args.length == 0) {
         System.err.println("no passed filepath");
-       return;
+        return;
     }
 
     // sorting data into datastructures to work with
@@ -931,9 +959,11 @@ Runtime: 3ms
 
                 ArrayList<OutputLog> outputs = new ArrayList<>();
                 if (sumOfWonRounds < winPoints) {
-                    PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, pointsPerRound, winPoints);
+                    PointsToWinDPtm DP = new PointsToWinDPtm(sumOfWonRounds, round, 
+                    pointsPerRound, winPoints);
                     
-                    ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
+                    ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new 
+                    ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
                         ArrayList<Integer> redundantRounds = new ArrayList<>();
@@ -946,10 +976,14 @@ Runtime: 3ms
                             }
                         }
 
-                        outputs.add(new OutputLog(round, bitArray, reachesWinPointsThisRound, pointsPerRound, redundantRounds, sumOfWonRounds));
+                        outputs.add(new OutputLog(round, bitArray, 
+                        reachesWinPointsThisRound, pointsPerRound, redundantRounds, 
+                        sumOfWonRounds));
                     }  
                     
-                    HashSet<Integer> usedRounds = new HashSet<>(neededUsedRounds(reachesWinPointsThisRound, pointsPerRound));
+                    HashSet<Integer> usedRounds = new 
+                    HashSet<>(neededUsedRounds(reachesWinPointsThisRound, 
+                    pointsPerRound));
                     for (int i : usedRounds) {
                         usefulRounds.add(i);
                     }
@@ -967,12 +1001,14 @@ Runtime: 3ms
         }
 
         if (noRedundantRounds) {
-            System.out.println("There exists no combination of won rounds, where a round becomes redundant for the win");
+            System.out.println("There exists no combination of won rounds, where a round" 
+            "becomes redundant for the win");
         }
 
         // 2. task output: 
         if (allRedundantRounds.size() != 0) {
-            data.equalRoundCheck(equalRedundantRound(usefulRounds, allRedundantRounds), allRedundantRounds.get(0));
+            data.equalRoundCheck(equalRedundantRound(usefulRounds, allRedundantRounds), 
+            allRedundantRounds.get(0));
         }
 
         // printing out the input data
@@ -980,7 +1016,7 @@ Runtime: 3ms
         data.printAmountOfSolutions(AmountOfSolutions);
         data.printRuntime(start, System.nanoTime());
     }
-   
+
     private static ArrayList<int[]> intToBitArrays(int digits){
             ArrayList<int[]> BitArrays = new ArrayList<>();
 
@@ -1058,7 +1094,7 @@ Runtime: 3ms
 \subsection{PointsToWinDPtm}
 
 \begin{lstlisting}
-  class PointsToWinDPtm {
+class PointsToWinDPtm {
 
     int sumOfWonRounds;
     int startRound;
@@ -1077,20 +1113,25 @@ Runtime: 3ms
         }
     }
 
-    public ArrayList<PlaythroughEnd> DP (int currentRound, int reachedSum, ArrayList<Integer> usedRounds) {
+    public ArrayList<PlaythroughEnd> DP (int currentRound, int reachedSum, 
+    ArrayList<Integer> usedRounds) {
         ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
 
         if (currentRound >= pointsPerRound.size()) {
             return reachesWinPoints;
         }
 
-        reachesWinPoints.addAll(DP(currentRound + 1, reachedSum, new ArrayList<>(usedRounds)));
+        reachesWinPoints.addAll(DP(currentRound + 1, reachedSum, new 
+        ArrayList<>(usedRounds)));
         usedRounds.add(currentRound);
 
         if (updateReachedSum(reachedSum, currentRound) < winPoints) {
-                reachesWinPoints.addAll(DP(currentRound + 1, updateReachedSum(reachedSum, currentRound), new ArrayList<>(usedRounds)));
+                reachesWinPoints.addAll(DP(currentRound + 1, 
+                updateReachedSum(reachedSum, currentRound), new 
+                ArrayList<>(usedRounds)));
         } else if (updateReachedSum(reachedSum, currentRound) >= winPoints) {
-            reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new ArrayList<>(usedRounds)));
+            reachesWinPoints.add(new PlaythroughEnd(overshoot(usedRounds), new 
+            ArrayList<>(usedRounds)));
         }
         
         return reachesWinPoints;
@@ -1118,7 +1159,8 @@ Runtime: 3ms
         int redundantRound = -1;
 
         for (int j = 0; j < playthroughEnd.usedRounds.size(); j++) {
-            if ( playthroughEnd.overshoot >= pointsPerRound.get(playthroughEnd.usedRounds.get(j))) {
+            if ( playthroughEnd.overshoot >= 
+            pointsPerRound.get(playthroughEnd.usedRounds.get(j))) {
                 redundantRound = playthroughEnd.usedRounds.get(j);
             }
         }
@@ -1173,7 +1215,7 @@ Runtime: 3ms
 \subsection{PlaythroughEnd}
 
 \begin{lstlisting}
-  public class PlaythroughEnd {
+public class PlaythroughEnd {
     public ArrayList<Integer> usedRounds;
     public int overshoot;
     
@@ -1187,12 +1229,13 @@ Runtime: 3ms
 \subsection{FileReader}
 
 \begin{lstlisting}
-  public class FileReader {
+public class FileReader {
 
     public static String[] AllLinesToString(String filePath){
         List<String> lines = new ArrayList<>();
 
-        try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(filePath), "UTF-8"))) {
+        try (BufferedReader bufferedReader = new BufferedReader(new 
+        InputStreamReader(new FileInputStream(filePath), "UTF-8"))) {
             String lineContent;
 
             for (int lineNum = 0; lineNum < 3; lineNum++) {
@@ -1220,7 +1263,7 @@ Runtime: 3ms
 \subsection{OutputLog}
 
 \begin{lstlisting}
-    public class OutputLog {
+public class OutputLog {
     
     int currentRound;
     int rounds;
@@ -1340,7 +1383,8 @@ Runtime: 3ms
 
         System.out.printf("%3s", "------------------+");
 
-        for (int playthroughEnd = 0; playthroughEnd < reachesWinPoints.size(); playthroughEnd++) {
+        for (int playthroughEnd = 0; 
+        playthroughEnd < reachesWinPoints.size(); playthroughEnd++) {
             System.out.println();
             System.out.print("Won points: | ");
 
@@ -1363,7 +1407,8 @@ Runtime: 3ms
             }
 
             if (redundantRounds.get(playthroughEnd) != -1) {
-                System.out.printf("     %3d         |", (redundantRounds.get(playthroughEnd) + 1) );
+                System.out.printf("     %3d         |", 
+                (redundantRounds.get(playthroughEnd) + 1) );
                 redundantRound = redundantRounds.get(playthroughEnd);
             } else {
                 System.out.printf("     %3s         |", " /");
@@ -1372,7 +1417,8 @@ Runtime: 3ms
             
         System.out.println();
         System.out.println();
-        System.out.println("Round " + (redundantRound + 1) + " is always redundant with this Playthroughstate and therefore unentertaining to watch.");
+        System.out.println("Round " + (redundantRound + 1) + " is always redundant with" 
+        "this Playthroughstate and therefore unentertaining to watch.");
 
         System.out.println();
         System.out.println();
@@ -1380,10 +1426,12 @@ Runtime: 3ms
 
     public void equalRoundCheck(Boolean equalRedundantRound, int redundantRound) {
         
-         if (equalRedundantRound) {
-            System.out.println("Round " + (redundantRound + 1) + " is always redundant independent of the playthroughstate.");
+        if (equalRedundantRound) {
+            System.out.println("Round " + (redundantRound + 1) + " is always redundant" 
+            "independent of the playthroughstate.");
         } else {
-            System.out.println("No round is redundant independent from the playthroughstate.");
+            System.out.println("No round is redundant independent from the" 
+            "playthroughstate.");
         }
     System.out.println();
     }
@@ -1410,9 +1458,10 @@ Runtime: 3ms
 A3_Spielpunkte is a contribution to the BWINF 2026/2027 round 1 task 3, with
 corresponding name.
 
-The project runs through a specified Array of points given in each consecutive round
-of a gameshow and finds each possible state of the game where a round in the future
-would not contribute to the win of the game.
+The project receives a List of points given in each consecutive round
+of a gameshow and finds each possible state of the game, where a round becomes 
+redundant for the Future win. The respective round is redundant despite the fact that
+the outcome is still uncertain.
 
 ## Input Format
 
@@ -1433,9 +1482,9 @@ the win sum. Rounds that have not been played yet are marked by `/`.
 
 > current round  
 > current state of game table:
-> | round: | 1 | ... | n |
-> | :-----: | :-----: | :-----: | :----: |
-> | State: | won/lost | ... | won/lost |
+> |  round: |     1    |   ...   |    n   |
+> | :-----: |  :-----: | :-----: | :----: |
+> |  State: | won/lost |   ...   |    /   |
 
 Additional information about the current state of the game:
 
@@ -1443,19 +1492,32 @@ Additional information about the current state of the game:
 
 Every possible way to reach the win sum is shown in a table with following structure.  
 Rounds that have already been played are marked by `//`, rounds that are lost in a possible
-way to win the game are marked by `/`. Won Rounds display the amount of points won.
+way to win the game are marked by `/`. Won Rounds display the amount of points won. The
+last column displays either a consistent redundant round or none at all, marked by `/`.
 
-> | round: | 1 | ... | n | redunant round |
-> | :---: | :---: | :---: | :---: | :---: |
-> | playthroughend 1: | points won/ no points | ... | points won/ no points | redundant round/ no round |
-> | ... | | | | |
+> |       round:      |           1           |  ...  |           n           |
+> |       :---:       |         :---:         | :---: |         :---:         |
+> | playthroughend 1: | points won/ no points |  ...  | points won/ no points |
+> |        ...        |                       |       |                       |                           
 
-Additionally, the last line in terminal before the input data displays whether a round is always redundant regardless of the
+
+
+
+|      redundant round      |
+|           :---:           |
+| redundant round/ no round |
+|                           |
+
+Following the table, the redundant round for this playthroughstate is displayed:
+
+> round that is always redundant in this playthroughstate.
+
+Additionally, the last line in terminal before the input data displays whether a round is always redundant independent of the
 way the game has played out until a certain point.
 
 > Displays whether there exists a round that is redundant independent of playthroughstate.
 
-The Last Lines print out the input Data, filename, runtime and amount of solutions for a given file:
+The Last Lines print out the input Data, filename, runtime and amount of solutions for a given example file:
 
 >Input Data: filename  
 >Rounds:  
