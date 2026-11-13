@@ -5,9 +5,10 @@
 A3_Spielpunkte is a contribution to the BWINF 2026/2027 round 1 task 3, with
 corresponding name.
 
-The project runs through a specified Array of points given in each consecutive round
-of a gameshow and finds each possible state of the game where a round in the future
-would not contribute to the win of the game.
+The project receives a List of points given in each consecutive round
+of a gameshow and finds each possible state of the game, where a round becomes 
+redundant for the Future win. The respective round is redundant despite the fact that
+the outcome is still undertain.
 
 ## Input Format
 
@@ -30,7 +31,7 @@ the win sum. Rounds that have not been played yet are marked by `/`.
 > current state of game table:
 > | round: | 1 | ... | n |
 > | :-----: | :-----: | :-----: | :----: |
-> | State: | won/lost | ... | won/lost |
+> | State: | won/lost | ... | / |
 
 Additional information about the current state of the game:
 
@@ -38,19 +39,24 @@ Additional information about the current state of the game:
 
 Every possible way to reach the win sum is shown in a table with following structure.  
 Rounds that have already been played are marked by `//`, rounds that are lost in a possible
-way to win the game are marked by `/`. Won Rounds display the amount of points won.
+way to win the game are marked by `/`. Won Rounds display the amount of points won. The
+last column displays either a consistent redundant round or none at all, marked by ˋ/ˋ.
 
 > | round: | 1 | ... | n | redunant round |
 > | :---: | :---: | :---: | :---: | :---: |
 > | playthroughend 1: | points won/ no points | ... | points won/ no points | redundant round/ no round |
 > | ... | | | | |
 
-Additionally, the last line in terminal before the input data displays whether a round is always redundant regardless of the
+Following the table, the redundant round for this playthroughstate is displayed:
+
+> round that is always redundant in this playthroughstate.
+
+Additionally, the last line in terminal before the input data displays whether a round is always redundant independent of the
 way the game has played out until a certain point.
 
 > Displays whether there exists a round that is redundant independent of playthroughstate.
 
-The Last Lines print out the input Data, filename, runtime and amount of solutions for a given file:
+The Last Lines print out the input Data, filename, runtime and amount of solutions for a given example file:
 
 >Input Data: filename  
 >Rounds:  
