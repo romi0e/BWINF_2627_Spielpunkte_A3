@@ -86,9 +86,9 @@
 
 Die entwickelte Lösungsidee basiert darauf, dass für jeden Stand den das Spiel der Aufgabe, während des Spiels annehmen kann, geprüft wird,
 ob im folgenden Verlauf eine Runde $r$ für alle Möglichkeiten das Spiel zu gewinnen überflüssig wird. Um das zu prüfen, müssen folgende Bedingungen
-des Spielstandes erfüllt sein. \newline 
+für einen Spielstandes erfüllt sein. \newline 
 Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sein, da das Spiel sonst bereits vorbei wäre. Vom Spielstand aus, müssen dann
-alle möglichen Spielverläufe gefunden werden, die $p_w$ erreichen. Um diese Spielverläufe zu finden,
+alle möglichen Spielverläufe gefunden werden, die durch Rundengewinne $p_w$ erreichen. Um diese Spielverläufe zu finden,
 werden für jede Runde $$r_0 \leq r \leq r_n \ , \ r \in \mathbb{Z}$$ alle möglichen Kombinationen an 
 Bit Arrays $b \in B$ generiert, wobei ein Wert $b_r = 1$ für eine gewonnene Runde und der Wert $b_r = 0$ für eine verlorene Runde steht. Jedes der erstellten 
 Arrays $b$ kann dann genutzt werden, um die bereits erreichten Punkte in diesem Spielverlauf $s_p$ zu berechnen. Dabei gilt für jedes $b_r=1$ des Bit Arrays
@@ -96,22 +96,21 @@ mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, \
 
 $$ \sum_{r=0}^{m} \ \  p_{r} \ = s_p $$
 
-Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S_r$ durch ein Dynamic Pruning auf die Bedingungen
-der Aufgabe reduziert werden. Die Spielverläufe, die 
+Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$ durch ein Dynamic Pruning auf die Bedingungen
+der Aufgabe reduziert werden. Die Menge $S$ enthält Spielverläufe, die nicht in einem Gewinn enden, welche für die Aufgabe überflüssig werden. Die Spielverläufe, die 
 die Bedingungen der Aufgabe erfüllen werden als $S_{reduced} \in S$ bezeichnet.
 \newline \newline 
-Der DP erkundet mit den Eingabewerten der Runde und des Spielverlaufs, jede Möglichkeit zukünftige Runden zu gewinnen, sodass $s_p \geq p_w$ gilt. Dazu werden ausgehend von 
+Der DP erkundet mit den Eingabewerten der Runde und der bereits gewonnenen Punktsumme $s_p$, jede Möglichkeit zukünftige Runden zu gewinnen, sodass $s_p \geq p_w$ gilt. Dazu werden ausgehend von 
 der aktuellen Runde $r$, bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden, dessen Summe $s_n \geq p_w - s_p$. Um jede Mögliche 
 Kombination an Runden zu finden nutzt der DP eine mehrfache Rekursion, um jede Runde einmal zu gewinnen und einmal zu verlieren und dann mit der 
 Folgerunde $r_{next} = r+1$ erneut zu testen, ob die Bedingungen mit dieser Runde erfüllt werden. Wird eine
 Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit dem Betrag $$k = (s_p + s_R) - p_w$$ der den Überschuss der 
-Summe über die Gewinnsumme darstellt gespeichert. Dabei ist $s_R$ die Summe der Runden $R_{used}$.
+Summe über die Gewinnsumme darstellt, gespeichert.
 \newline \newline 
-Daraus entsteht die Menge $S_{reduced}$ für jede aktuelle Runde. Um zu wissen, ob eine Runde überflüssig für den Gewinn des Spiels mit vorhergehendem
-Spielverlauf $b \in B$ ist, muss jedes mögliche Spielende $s_e \in S_{reduced}$ die gleiche überflüssige Runde $r_e$ enthalten. Eine Runde ist überflüssig 
-wenn eine Runde $r \in R_{used}$, die Bedingung $p_r \leq k$ erfüllt. Haben alle $s_e \in S_{reduced}$ die gleiche überflüssige Runde oder Elemente die
-keine überflüssige Runde haben und gleichzeitig $ r_e \notin R_{used}$ erfüllen, hat dieser Spieldurchlauf eine Runde, die nicht unterhaltend wäre, da sie nicht zum 
-Gewinn beiträgt.
+Daraus entsteht die Menge an Spielverläufen $S_{reduced}$ für jede aktuelle Runde. Um zu wissen, ob eine Runde überflüssig für den Gewinn des Spiels mit vorhergehendem
+Spielverlauf $b$ ist, muss jedes mögliche Spielende $S_e \in S_{reduced}$ von $b$ die gleiche überflüssige Runde $r_e$ haben. Eine Runde ist überflüssig 
+wenn eine Runde $r \in R_{used}$, die Bedingung $p_r \leq k$ erfüllt. Haben alle $s_e \in S_{reduced}$ entweder die gleiche überflüssige Runde oder Elemente die
+keine überflüssige Runde haben und gleichzeitig $ r_e \notin R_{used}$ erfüllen, hat dieser Spieldurchlauf eine Runde, die nicht unterhaltend wäre, da sie unabhängig vom folgenden Spielverlauf nicht zu einer Weise zu Gewinnen beiträgt.
 
 \subsection{Sekundäre Aufgabe}
 
