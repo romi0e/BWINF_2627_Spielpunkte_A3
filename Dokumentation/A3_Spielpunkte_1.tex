@@ -132,8 +132,6 @@ sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als ü
 Fall außerdem nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt. Diese Aufgabe stellt somit einen
 besonderen Fall dar, da es einen klaren Cutoff Point gibt, ab dem alle Runden überflüssig werden, sollte das Spiel noch nicht vor ihm gewonnen sein.
 \newline 
-Eine weitere Limitierung ist, dass im Fall, dass es mehrere Runden gibt, die immer Überflüssig sind, ebenfalls
-keine als Überflüssig ausgegeben wird. %% warte mal das muss ich erst testen
 
 \section{Laufzeitanalyse}
 
@@ -147,7 +145,7 @@ Da der Exponent des ersten Terms divergiert, wird der Summand von $+1$ durch den
 Somit lässt sich der Term zu diesem Zeitpunkt zu $\mathcal{O}(2^n)$ reduzieren, da der Faktor $n$ insignifikant wird. 
 \newline 
 Davon ausgehend wird im Laufe des Programm über jedes mögliche Bit Array iteriert, wodurch für alle Folgeoperationen die vereinfachte
-Eingabe Datenmenge von $2^n$ angenommen werden kann. Da im Laufe des Programmes Verkettungen an for-Schleifen folgen,
+Eingabe Datenmenge von $2^n$ verwendet werden kann. Da im Laufe des Programmes Verkettungen an for-Schleifen folgen,
 entsprechen diese Operationen alle einem Faktor oder einem Summanden von maximal $2^n$ und in wenigen Fällen $n$, wenn über 
 die Rundenanzahl iteriert wird. Zusätzlich wird für jeden Durchlauf eine
 doppelte Rekursion mit $2^n$ Operationen pro Durchlauf durchgeführt. 
@@ -156,11 +154,11 @@ Als Resultat aller Operationen kann sich nur eine Summe aus Termen mit folgendem
 
 $$n^k \cdot 2^{rn + a} + ...$$
 
-wobei $k,r$ und $a$ Konstanten sind. Wie im Fall vom Anfang, trägt der Faktor $n^k$ nur durch den konstanten Faktor $k$ zum 
+wobei $k,r$ und $a$ Konstanten sind. Wie im Fall vom Anfang, trägt jeder Faktor $n^k$ nur durch den konstanten Faktor $k$ zum 
 ohnehin schon divergierenden Exponenten bei, weshalb er in jedem Term insignifikant wird. Durch die Summierung von exponentiellen Termen entstehen 
-ebenfalls lediglich konstanten im Term nach der Umformung, weshalb auch diese als insignifikant betrachtet werden können.
+ebenfalls lediglich weitere konstanten nach Umformung, weshalb auch diese als insignifikant betrachtet werden können.
 \newline
-Damit lässt sich die Laufzeit des Programmes auf annäherungsweise $\mathcal{O}(2^n)$ reduzieren. 
+Damit lässt sich die Laufzeit des Programmes, trotz vielfacher Verkettung auf annäherungsweise $\mathcal{O}(2^n)$ reduzieren. 
 \newline 
 $\mathcal{O}(2^n)$ ist eine Laufzeit, die bei großen Datenmengen, merkbar langsam wird. Jedoch bedingt sie
 bei den Beispieldatensätzen von maximal $n=15$ kaum eine merkbare Verlangsamung.
@@ -219,9 +217,8 @@ Die Differenz $sum + s_p - winPoints$ stellt den \texttt{overshoot} des Spieldur
 \hfill \break
 
 Die Methode \texttt{redundantRounds} nimmt den \texttt{overshoot} und die \texttt{ArrayList<Integer> usedRounds} an und
-sucht die letzte Runde des Arrays, die $$\texttt{usedRounds}(i) \leq \texttt{overshoot}$$ erfüllt. Diese wird dann als 
-\texttt{int} ausgegeben. Da die auszugebende \texttt{int redundantRound} von der Methode mit dem Wert $-1$ initialisiert wird, wird im Fall, dass keine
-Runde im Verlauf überflüssig war, auch $-1$ als Flag ausgegeben.
+sucht alle Runden des Arrays, die $$\texttt{usedRounds}(i) \leq \texttt{overshoot}$$ erfüllen. Diese werden dann als 
+\texttt{ArrayList<Integer>} ausgegeben. Diese Runden waren überflüssig für den Gewinn der Runde.
 \newline
 \hfill \break
 
@@ -232,7 +229,7 @@ Punkte der aktuellen Runde \texttt{pointsPerRound(round)}. Das Ergebnis wird als
 
 Die Methode \texttt{DP} nimmt die aktuelle Runde, die erreichte Summe an Punkten und eine \texttt{ArrayList<Integer> usedRounds}
 an und gibt am Ende eine \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} aus. Diese enthält alle Möglichkeiten,
- um die Gewinnsumme mit verschiedenen Runden zu erreichen. Dafür wird zunächst überprüft, ob
+um die Gewinnsumme mit verschiedenen Runden zu erreichen. Dafür wird zunächst überprüft, ob
 die aktuelle Runde die letzte ist oder nicht. Ist sie das, wird die Methode abgebrochen und die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints}
 ausgegeben. 
 \newline
@@ -253,15 +250,14 @@ wiederholt, um alle Verläufe, die das Spiel gewinnen können zu finden.
 \hfill \break
 
 Die Methode \texttt{compareRedundantRounds} nimmt die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} der DP Methode an und prüft zunächst,
-ob alle \texttt{PlaythroughEnd} Objekte die gleiche überflüssige Runde, oder gar keine haben. Dafür wird die Methode \texttt{redundantRound}
-verwendet und geprüft, ob entweder $r=-1$ oder eine weitere beliebige Runde $r=$\texttt{lastRedundant} ausgibt. Ist \texttt{lastRedundant} nicht für 
-alle die gleiche, gibt die Methode \texttt{false} aus. Sind alle gleich wird geprüft, ob die \texttt{PlaythroughEnd} Objekte, die keine 
-überflüssige Runde enthalten, \texttt{lastRedundant} in ihren \texttt{usedRounds} enthalten. Gibt es ein \texttt{PlaythroughEnd}
-bei dem das der Fall ist, gibt die Methode ebenfalls \texttt{false} aus. Zusätzlich wird \texttt{false} ausgegeben, wenn es keine 
-überflüssige Runde gibt. Dafür wird eine \texttt{Boolean redundantRoundExists}, die mit dem Wert \texttt{false} initialisiert wird, als Flag genutzt.
- Ist eine überflüssige Runde gefunden, wird diese auf \texttt{true} gesetzt. Wenn bei keinem Schritt \texttt{false} ausgegeben wurde, wird \texttt{true} 
-ausgegeben. Das bedeutet, dass für den eingehenden Spielstand eine bestimmte Runde in jeder Kombination, mit der man gewinnen kann, überflüssig
-ist.
+ob \texttt{PlaythroughEnd} Objekte vorhanden sind, oder ob die Liste leer ist. Sollte sie leer sein, wird \texttt{false} ausgegeben.
+Im nächsten Schritt werden alle PlaythroughEnds auf überflüssige Runden evaluiert. Dafür werden alle überflüssigen Runden mit der \texttt{redundantRounds}
+Methode gefunden. Ist die Liste leer, werden alle \texttt{usedRounds} des PlaythroughEnds in ein lokales \texttt{HashSet<Integer> neededUsedRounds} gespeichert.
+Gibt es überflüssige Runden, werden diese in ein \texttt{HashSet<Integer> redundantRounds} gespeichert. Im gleichen Schritt wird eine \texttt{Boolean redundantRoundExists}
+auf \texttt{true} gesetzt. Sollte diese im nächsten Schritt noch \texttt{false} sein, gibt die Methode ebenfalls \texttt{false} aus. Im letzten Schritt wird
+geprüft, ob \texttt{neededRounds} Elemente aus \texttt{redundantRounds} enthält. Sollte dies der Fall sein, gibt die Methode ebenfalls \texttt{false} aus.
+Wurde in keinem dieser Schritte \texttt{false} ausgegeben, gibt die Methode nun \texttt{true} aus. In diesem Fall gibt es eine oder mehrere Runden, die in keinem
+der möglichen Spielenden essenziell für den Gewinn waren.
 
 \subsubsection{Struktur \enquote{OutputLog}}
 
@@ -273,7 +269,7 @@ gespeichert. Mit dem zweiten werden folgende lokal gesammelte Daten eines Spield
   \item \texttt{bitArray} - Der Spielstand (\texttt{int[]}). \\
   \item \texttt{reachesWinRounds} - Alle Spieldurchläufe, die auf die bei diesem Spielstand einen Gewinn erzielen. (\texttt{ArrayList<PlaythroughEnd>}). \\
   \item \texttt{pointPerRound} - Punkte pro Runde.(\texttt{int[]}) \\
-  \item \texttt{redundantRounds} - Alle überflüssigen Runden des Spielstandes (\texttt{ArrayList<Integer>}). \\
+  \item \texttt{redundantRounds} - Alle überflüssigen Runden des Spielstandes (\texttt{HashSet<Integer>}). \\
   \item \texttt{sumOfWonRounds} - Summe des aktuellen Spielstandes (\texttt{int}). \\
 \end{itemize}
 \hfill \break 
@@ -284,7 +280,18 @@ Die Methode \texttt{printInputData} gibt die Eingabedaten im Terminal aus.
 
 Die Methode \texttt{printPlaythrough} gibt alle Möglichkeiten das Spiel vom aktuellen Stand aus zu gewinnen und
 die zugehörige Überflüssige Runde aus.
-
+\newline 
+\hfill \break
+Die Methode \texttt{RedundantRoundToString} nimmt das \texttt{HashSet<Integer> redundantRounds} und die \texttt{usedRounds} eines \texttt{PlaythroughEnd} Objektes
+an und gibt, mithilfe der \texttt{StringBuilder} Klasse einen String aus, indem die überflüssigen Runden, die in \texttt{usedRounds} enthalten sind, aus.
+\newline
+\hfill \break
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% hier falsch falsch falsch
+Die Methode \texttt{alwaysRedundant} nimmt eine Boolean und ein \texttt{HashSet<Integer> redundantRounds} an und gibt die überflüssigen Runden, die immer
+überflüssig sind aus, sollte die Boolean \texttt{true} sein.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newline
+\hfill \break
 Ebenfalls verfügt \texttt{OutputLog} über die Methoden \texttt{printAmountOfSolutions} und \texttt{printRuntime}, die 
 Die Menge an Lösungen und die Runtime einer Eingabedatei als Nachricht ausgeben.
 
@@ -308,15 +315,17 @@ für die das Bit Array den Wert $1$ annimmt und gibt diese aus.
 \newline 
 \hfill \break
 
+%% müsste das nicht eigentlich immer ALLES außer der Redundant Round speichern? 
 Die Methode \texttt{neededUsedRounds} nimmt die vom \texttt{PointsToWinDPtm} erstellte 
 \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} und die Liste an Punkten pro Runde an. Sie prüft
-für jedes \texttt{PlaythroughEnd} Objekt, ob es eine Überflüssige Runde hat. Ist das 
+für jedes \texttt{PlaythroughEnd} Objekt, ob es überflüssige Runden hat. Ist das 
 nicht der Fall, werden alle \texttt{usedRounds} einer \texttt{ArrayList<Integer> neededRounds}
 hinzugefügt und ausgegeben. Diese Liste stellt alle Runden dar, die in mindestens einem
 Spieldurchlauf nötig waren. Diese Runden können nicht unabhängig vom Spielverlauf überflüssig sein.
 \newline
 \hfill \break 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Die Methode \texttt{equalRedundantRound} dient zur Auswertung der sekundären Aufgabe.
 Sie prüft, ob eine Runde in jedem Fall überflüssig für den Gewinn ist. Dazu wird zunächst
 geprüft, ob es überhaupt überflüssige Runden gibt. Dafür nimmt die Methode ein 
@@ -327,6 +336,7 @@ unterschiedliche Werte, wird \texttt{false} ausgegeben. Wenn nicht, wird geprüf
 Überflüssige Runde in \texttt{neededRounds} enthalten ist. Ist das der Fall, wird ebenfalls
 \texttt{false} ausgegeben. Werden beide Tests bestanden, wird \texttt{true} ausgegeben. 
 In dem Fall ist eine Runde in jedem Spielverlauf, der zum Gewinn führt Überflüssig gewesen.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsubsection{Einlesen der Datei}
 
@@ -451,7 +461,6 @@ Lösung findet sich in beigelegter Punkte05\_Solutions.txt Datei. Im Folgenden w
 
 \subsection{Hauptalgorithmus}
 
-%% args header ist noch unvollständig
 \begin{lstlisting}
 
 \end{lstlisting}
@@ -471,37 +480,9 @@ Lösung findet sich in beigelegter Punkte05\_Solutions.txt Datei. Im Folgenden w
 \subsection{FileReader}
 
 \begin{lstlisting}
-public class FileReader {
 
-    public static String[] AllLinesToString(String filePath){
-        List<String> lines = new ArrayList<>();
-
-        try (BufferedReader bufferedReader = new BufferedReader(new 
-        InputStreamReader(new FileInputStream(filePath), "UTF-8"))) {
-            String lineContent;
-
-            for (int lineNum = 0; lineNum < 3; lineNum++) {
-
-                lineContent = bufferedReader.readLine();
-                for (String l : lineContent.split(" ")) {
-                    lines.add(l);
-                }
-            }
-
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-            System.err.println("File does not exist.");
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.err.println("Reading failed.");
-        }
-
-        return lines.toArray(new String[0]);
-    }
-}
 \end{lstlisting}
 
-%% JA nein?
 \subsection{OutputLog}
 
 \begin{lstlisting}

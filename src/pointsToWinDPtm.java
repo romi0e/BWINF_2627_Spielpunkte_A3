@@ -69,12 +69,6 @@ class PointsToWinDPtm {
         return redundantRounds;
     }
 
-
-
-
-
-
-
     public Boolean compareRedundantRounds(ArrayList<PlaythroughEnd> playthroughEnds ) {
         Boolean redundantRoundExists = false;
         HashSet<Integer> neededUsedRounds = new HashSet<>();
