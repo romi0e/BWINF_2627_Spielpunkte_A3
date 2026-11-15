@@ -24,7 +24,7 @@ public class OutputLog {
     }
 
     // constructor for solution
-    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> reachesWinpoints, int[] pointsPerRound, HashSet<Integer> redundantRound, int sumOfWonRounds) {
+    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> reachesWinpoints, int[] pointsPerRound, ArrayList<Integer> redundantRound, int sumOfWonRounds) {
         this.currentRound = currentRound;
         this.sumOfWonRounds = sumOfWonRounds;
         this.redundantRounds = new HashSet<>(redundantRound);
@@ -182,19 +182,18 @@ public class OutputLog {
         return SB.toString();
     }
 
-    public void alwaysRedundant(Boolean alwaysRedundantRound, HashSet<Integer> redundantRound) {
-        StringBuilder SB = new StringBuilder();
-
-        for (int redundant : redundantRound){
-            SB.append(redundant).append(" ");
-        }
-
-        if (alwaysRedundantRound) {
-            System.out.println("Round/s { " + SB.toString() + "} is/are always redundant independent of the playthroughstate.");
+    public void printAlwaysRedundant(HashSet<Integer> alwaysRedundant){
+        if (alwaysRedundant.size() != 0) {
+            System.out.print("Round/s { ");
+            for (int i : alwaysRedundant) {
+                System.out.print(i + 1 + " ");
+            }
+            System.out.print("} is/are always redundant");
         } else {
-            System.out.println("No round is redundant independent from the playthroughstate.");
+            System.out.println("No round is redundant independent of the playthrough");
         }
-    System.out.println();
+        System.out.println();
+        System.out.println();
     }
 
     public void printAmountOfSolutions(int outputSize) {

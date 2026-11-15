@@ -7,7 +7,6 @@ public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
         long start = System.nanoTime();
 
-
     //if (args == null || args.length == 0) {
     //    System.err.println("no passed filepath");
     //   return;
@@ -15,7 +14,7 @@ public class A3_Spielpunkte {
 
     //String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "additionalPunkte00.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "Punkte00.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
@@ -33,7 +32,7 @@ public class A3_Spielpunkte {
         Boolean noRedundantRounds = true;
         int AmountOfSolutions = 0;
         HashSet<Integer> allRedundantRounds = new HashSet<>();
-        ArrayList<Integer> usefulRounds = new ArrayList<>();
+        HashSet<Integer> neededRounds = new HashSet<>();
 
         for (int round = 0; round < rounds; round ++) {
 
@@ -47,30 +46,24 @@ public class A3_Spielpunkte {
                     
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
+                    neededRounds.addAll(allNeededRounds(reachesWinPointsThisRound, pointsPerRound));
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
-                        HashSet<Integer> redundantRounds = new HashSet<>();
+                        ArrayList<Integer> redundantRounds = new ArrayList<>();
 
                         for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                            ArrayList<Integer> redundantRound = DP.redundantRound(i);
-                            for (int redundant : redundantRound) {
-                                redundantRounds.add(redundant);
-                                allRedundantRounds.add(redundant);
-                            }
+                            redundantRounds = DP.redundantRound(i);
+                            allRedundantRounds.addAll(redundantRounds);
+                            
                         }
 
                         outputs.add(new OutputLog(round, bitArray, reachesWinPointsThisRound, pointsPerRound, redundantRounds, sumOfWonRounds));
                     }  
-                    
-                    HashSet<Integer> usedRounds = new HashSet<>(neededUsedRounds(reachesWinPointsThisRound, pointsPerRound));
-                    for (int i : usedRounds) {
-                        usefulRounds.add(i);
-                    }
                 }
 
+                // output 
                 if (outputs.size() != 0) {
                     noRedundantRounds = false;
                 }
-                
                 for ( int i = 0; i < outputs.size(); i++) {
                     outputs.get(i).printPlaythrough();
                     AmountOfSolutions += 1;
@@ -83,9 +76,8 @@ public class A3_Spielpunkte {
         }
 
         // 2. task output: 
-        if (allRedundantRounds.size() != 0) {
-            data.alwaysRedundant(requiredRounds(usefulRounds, allRedundantRounds), allRedundantRounds);
-        }
+        HashSet<Integer> alwaysRedundant = new HashSet<>(alwaysRedundant(neededRounds, allRedundantRounds));
+        data.printAlwaysRedundant(alwaysRedundant);
 
         // printing out the input data
         data.printInputData(filepath);
@@ -128,14 +120,19 @@ public class A3_Spielpunkte {
         return sumOfWonRounds;
     }
 
-    private static ArrayList<Integer> neededUsedRounds (ArrayList<PlaythroughEnd> reachesWinPoints, int[] pointsPerRound) {
+    private static HashSet<Integer> allNeededRounds (ArrayList<PlaythroughEnd> reachesWinPoints, int[] pointsPerRound) {
         PointsToWinDPtm DP = new PointsToWinDPtm(0, 0, pointsPerRound, 0);
-        ArrayList<Integer> usedRounds = new ArrayList<>();
+        HashSet<Integer> usedRounds = new HashSet<>();
+        ArrayList<Integer> localRedundantRounds;
 
-        for (PlaythroughEnd playthroughEnd : reachesWinPoints) {
-            if (DP.redundantRound(playthroughEnd).size() == 0) {
-                for (int i : playthroughEnd.usedRounds) {
-                    usedRounds.add(i);
+        for (PlaythroughEnd end : reachesWinPoints) {
+            usedRounds.addAll(end.usedRounds);
+            localRedundantRounds = DP.redundantRound(end);
+            for (int i : end.usedRounds) {
+                for (int j : localRedundantRounds) {
+                    if (i == j) {
+                        usedRounds.remove(j);
+                    }
                 }
             }
         }
@@ -143,21 +140,22 @@ public class A3_Spielpunkte {
         return usedRounds;
     }
 
-    private static Boolean requiredRounds (ArrayList<Integer> allUsedRounds, HashSet<Integer> allRedundantRounds) {
+    private static HashSet<Integer> alwaysRedundant (HashSet<Integer> neededRounds, HashSet<Integer> allRedundantRounds) {
+        HashSet<Integer> alwaysRedundant = new HashSet<>(allRedundantRounds);
 
-        if (allRedundantRounds.size() == 0) {
-            return false;
+        if (alwaysRedundant.size() == 0) {
+            return alwaysRedundant;
         }
 
-        for (int usedRound : allUsedRounds) {
+        for (int neededRound : neededRounds) {
             for (int redundant : allRedundantRounds) {
-                if (usedRound == redundant) {
-                    return false;
+                if (neededRound == redundant) {
+                    alwaysRedundant.remove(redundant);
                 }
             }
         }
 
-        return true;
+        return alwaysRedundant;
     }
 }
 
