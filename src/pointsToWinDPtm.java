@@ -57,34 +57,41 @@ class PointsToWinDPtm {
         return overshoot;
     }
 
-    public int redundantRound(PlaythroughEnd playthroughEnd) {
-        int redundantRound = -1;
+    public ArrayList<Integer> redundantRound(PlaythroughEnd playthroughEnd) {
+        ArrayList<Integer> redundantRounds = new ArrayList<>();
 
         for (int j = 0; j < playthroughEnd.usedRounds.size(); j++) {
             if ( playthroughEnd.overshoot >= pointsPerRound.get(playthroughEnd.usedRounds.get(j))) {
-                redundantRound = playthroughEnd.usedRounds.get(j);
+                redundantRounds.add(playthroughEnd.usedRounds.get(j));
             }
         }
 
-        return redundantRound;
+        return redundantRounds;
     }
+
+
+
+
+
+
 
     public Boolean compareRedundantRounds(ArrayList<PlaythroughEnd> playthroughEnds ) {
         Boolean redundantRoundExists = false;
-        int lastRedundant = -1;
         HashSet<Integer> neededUsedRounds = new HashSet<>();
-        ArrayList<Integer> redundantRounds = new ArrayList<>();
+        HashSet<Integer> redundantRounds = new HashSet<>();
 
         if (playthroughEnds.isEmpty()) {
             return false;
         }
 
         for (PlaythroughEnd i : playthroughEnds) {
-            redundantRounds.add(redundantRound(i));
+            ArrayList<Integer> redundant = redundantRound(i);
 
-            if (redundantRound(i) != -1) {
-                lastRedundant = redundantRound(i);
+            if (redundant.size() != 0) {
                 redundantRoundExists = true;
+                for (int round : redundant) {
+                    redundantRounds.add(round);
+                }
             } else {
                 for (int round : i.usedRounds) {
                     neededUsedRounds.add(round);
@@ -96,15 +103,11 @@ class PointsToWinDPtm {
             return false;
         }
 
-        for (int i : redundantRounds) {
-            if (i != -1 && lastRedundant != i) {            
-                return false;
-            }
-        }
-
-        for (int i : neededUsedRounds) {
-            if ( i == lastRedundant) {
-                return false;
+        for (int needed : neededUsedRounds) {
+            for (int redundant : redundantRounds) {
+                if ( needed == redundant ) {
+                    return false;
+                }
             }
         }
         

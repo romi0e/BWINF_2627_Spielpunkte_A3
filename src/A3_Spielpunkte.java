@@ -48,14 +48,13 @@ public class A3_Spielpunkte {
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
-                        ArrayList<Integer> redundantRounds = new ArrayList<>();
+                        HashSet<Integer> redundantRounds = new HashSet<>();
 
                         for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                            int redundantRound = DP.redundantRound(i);
-                            redundantRounds.add(redundantRound);
-
-                            if (redundantRound != -1) {
-                                allRedundantRounds.add(redundantRound);
+                            ArrayList<Integer> redundantRound = DP.redundantRound(i);
+                            for (int redundant : redundantRound) {
+                                redundantRounds.add(redundant);
+                                allRedundantRounds.add(redundant);
                             }
                         }
 
@@ -134,7 +133,7 @@ public class A3_Spielpunkte {
         ArrayList<Integer> usedRounds = new ArrayList<>();
 
         for (PlaythroughEnd playthroughEnd : reachesWinPoints) {
-            if (DP.redundantRound(playthroughEnd) == -1) {
+            if (DP.redundantRound(playthroughEnd).size() == 0) {
                 for (int i : playthroughEnd.usedRounds) {
                     usedRounds.add(i);
                 }

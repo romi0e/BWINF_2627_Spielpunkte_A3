@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 
 public class OutputLog {
     
@@ -7,7 +8,7 @@ public class OutputLog {
     int winPoints;
     int sumOfWonRounds;
     int redundantRound;
-    ArrayList<Integer> redundantRounds;
+    HashSet<Integer> redundantRounds;
     ArrayList<String> playthroughstate = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
@@ -23,10 +24,10 @@ public class OutputLog {
     }
 
     // constructor for solution
-    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> reachesWinpoints, int[] pointsPerRound, ArrayList<Integer> redundantRound, int sumOfWonRounds) {
+    public OutputLog (int currentRound, int[] bitArray, ArrayList<PlaythroughEnd> reachesWinpoints, int[] pointsPerRound, HashSet<Integer> redundantRound, int sumOfWonRounds) {
         this.currentRound = currentRound;
         this.sumOfWonRounds = sumOfWonRounds;
-        this.redundantRounds = new ArrayList<>(redundantRound);
+        this.redundantRounds = new HashSet<>(redundantRound);
         this.reachesWinPoints = new ArrayList<>(reachesWinpoints);
         
         for (int i = 0; i < bitArray.length; i++) {
@@ -109,7 +110,7 @@ public class OutputLog {
         for (int i = 0; i < pointsPerRound.size(); i++) {
             System.out.printf("%3d   |  ", (i + 1));
         }
-        System.out.printf("%3s|", "redundant round: ");
+        System.out.printf("%3s|", "redundant round/s");
 
         System.out.println();
         System.out.print("            +");
@@ -141,26 +142,49 @@ public class OutputLog {
                     System.out.printf( "%3s   |  ", " /");
                 }
             }
+        
+        String redundantOutput = RedundantRoundToString(redundantRounds, reachesWinPoints.get(playthroughEnd).usedRounds);
+        if ( !" ".equals(redundantOutput)) {
+            System.out.printf("     %3s         |",  redundantOutput );
+            
+        } else {
+            System.out.printf("     %3s         |", " /");
+        }
 
-            if (redundantRounds.get(playthroughEnd) != -1) {
-                System.out.printf("     %3d         |", (redundantRounds.get(playthroughEnd) + 1) );
-                redundantRound = redundantRounds.get(playthroughEnd);
-            } else {
-                System.out.printf("     %3s         |", " /");
+        }
+
+        System.out.println();
+        System.out.println();
+        System.out.print("Round/s { ");
+        for (int redundant : redundantRounds) {
+            System.out.print(redundant + 1 + " ");
+        }
+        System.out.print( "} is/are always redundant with this Playthroughstate and therefore unentertaining to watch.");
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+    
+    }
+
+    public String RedundantRoundToString( HashSet<Integer> redundantRounds, ArrayList<Integer> usedRounds) {
+        StringBuilder SB = new StringBuilder();
+
+        for (int redundant : redundantRounds) {
+            for (int used : usedRounds) {
+                if (redundant == used) {
+                    SB.append(" ").append(redundant+1);
+                }
             }
         }
-            
-        System.out.println();
-        System.out.println();
-        System.out.println("Round " + (redundantRound + 1) + " is always redundant with this Playthroughstate and therefore unentertaining to watch.");
 
-        System.out.println();
-        System.out.println();
+        SB.append(" ");
+        return SB.toString();
     }
 
     public void equalRoundCheck(Boolean equalRedundantRound, int redundantRound) {
         
-         if (equalRedundantRound) {
+        if (equalRedundantRound) {
             System.out.println("Round " + (redundantRound + 1) + " is always redundant independent of the playthroughstate.");
         } else {
             System.out.println("No round is redundant independent from the playthroughstate.");
