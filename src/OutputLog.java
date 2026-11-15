@@ -182,10 +182,15 @@ public class OutputLog {
         return SB.toString();
     }
 
-    public void equalRoundCheck(Boolean equalRedundantRound, int redundantRound) {
-        
+    public void alwaysRedundant(Boolean equalRedundantRound, HashSet<Integer> redundantRound) {
+        StringBuilder SB = new StringBuilder();
+
+        for (int redundant : redundantRound){
+            SB.append(redundant).append(" ");
+        }
+
         if (equalRedundantRound) {
-            System.out.println("Round " + (redundantRound + 1) + " is always redundant independent of the playthroughstate.");
+            System.out.println("Round/s { " + SB.toString() + "} is/are always redundant independent of the playthroughstate.");
         } else {
             System.out.println("No round is redundant independent from the playthroughstate.");
         }

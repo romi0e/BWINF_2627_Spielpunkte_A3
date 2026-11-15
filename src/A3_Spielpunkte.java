@@ -32,8 +32,8 @@ public class A3_Spielpunkte {
         // main algorithm
         Boolean noRedundantRounds = true;
         int AmountOfSolutions = 0;
-        ArrayList<Integer> allRedundantRounds = new ArrayList<>();
-        HashSet<Integer> usefulRounds = new HashSet<>();
+        HashSet<Integer> allRedundantRounds = new HashSet<>();
+        ArrayList<Integer> usefulRounds = new ArrayList<>();
 
         for (int round = 0; round < rounds; round ++) {
 
@@ -84,7 +84,7 @@ public class A3_Spielpunkte {
 
         // 2. task output: 
         if (allRedundantRounds.size() != 0) {
-            data.equalRoundCheck(equalRedundantRound(usefulRounds, allRedundantRounds), allRedundantRounds.get(0));
+            data.alwaysRedundant(requiredRounds(usefulRounds, allRedundantRounds), allRedundantRounds);
         }
 
         // printing out the input data
@@ -143,25 +143,19 @@ public class A3_Spielpunkte {
         return usedRounds;
     }
 
-    private static Boolean equalRedundantRound (HashSet<Integer> allUsedRounds, ArrayList<Integer> allRedundantRounds) {    
-        int equalround = -1;
+    private static Boolean requiredRounds (ArrayList<Integer> allUsedRounds, HashSet<Integer> allRedundantRounds) {
 
         if (allRedundantRounds.size() == 0) {
             return false;
-        } else if (allRedundantRounds.size() != 1) {
-            for (int i = 0; i < allRedundantRounds.size() - 1; i++) {
-                if (allRedundantRounds.get(i) != allRedundantRounds.get(i + 1)) {
+        }
+
+        for (int usedRound : allUsedRounds) {
+            for (int redundant : allRedundantRounds) {
+                if (usedRound == redundant) {
                     return false;
                 }
             }
         }
-
-        for (int usedRound : allUsedRounds) {
-            if (usedRound == allRedundantRounds.get(0)) {
-                return false;
-            }
-        }
-        
 
         return true;
     }
