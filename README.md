@@ -40,11 +40,11 @@ Additional information about the current state of the game:
 Every possible way to reach the win sum is shown in a table with following structure.  
 Rounds that have already been played are marked by `//`, rounds that are lost in a possible
 way to win the game are marked by `/`. Won Rounds display the amount of points won. The
-last column displays either a consistent redundant round or none at all, marked by ˋ/ˋ.
+last column displays either redundant rounds or none at all, marked by ˋ/ˋ.
 
-> | round: | 1 | ... | n | redundant round |
+> | round: | 1 | ... | n | redundant rounds |
 > | :---: | :---: | :---: | :---: | :---: |
-> | playthroughend 1: | points won/ no points | ... | points won/ no points | redundant round/ no round |
+> | playthroughend 1: | points won/ no points | ... | points won/ no points | redundant rounds/ no round |
 > | ... | | | | |
 
 Following the table, the redundant round for this playthroughstate is displayed:
