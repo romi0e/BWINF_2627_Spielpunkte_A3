@@ -445,42 +445,6 @@ Points needed to win:          | 4
 
 Amount of Playthroughstates with redundant rounds:  1
 Runtime: 3ms
-
-PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1> ^C
-PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1> 
-PS C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1>  c:; cd 'c:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1'; & 'C:\Program Files\Java\jdk-25.0.5\bin\java.exe' '-XX:+ShowCodeDetailsInExceptionMessages' '-cp' 'C:\Users\arkro\OneDrive\Documents\BWINF\A3_Spielpunkte_2627\A3_Spielpunkte_1\bin' 'A3_Spielpunkte' 
-
-
-New Playthrough:
-
-Current unplayed round: |    2
-Current state of the game:
-
-Round: |   1   |    2   |    3   |  
--------+-------+--------+--------+
-State: |  won  |   /    |   /    |  
-
-current points:         |    1
-Win can be achieved in following ways: 
-
-Round:      |   1   |    2   |    3   |  redundant round/s|
-            +-------+--------+--------+-------------------+
-Won points: |  //   |    /   |    3   |         /         |
-Won points: |  //   |    2   |    3   |        2          |
-
-Round/s { 2 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
-
-
-No round is redundant independent of the playthrough
-
-
-Input Data from:  Example_Files_BWINF\Punkte00.txt
-Rounds:                        | 3
-Points given in each round:    { 1 2 3 }
-Points needed to win:          | 4
-
-Amount of Playthroughstates with redundant rounds:  1
-Runtime: 3ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte01}}
@@ -501,12 +465,12 @@ Win can be achieved in following ways:
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round/s|
             +-------+--------+--------+--------+--------+--------+-------------------+
 Won points: |  //   |   //   |    /   |    /   |    /   |   15   |         /         |
-Won points: |  //   |   //   |    /   |    /   |    1   |   15   |         /         |
-Won points: |  //   |   //   |    /   |    7   |    /   |   15   |         /         |
-Won points: |  //   |   //   |    /   |    7   |    1   |   15   |         /         |
+Won points: |  //   |   //   |    /   |    /   |    1   |   15   |        5          |
+Won points: |  //   |   //   |    /   |    7   |    /   |   15   |        4          |
+Won points: |  //   |   //   |    /   |    7   |    1   |   15   |        4 5          |
 Won points: |  //   |   //   |   13   |    /   |    /   |    /   |         /         |
 
-Round/s { } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round/s { 4 5 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
 
 
 
@@ -526,12 +490,12 @@ Win can be achieved in following ways:
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round/s|
             +-------+--------+--------+--------+--------+--------+-------------------+
 Won points: |  //   |   //   |    /   |    7   |    /   |   15   |         /         |
-Won points: |  //   |   //   |    /   |    7   |    1   |   15   |         /         |
+Won points: |  //   |   //   |    /   |    7   |    1   |   15   |        5          |
 Won points: |  //   |   //   |   13   |    /   |    /   |   15   |         /         |
-Won points: |  //   |   //   |   13   |    /   |    1   |   15   |         /         |
+Won points: |  //   |   //   |   13   |    /   |    1   |   15   |        5          |
 Won points: |  //   |   //   |   13   |    7   |    /   |    /   |         /         |
 
-Round/s { } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round/s { 5 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
 
 
 
@@ -643,10 +607,10 @@ Win can be achieved in following ways:
 Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round/s|
             +-------+--------+--------+--------+--------+--------+-------------------+
 Won points: |  //   |   //   |   //   |    /   |    /   |   15   |         /         |
-Won points: |  //   |   //   |   //   |    /   |    1   |   15   |         /         |
+Won points: |  //   |   //   |   //   |    /   |    1   |   15   |        5          |
 Won points: |  //   |   //   |   //   |    7   |    /   |    /   |         /         |
 
-Round/s { } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round/s { 5 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
 
 
 
@@ -851,12 +815,12 @@ Win can be achieved in following ways:
 Round:      |   1   |    2   |    3   |    4   |  redundant round/s|
             +-------+--------+--------+--------+-------------------+
 Won points: |   /   |   10   |    /   |   10   |         /         |
-Won points: |   /   |   10   |    1   |   10   |         /         |
+Won points: |   /   |   10   |    1   |   10   |        3          |
 Won points: |  10   |    /   |    /   |   10   |         /         |
-Won points: |  10   |    /   |    1   |   10   |         /         |
+Won points: |  10   |    /   |    1   |   10   |        3          |
 Won points: |  10   |   10   |    /   |    /   |         /         |
 
-Round/s { } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round/s { 3 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
 
 
 
@@ -872,12 +836,12 @@ Win can be achieved in following ways:
 Round:      |   1   |    2   |    3   |    4   |  redundant round/s|
             +-------+--------+--------+--------+-------------------+
 Won points: |   /   |   10   |    /   |   10   |         /         |
-Won points: |   /   |   10   |    1   |   10   |         /         |
+Won points: |   /   |   10   |    1   |   10   |        3          |
 Won points: |  10   |    /   |    /   |   10   |         /         |
-Won points: |  10   |    /   |    1   |   10   |         /         |
+Won points: |  10   |    /   |    1   |   10   |        3          |
 Won points: |  10   |   10   |    /   |    /   |         /         |
 
-Round/s { } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round/s { 3 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
 
 
 
@@ -919,10 +883,10 @@ Win can be achieved in following ways:
 Round:      |   1   |    2   |    3   |    4   |  redundant round/s|
             +-------+--------+--------+--------+-------------------+
 Won points: |  //   |    /   |    /   |   10   |         /         |
-Won points: |  //   |    /   |    1   |   10   |         /         |
+Won points: |  //   |    /   |    1   |   10   |        3          |
 Won points: |  //   |   10   |    /   |    /   |         /         |
 
-Round/s { } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
+Round/s { 3 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
 
 
 
@@ -977,7 +941,7 @@ Points given in each round:    { 10 10 1 10 }
 Points needed to win:          | 20
 
 Amount of Playthroughstates with redundant rounds:  6
-Runtime: 8ms
+Runtime: 7ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte03}}
@@ -1051,7 +1015,7 @@ public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
         long start = System.nanoTime();
 
-        String filepath = Path.of("Example_Files_BWINF", "Punkte00.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "Punkte02.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
@@ -1083,12 +1047,13 @@ public class A3_Spielpunkte {
                     
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
+                    
                     neededRounds.addAll(allNeededRounds(reachesWinPointsThisRound, pointsPerRound));
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
-                        ArrayList<Integer> redundantRounds = new ArrayList<>();
 
+                        ArrayList<Integer> redundantRounds = new ArrayList<>();
                         for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                            redundantRounds = DP.redundantRound(i);
+                            redundantRounds.addAll(DP.redundantRound(i));
                             allRedundantRounds.addAll(redundantRounds);
                         }
 
