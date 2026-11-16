@@ -7,14 +7,14 @@ public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
         long start = System.nanoTime();
 
-    //if (args == null || args.length == 0) {
-    //    System.err.println("no passed filepath");
-    //   return;
-    //}
+    //    if (args == null || args.length == 0) {
+    //        System.err.println("no passed filepath");
+    //        return;
+    //    }
 
-    //String filepath = args[0];
+    //    String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "Punkte00.txt").toString();
+        String filepath = Path.of("Example_Files_BWINF", "Punkte02.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
@@ -46,14 +46,14 @@ public class A3_Spielpunkte {
                     
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
+                    
                     neededRounds.addAll(allNeededRounds(reachesWinPointsThisRound, pointsPerRound));
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
-                        ArrayList<Integer> redundantRounds = new ArrayList<>();
 
+                        ArrayList<Integer> redundantRounds = new ArrayList<>();
                         for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                            redundantRounds = DP.redundantRound(i);
+                            redundantRounds.addAll(DP.redundantRound(i));
                             allRedundantRounds.addAll(redundantRounds);
-                            
                         }
 
                         outputs.add(new OutputLog(round, bitArray, reachesWinPointsThisRound, pointsPerRound, redundantRounds, sumOfWonRounds));
