@@ -144,7 +144,7 @@ Für eine Datenmenge mit $n$ Elementen, wird zunächst über eine for-Schleife f
 Indexwerts erstellt. Somit beträgt die Laufzeit in den ersten zwei Schritten des Programms bereits $\mathcal{O}(n \cdot 2^n)$, da es für
 jeden Wert $2^n$ mögliche Bit Arrays gibt. 
 \newline
-Schreibt man $2^n$ zu $$n^{\frac{n}{log(n)}}$$ um und multipliziert $n$ hinzu, ergibt sich eine Laufzeit von $$n^{\frac{n}{log(n) + 1}}$$
+Schreibt man $2^n$ zu $$n^{\frac{n}{log(n)}}$$ um und multipliziert $n$ hinzu, ergibt sich eine Laufzeit von $$n^{\frac{n}{log(n)} + 1}$$
 Da der Exponent des ersten Terms divergiert, wird der Summand von $+1$ durch den Faktor $n$ überflüssig. 
 Somit lässt sich der Term zu diesem Zeitpunkt zu $\mathcal{O}(2^n)$ reduzieren, da der Faktor $n$ insignifikant wird. 
 \newline 
