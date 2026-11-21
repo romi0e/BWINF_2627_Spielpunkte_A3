@@ -71,6 +71,7 @@ class PointsToWinDPtm {
     }
 
     public Boolean compareRedundantRounds(ArrayList<PlaythroughEnd> playthroughEnds ) {
+        this.actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal = new HashSet<Integer>();
         Boolean redundantRoundExists = false;
         HashSet<Integer> neededUsedRounds = new HashSet<>();
         HashSet<Integer> redundantRounds = new HashSet<>();
@@ -106,9 +107,5 @@ class PointsToWinDPtm {
         }
         
         return true;
-    }
-
-    public void resetActuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal(HashSet<Integer> emptySet) {
-        this.actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal = emptySet;
     }
 }

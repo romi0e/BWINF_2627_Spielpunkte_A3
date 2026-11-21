@@ -51,7 +51,6 @@ public class A3_Spielpunkte {
 
                         outputs.add(new OutputLog(round, bitArray, reachesWinPointsThisRound, pointsPerRound, redundantRounds, sumOfWonRounds));
                     }
-                    DP.resetActuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal(new HashSet<Integer>()); 
                 }
                 // output 
                 if (outputs.size() != 0) {
