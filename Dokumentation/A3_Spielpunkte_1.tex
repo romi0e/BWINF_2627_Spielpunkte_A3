@@ -209,10 +209,6 @@ Wird die Gewinnsumme nicht erreicht ruft der DP sich ebenfalls rekursiv auf. Dab
 \hfill \break
 
 Die Methode \texttt{compareRedundantRounds} nimmt die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} der DP Methode an und prüft zunächst, ob \texttt{PlaythroughEnd} Objekte vorhanden sind, oder ob die Liste leer ist. Sollte sie leer sein, wird \texttt{false} ausgegeben. Im nächsten Schritt werden alle PlaythroughEnds auf überflüssige Runden evaluiert. Dafür werden alle überflüssigen Runden mit der \texttt{redundantRounds} Methode gefunden. Ist die Liste leer, werden alle \texttt{usedRounds} des PlaythroughEnds in ein lokales \texttt{HashSet<Integer> neededUsedRounds} gespeichert. Gibt es überflüssige Runden, werden diese in ein lokales \texttt{HashSet<Integer> redundantRounds} gespeichert. Im gleichen Schritt wird eine \texttt{Boolean redundantRoundExists} auf \texttt{true} gesetzt. Sollte diese im nächsten Schritt noch \texttt{false} sein, gibt die Methode ebenfalls \texttt{false} aus. Im letzten Schritt wird geprüft, ob \texttt{neededRounds}, Elemente aus \texttt{redundantRounds} enthält. Sollte dies der Fall sein, gibt die Methode ebenfalls \texttt{false} aus, wenn nach dem Prüfen keine überflüssigen Runden über bleiben. Wurde in keinem dieser Schritte \texttt{false} ausgegeben, gibt die Methode nun \texttt{true} aus. In diesem Fall gibt es eine oder mehrere Runden, die in keinem der möglichen Spielenden essenziell für den Gewinn waren. Zusätzlich speichert die Methode die überflüssigen Runden im \texttt{PointsToWinDPtm}.
-\newline
-\hfill \break
-
-Die Methode \texttt{resetActuallyActuallyFinalRedundantRounds\_really\_reallyThisTime\_V\_3\_Final\_V\_4\_reallyFinal} lehrt das eben erstellte Set.
 
 \subsubsection{Struktur \enquote{OutputLog}}
 
