@@ -1,4 +1,3 @@
-import java.io.OutputStream;
 import java.io.PrintStream;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -8,17 +7,17 @@ public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
         long start = System.nanoTime();
 
-    //    if (args == null || args.length == 0) {
-    //        System.err.println("no passed filepath");
-    //        return;
-    //    }
+        if (args == null || args.length == 0) {
+            System.err.println("no passed filepath");
+            return;
+        }
 
-    //    String filepath = args[0];
+        String filepath = args[0];
 
-        String filepath = Path.of("Example_Files_BWINF", "Punkte05.txt").toString();
+        //String filepath = Path.of("Example_Files_BWINF", "Punkte05.txt").toString();
         String[] inputData = FileReader.AllLinesToString(filepath);
 
-        System.setOut(new PrintStream(Path.of("Dokumentation","Punkte05_Solutions").toString()));
+        // System.setOut(new PrintStream(Path.of("Dokumentation","Punkte05_Solutions").toString()));
     
         // sorting data into datastructures to work with
         int rounds = Integer.parseInt(inputData[0]);
