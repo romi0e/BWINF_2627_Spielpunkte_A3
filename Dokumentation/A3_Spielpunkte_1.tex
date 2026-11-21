@@ -10,13 +10,6 @@
 \setcounter{secnumdepth}{4}
 \setcounter{tocdepth}{4}
 
-% paragraph als echte Überschrift
-\setkomafont{paragraph}{\normalfont\normalsize\bfseries}
-\RedeclareSectionCommand[
-  beforeskip=3.25ex plus 1ex minus .2ex,
-  afterskip=1.5ex
-]{paragraph}
-
 % Stammdaten für Titelkopf
 \newcommand{\Aufgabe}{A3 Spielpunkte}
 \newcommand{\TeamId}{00389}
@@ -124,7 +117,7 @@ für alle $R_{used}$, die $p_w$ erreichen ohne $r_e$ als überflüssig zu kennze
 keiner Kombination gespielt werden, wo sie nicht überflüssig ist.
 Zusätzlich darf die Menge aller überflüssigen Runden $R_{redundant}$ nicht leer sein.
 
-\subsection{Limitierungen}
+\subsection{Anmerkungen}
 
 Die vorgestellte Lösungsidee erkennt nicht alle Runden, die generell überflüssig in einem Spiel sein können, sondern solche, die für
 einen gewinnenden Spielverlauf überflüssig waren. Für das Beispiel \enquote{punkte06} mit den
