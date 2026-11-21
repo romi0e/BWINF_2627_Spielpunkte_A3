@@ -50,7 +50,6 @@ public class A3_Spielpunkte {
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
                     neededRounds.addAll(allNeededRounds(reachesWinPointsThisRound, pointsPerRound));
-
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
 
                         ArrayList<Integer> redundantRounds = new ArrayList<>(DP.actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal);
