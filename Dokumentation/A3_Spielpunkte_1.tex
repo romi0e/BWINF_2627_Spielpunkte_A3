@@ -124,7 +124,7 @@ Für eine Datenmenge mit $n$ Elementen, wird zunächst über eine for-Schleife f
 \newline
 Schreibt man $2^n$ zu $$n^{\frac{n}{log(n)}}$$ um und multipliziert $n$ hinzu, ergibt sich eine Laufzeit von 
 $$n^{\frac{n}{log(n)} + 1}$$
-Da der Exponent des ersten Terms divergiert, wird der Summand von $+1$ durch den Faktor $n$ überflüssig. Somit lässt sich der Term zu diesem Zeitpunkt zu $\mathcal{O}(2^n)$ reduzieren, da der Faktor $n$ insignifikant wird. 
+Da der Exponent des ersten Terms divergiert, wird der Summand von $+1$ durch den $2^n$ Term dominiert. Somit lässt sich der Term zu diesem Zeitpunkt zu $\mathcal{O}(2^n)$ reduzieren, da der Faktor $n$ insignifikant wird. 
 \newline 
 Davon ausgehend wird im Laufe des Programm über jedes mögliche Bit Array iteriert, wodurch für alle Folgeoperationen die vereinfachte Eingabe Datenmenge von $2^n$ verwendet werden kann. Da im Laufe des Programmes Verkettungen an for-Schleifen folgen, entsprechen diese Operationen alle einem Faktor oder einem Summanden von maximal $2^n$ und in wenigen Fällen $n$, wenn über  die Rundenanzahl iteriert wird. Zusätzlich wird für jeden Durchlauf eine doppelte Rekursion mit $2^n$ Operationen pro Durchlauf durchgeführt. 
 \newline
