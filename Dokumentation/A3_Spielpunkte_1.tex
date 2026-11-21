@@ -979,8 +979,6 @@ Runtime: 19ms
 \subsection{Hauptalgorithmus}
 
 \begin{lstlisting}
-import java.io.PrintStream;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 
@@ -988,7 +986,12 @@ public class A3_Spielpunkte {
     public static void main(String[] args) throws Exception {
         long start = System.nanoTime();
 
-        String filepath = Path.of("Example_Files_BWINF", "Punkte02.txt").toString();
+        if (args == null || args.length == 0) {
+            System.err.println("no passed filepath");
+            return;
+        }
+
+        String filepath = args[0];
         String[] inputData = FileReader.AllLinesToString(filepath);
     
         // sorting data into datastructures to work with
