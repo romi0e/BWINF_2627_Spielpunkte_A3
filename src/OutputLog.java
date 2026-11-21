@@ -201,7 +201,7 @@ public class OutputLog {
     }
 
     public void printRuntime (long start, long end) {
-        long runtime = (end - start)/(10000000);
+        long runtime = (end - start)/(1000000);
         System.out.println("Runtime: " + runtime + "ms");
         System.out.println();
     }

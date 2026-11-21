@@ -9,6 +9,7 @@ class PointsToWinDPtm {
     ArrayList<PlaythroughEnd> collectedPlaythroughEnds = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
+    HashSet<Integer> actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final = new HashSet<>();
     
     public PointsToWinDPtm (int sumOfWonRounds, int startRound, int[] pointsPerRound, int winPoints) {
         this.sumOfWonRounds = sumOfWonRounds;
@@ -97,12 +98,11 @@ class PointsToWinDPtm {
             return false;
         }
 
-        for (int needed : neededUsedRounds) {
-            for (int redundant : redundantRounds) {
-                if ( needed == redundant ) {
-                    return false;
-                }
-            }
+        redundantRounds.removeAll(neededUsedRounds);
+        actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final.addAll(redundantRounds);
+        
+        if (actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final.size() == 0) {
+            return false;
         }
         
         return true;
