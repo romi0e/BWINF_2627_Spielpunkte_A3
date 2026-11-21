@@ -1,0 +1,33 @@
+\babel@toc {ngerman}{}\relax 
+\contentsline {section}{\numberline {1}L\"osungsidee}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Primäre Aufgabe \cite {task}}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Sekundäre Aufgabe \cite {task}}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Anmerkungen}{4}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Laufzeitanalyse}{4}{section.2}%
+\contentsline {section}{\numberline {3}Umsetzung}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Objektorientierter Entwurf}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Datenstrukturen}{5}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Struktur \enquote {FileReader}}{5}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Struktur \enquote {PlaythroughEnd}}{5}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Struktur \enquote {PointsToWinDPtm}}{5}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Struktur \enquote {OutputLog}}{7}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Methoden im Hauptprogramm}{8}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}Einlesen der Datei}{8}{subsubsection.3.2.6}%
+\contentsline {subsubsection}{\numberline {3.2.7}Hauptalgorithmus}{8}{subsubsection.3.2.7}%
+\contentsline {section}{\numberline {4}Werkzeuge}{9}{section.4}%
+\contentsline {section}{\numberline {5}Beispiele}{10}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Beispiel \texttt {Punkte00}}{10}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Beispiel \texttt {Punkte01}}{10}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Beispiel \texttt {Punkte02}}{15}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Beispiel \texttt {Punkte03}}{17}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Beispiel \texttt {Punkte04}}{18}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Beispiel \texttt {Punkte05}}{18}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Beispiel \texttt {Punkte06}}{18}{subsection.5.7}%
+\contentsline {section}{\numberline {6}Quellcode}{18}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Hauptalgorithmus}{18}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}PointsToWinDPtm}{21}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}PlaythroughEnd}{22}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}FileReader}{23}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}OutputLog}{23}{subsection.6.5}%
+\contentsline {section}{\numberline {7}README}{26}{section.7}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
