@@ -99,9 +99,9 @@ class PointsToWinDPtm {
         }
 
         redundantRounds.removeAll(neededUsedRounds);
-        actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final.addAll(redundantRounds);
-        
-        if (actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final.size() == 0) {
+        if (redundantRounds.size() != 0) {
+            actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final.addAll(redundantRounds);
+        } else {
             return false;
         }
         
