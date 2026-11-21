@@ -447,12 +447,69 @@ Points given in each round:    { 1 2 3 }
 Points needed to win:          | 4
 
 Amount of Playthroughstates with redundant rounds:  1
-Runtime: 3ms
+Runtime: 37ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte01}}
 
 \begin{lstlisting}
+New Playthrough:
+
+Current unplayed round: |    2
+Current state of the game:
+
+Round: |   1   |    2   |    3   |    4   |    5   |    6   |  
+-------+-------+--------+--------+--------+--------+--------+
+State: | lost  |   /    |   /    |   /    |   /    |   /    |  
+
+current points:         |    0
+Win can be achieved in following ways: 
+
+Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round/s|
+            +-------+--------+--------+--------+--------+--------+-------------------+
+Won points: |  //   |    /   |    /   |    7   |    /   |   15   |        4          |
+Won points: |  //   |    /   |    /   |    7   |    1   |   15   |        4 5          |
+Won points: |  //   |    /   |   13   |    /   |    /   |   15   |        3          |
+Won points: |  //   |    /   |   13   |    /   |    1   |   15   |        3 5          |
+Won points: |  //   |    /   |   13   |    7   |    /   |   15   |        3 4          |
+Won points: |  //   |    /   |   13   |    7   |    1   |   15   |        3 4 5          |
+Won points: |  //   |    5   |    /   |    7   |    /   |   15   |        2 4          |
+Won points: |  //   |    5   |    /   |    7   |    1   |   15   |        2 4 5          |
+Won points: |  //   |    5   |   13   |    /   |    /   |   15   |        2 3          |
+Won points: |  //   |    5   |   13   |    /   |    1   |   15   |        2 3 5          |
+Won points: |  //   |    5   |   13   |    7   |    /   |    /   |        2 3 4          |
+
+Round/s { 2 3 4 5 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
+
+
+
+
+New Playthrough:
+
+Current unplayed round: |    3
+Current state of the game:
+
+Round: |   1   |    2   |    3   |    4   |    5   |    6   |  
+-------+-------+--------+--------+--------+--------+--------+
+State: | lost  |  lost  |   /    |   /    |   /    |   /    |  
+
+current points:         |    0
+Win can be achieved in following ways: 
+
+Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant round/s|
+            +-------+--------+--------+--------+--------+--------+-------------------+
+Won points: |  //   |   //   |    /   |    7   |    /   |   15   |        4          |
+Won points: |  //   |   //   |    /   |    7   |    1   |   15   |        4 5          |
+Won points: |  //   |   //   |   13   |    /   |    /   |   15   |        3          |
+Won points: |  //   |   //   |   13   |    /   |    1   |   15   |        3 5          |
+Won points: |  //   |   //   |   13   |    7   |    /   |   15   |        3 4          |
+Won points: |  //   |   //   |   13   |    7   |    1   |   15   |        3 4 5          |
+
+Round/s { 3 4 5 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
+
+
+
+
 New Playthrough:
 
 Current unplayed round: |    3
@@ -470,7 +527,7 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |    /   |    /   |    /   |   15   |         /         |
 Won points: |  //   |   //   |    /   |    /   |    1   |   15   |        5          |
 Won points: |  //   |   //   |    /   |    7   |    /   |   15   |        4          |
-Won points: |  //   |   //   |    /   |    7   |    1   |   15   |        4 5        |
+Won points: |  //   |   //   |    /   |    7   |    1   |   15   |        4 5          |
 Won points: |  //   |   //   |   13   |    /   |    /   |    /   |         /         |
 
 Round/s { 4 5 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
@@ -542,7 +599,7 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |    /   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |    /   |    1   |   15   |        5          |
 Won points: |  //   |   //   |   //   |    7   |    /   |   15   |        4          |
-Won points: |  //   |   //   |   //   |    7   |    1   |   15   |        4 5        |
+Won points: |  //   |   //   |   //   |    7   |    1   |   15   |        4 5          |
 
 Round/s { 4 5 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
 
@@ -588,7 +645,7 @@ Round:      |   1   |    2   |    3   |    4   |    5   |    6   |  redundant ro
 Won points: |  //   |   //   |   //   |    /   |    /   |   15   |         /         |
 Won points: |  //   |   //   |   //   |    /   |    1   |   15   |        5          |
 Won points: |  //   |   //   |   //   |    7   |    /   |   15   |        4          |
-Won points: |  //   |   //   |   //   |    7   |    1   |   15   |        4 5        |
+Won points: |  //   |   //   |   //   |    7   |    1   |   15   |        4 5          |
 
 Round/s { 4 5 } is/are always redundant with this Playthroughstate and therefore unentertaining to watch.
 
@@ -800,8 +857,8 @@ Rounds:                        | 6
 Points given in each round:    { 9 5 13 7 1 15 }
 Points needed to win:          | 22
 
-Amount of Playthroughstates with redundant rounds:  15
-Runtime: 15ms
+Amount of Playthroughstates with redundant rounds:  17
+Runtime: 184ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte02}}
@@ -944,7 +1001,7 @@ Points given in each round:    { 10 10 1 10 }
 Points needed to win:          | 20
 
 Amount of Playthroughstates with redundant rounds:  6
-Runtime: 7ms
+Runtime: 82ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte03}}
@@ -960,7 +1017,7 @@ Points given in each round:    { 3 5 2 8 12 10 4 2 7 8 5 3 2 6 9 4 3 12 }
 Points needed to win:          | 2
 
 Amount of Playthroughstates with redundant rounds:  0
-Runtime: 7ms
+Runtime: 80ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte04}}
@@ -976,7 +1033,7 @@ Points given in each round:    { 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 }
 Points needed to win:          | 428
 
 Amount of Playthroughstates with redundant rounds:  0
-Runtime: 23ms
+Runtime: 247ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte05}}
@@ -994,26 +1051,23 @@ Points given in each round:    { 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 }
 Points needed to win:          | 218
 
 Amount of Playthroughstates with redundant rounds:  166
-Runtime: 68ms
+Runtime: 521ms
 \end{lstlisting}
 
 \subsection{Beispiel \texttt{Punkte06}}
 
 \begin{lstlisting}
-There exists no combination of won rounds, where a round becomes redundant for the win
-No round is redundant independent of the playthrough
-
-
 Input Data from:  Example_Files_BWINF\Punkte06.txt
 Rounds:                        | 9
 Points given in each round:    { 20 20 20 20 1 2 2 2 2 }
 Points needed to win:          | 40
 
 Amount of Playthroughstates with redundant rounds:  0
-Runtime: 1ms
+Runtime: 23ms
 \end{lstlisting}
 
 \section{Quellcode}
+
 %% Einlesen fehlt noch !!
 \subsection{Hauptalgorithmus}
 
