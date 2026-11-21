@@ -49,20 +49,18 @@ public class A3_Spielpunkte {
                     
                     ArrayList<PlaythroughEnd> reachesWinPointsThisRound = new ArrayList<>(DP.DP(round, sumOfWonRounds, new ArrayList<Integer>()));
 
-                    
                     neededRounds.addAll(allNeededRounds(reachesWinPointsThisRound, pointsPerRound));
+
                     if (DP.compareRedundantRounds(reachesWinPointsThisRound)) {
 
-                        ArrayList<Integer> redundantRounds = new ArrayList<>();
-                        for (PlaythroughEnd i : reachesWinPointsThisRound) {
-                            redundantRounds.addAll(DP.redundantRound(i));
-                            allRedundantRounds.addAll(redundantRounds);
-                        }
+                        ArrayList<Integer> redundantRounds = new ArrayList<>(DP.actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal);
+                        redundantRounds.addAll(redundantRounds);
+                        allRedundantRounds.addAll(redundantRounds);
 
                         outputs.add(new OutputLog(round, bitArray, reachesWinPointsThisRound, pointsPerRound, redundantRounds, sumOfWonRounds));
-                    }  
+                    }
+                    DP.resetActuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal(new HashSet<Integer>()); 
                 }
-
                 // output 
                 if (outputs.size() != 0) {
                     noRedundantRounds = false;

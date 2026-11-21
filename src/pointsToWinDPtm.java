@@ -9,7 +9,7 @@ class PointsToWinDPtm {
     ArrayList<PlaythroughEnd> collectedPlaythroughEnds = new ArrayList<>();
     ArrayList<PlaythroughEnd> reachesWinPoints = new ArrayList<>();
     ArrayList<Integer> pointsPerRound = new ArrayList<>();
-    HashSet<Integer> actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final = new HashSet<>();
+    HashSet<Integer> actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal = new HashSet<>();
     
     public PointsToWinDPtm (int sumOfWonRounds, int startRound, int[] pointsPerRound, int winPoints) {
         this.sumOfWonRounds = sumOfWonRounds;
@@ -97,14 +97,18 @@ class PointsToWinDPtm {
         if (!redundantRoundExists) {
             return false;
         }
-
+        
         redundantRounds.removeAll(neededUsedRounds);
         if (!redundantRounds.isEmpty()) {
-            actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final.addAll(redundantRounds);
+            actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal.addAll(redundantRounds);
         } else {
             return false;
         }
         
         return true;
+    }
+
+    public void resetActuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal(HashSet<Integer> emptySet) {
+        this.actuallyActuallyFinalRedundantRounds_really_reallyThisTime_V_3_Final_V_4_reallyFinal = emptySet;
     }
 }
