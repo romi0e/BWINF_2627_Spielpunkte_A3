@@ -31,5 +31,17 @@
         "winpoints",
         "Winpoints"
     ],
-    "workbench.colorTheme": "Dracula Theme"
+    "workbench.colorTheme": "Dracula Theme Soft",
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/c:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Dokumentation\\A3_Spielpunkte_1.aux": true,
+        "**/c:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Dokumentation\\A3_Spielpunkte_1.log": true,
+        "**/c:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Dokumentation\\A3_Spielpunkte_1.gz": true,
+        "**/c:\\Users\\arkro\\OneDrive\\Documents\\BWINF\\A3_Spielpunkte_2627\\A3_Spielpunkte_1\\Dokumentation\\A3_Spielpunkte_1.out": true
+    }
 }
