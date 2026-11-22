@@ -199,8 +199,6 @@ Die Methode \texttt{overshoot} nimmt eine in der Methode \texttt{DP} erstellte l
 
 mit $n \equiv$ \texttt{usedRounds.size()}. Die Differenz $s_R + s_p - winPoints$ stellt den \texttt{overshoot} des Spieldurchlaufes dar und wird von der Methode als \texttt{int} ausgegeben. \\
 
-\vspace{2cm}
-
 Die Methode \texttt{redundantRounds} nimmt den \texttt{overshoot} und die \texttt{ArrayList<Integer> usedRounds} an und sucht alle Runden des Arrays, die 
 
 \[
@@ -209,11 +207,7 @@ Die Methode \texttt{redundantRounds} nimmt den \texttt{overshoot} und die \textt
 
 erfüllen. Diese werden dann als \texttt{ArrayList<Integer>} ausgegeben. Diese Runden waren überflüssig für den Gewinn des Spiels. \\
 
-\vspace{2cm}
-
 Die Methode \texttt{updateReachedSum} nimmt die aktuelle Runde als \texttt{int} und die \texttt{sumOfWonRounds} an und addiert zu \texttt{sumOfWonRounds} die Punkte der aktuellen Runde \texttt{pointsPerRound(round)}. Das Ergebnis wird als \texttt{int} ausgegeben. \\
-
-\vspace{2cm}
 
 Die Methode \texttt{DP} nimmt die aktuelle Runde, die \texttt{sumOfWonRounds} und eine \texttt{ArrayList<Integer> usedRounds} an und gibt am Ende eine \texttt{ArrayList<PlaythroughEnd>} aus. Diese enthält alle Möglichkeiten, die Gewinnsumme mit verschiedenen Runden zu erreichen. Dafür wird zunächst überprüft, ob die aktuelle Runde die letzte ist oder nicht. Ist sie das, wird die Methode abgebrochen und die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} ausgegeben. \\
 
@@ -222,9 +216,6 @@ Die DP Methode ruft sich selbst im folgenden Schritt, eine Runde weiter mit glei
 Die aktuelle Runde wird danach zu einer \texttt{ArrayList<Integer> usedRounds} hinzugefügt, die alle Runden, die gewonnen wurden speichert. Ebenfalls wird geprüft, ob das addieren der Punkte der aktuellen Runde die Gesamtsumme auf die Gewinnpunkte bringt. Ist das der Fall, wird ein Objekt der \texttt{PlaythroughEnd} Klasse erzeugt. Dieses speichert die Runden \texttt{usedRounds}, die gebraucht wurden, um auf diese Summe zu kommen und speichert mithilfe der \texttt{overshoot} Methode, den Überschuss. \\
 
 Wird die Gewinnsumme nicht erreicht ruft der DP sich ebenfalls rekursiv auf. Dabei wird die aktuelle Runde um 1 erhöht und die bereits erreichte Punktzahl wird mithilfe der \texttt{updateReachedSum} Methode mit den Punkten der aktuellen Runde ergänzt. In diesem Pfad wird die Möglichkeit, dass eine Beliebige Runde gewonnen wurde erkundet. Dieser Zyklus wird für alle Möglichkeiten Runden zu gewinnen und zu verlieren wiederholt, um alle Verläufe, die das Spiel gewinnen können zu finden. \\
-
-\vspace{2cm}
-
 
 Die Methode \texttt{compareRedundantRounds} nimmt die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} der DP Methode an und prüft zunächst, ob \texttt{PlaythroughEnd} Objekte vorhanden sind, oder ob die Liste leer ist. Sollte sie leer sein, wird \texttt{false} ausgegeben. Im nächsten Schritt werden alle PlaythroughEnds auf überflüssige Runden evaluiert. Dafür werden alle überflüssigen Runden mit der \texttt{redundantRounds} Methode gefunden. Ist die Liste leer, werden alle \texttt{usedRounds} des PlaythroughEnds in ein lokales \texttt{HashSet<Integer> neededUsedRounds} gespeichert. Gibt es überflüssige Runden, werden diese in ein lokales \texttt{HashSet<Integer> redundantRounds} gespeichert. Im gleichen Schritt wird eine \texttt{Boolean redundantRoundExists} auf \texttt{true} gesetzt. Sollte diese im nächsten Schritt noch \texttt{false} sein, gibt die Methode ebenfalls \texttt{false} aus. Im letzten Schritt wird geprüft, ob \texttt{neededRounds}, Elemente aus \texttt{redundantRounds} enthält. Sollte dies der Fall sein, gibt die Methode ebenfalls \texttt{false} aus, wenn nach dem Prüfen keine überflüssigen Runden über bleiben. Wurde in keinem dieser Schritte \texttt{false} ausgegeben, gibt die Methode nun \texttt{true} aus. In diesem Fall gibt es eine oder mehrere Runden, die in keinem der möglichen Spielenden essenziell für den Gewinn waren. Zusätzlich speichert die Methode die überflüssigen Runden im \texttt{PointsToWinDPtm}.
 
@@ -244,19 +235,11 @@ Die \texttt{OutputLog} Klasse verfügt über zwei Konstruktoren. Mit dem ersten,
 
 Die Methode \texttt{printInputData} gibt die Eingabedaten im Terminal aus. \\
 
-\vspace{2cm}
-
 Die Methode \texttt{printPlaythrough} gibt alle Möglichkeiten das Spiel vom aktuellen Stand aus zu gewinnen und die zugehörigen überflüssigen Runden aus. \\
-
-\vspace{2cm}
 
 Die Methode \texttt{RedundantRoundToString} nimmt die \texttt{ArrayList<Integer> redundantRounds} und die \texttt{usedRounds} eines \texttt{PlaythroughEnd} Objektes an und gibt, mithilfe der \texttt{StringBuilder} Klasse einen \texttt{String} aus. Dieser enthält die überflüssigen Runden zur erleichterten Ausgabe. \\
 
-\vspace{2cm}
-
 Die Methode \texttt{printAlwaysRedundant} nimmt ein \texttt{HashSet<Integer> alwaysRedundant} an und gibt die überflüssigen Runden, die immer überflüssig sind aus. \\
-
-\vspace{2cm}
 
 Ebenfalls verfügt \texttt{OutputLog} über die Methoden \texttt{printAmountOfSolutions} und \texttt{printRuntime}, die Die Menge an Lösungen und die Runtime einer Eingabedatei als Nachricht ausgeben.
 
@@ -264,21 +247,14 @@ Ebenfalls verfügt \texttt{OutputLog} über die Methoden \texttt{printAmountOfSo
 
 Das Hauptprogramm verfügt über folgende statische Methoden: \\
 
-\vspace{1cm}
-
 Die Methode \texttt{intToBitArrays} nimmt die aktuelle Runde an und erstellt jedes mögliche Bit Array in Form einer \texttt{ArrayList<int[]> bitArrays}, wobei jedes \texttt{int[] bitArray} eine mögliche Kombination aus $1$ und $0$ ist. Dieser Prozess wird für jedes Bit Array der Länge der angenommenen \texttt{int round} durchgeführt. Sinngemäß entspricht eine $1$ einer gewonnenen Runde und jede $0$ einer verlorenen Runde. Diese Liste wird ausgegeben. \\
-
-\vspace{2cm}
 
 Die Methode \texttt{sumOfWonRounds} nimmt jeweils ein \texttt{bitArray} und die Liste an Punkten pro Runde an. Sie berechnet dann die Summe aus den Punkten jeder Runde, für die das Bit Array den Wert $1$ annimmt und gibt diese aus. \\
 
-\vspace{2cm}
-
 Die Methode \texttt{allNeededRounds} nimmt die vom \texttt{PointsToWinDPtm} erstellte \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} und die Liste an Punkten pro Runde an. Sie fügt einem lokalen \texttt{HashSet<Integer> usedRounds} alle Runden, die jedes \texttt{PlaythroughEnd} speichert, hinzu. Danach entfernt sie die Runden, die überflüssig für dieses Spielende sind. Am Ende gibt sie ein \texttt{HashSet<>} aus, dass alle Runden enthält, die in einer Kombination gewinnbringend sind. Diese Runden können nicht unabhängig vom Spieldurchlauf überflüssig sein. \\
 
-\vspace{2cm}
-
-Die Methode \texttt{alwaysRedundant} nimmt das \texttt{HashSet<Integer> neededRounds} und ein \texttt{HashSet<Integer> allRedundantRounds} an. Sollte \texttt{allRedundantRounds} leer sein, wird die leere Liste ausgegeben. Andernfalls wird geprüft, ob Elemente aus beiden Listen sich überschneiden. Überflüssige Runden, die in \texttt{neededRounds} vorhanden sind, können nicht unabhängig vom Spielverlauf überflüssig sein. Am Ende wird eine List an \texttt{Integer} ausgegeben, die entweder leer ist oder die überflüssigen Runden enthält, die nicht in \texttt{neededRounds} enthalten sind. Diese Runden sind immer überflüssig.
+Die Methode \texttt{alwaysRedundant} nimmt das \texttt{HashSet<Integer> neededRounds} und ein \texttt{HashSet<Integer>} 
+\texttt{allRedundantRounds} an. Sollte \texttt{allRedundantRounds} leer sein, wird die leere Liste ausgegeben. Andernfalls wird geprüft, ob Elemente aus beiden Listen sich überschneiden. Überflüssige Runden, die in \texttt{neededRounds} vorhanden sind, können nicht unabhängig vom Spielverlauf überflüssig sein. Am Ende wird eine List an \texttt{Integer} ausgegeben, die entweder leer ist oder die überflüssigen Runden enthält, die nicht in \texttt{neededRounds} enthalten sind. Diese Runden sind immer überflüssig.
 
 \subsubsection{Einlesen der Datei}
 
