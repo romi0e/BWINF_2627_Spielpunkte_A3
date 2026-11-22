@@ -56,7 +56,9 @@
  \title{\textbf{\Huge\Aufgabe}}
 \author{\LARGE Team-ID: \LARGE \TeamId \\\\ 
   \LARGE Team-Name: \LARGE \TeamName \\\\ 
+  \vspace{1cm}
   \includegraphics[width=0.22\textwidth]{image.png} \\
+  \vspace{1cm}
   \LARGE Bearbeiter/-innen: \\ 
   \LARGE \Bearbeiter\\}
 \date{\LARGE\today}
@@ -77,7 +79,9 @@
 
 \subsection{Primäre Aufgabe}
 
-Die entwickelte Lösungsidee basiert darauf, dass jeder mögliche Spielstand, den das Spiel annehmen kann, darauf geprüft wird, ob im folgenden Verlauf eine oder mehrere Runden $r$ für alle Möglichkeiten, das Spiel zu gewinnen, überflüssig werden. Damit diese Bedingung zutrifft, müssen folgende Bedingungen für einen Spielstand erfüllt sein.
+Die entwickelte Lösungsidee basiert darauf, dass jeder mögliche Spielstand, den das Spiel annehmen kann, darauf geprüft wird, ob im folgenden Verlauf eine oder mehrere Runden $r$ für alle Möglichkeiten, das Spiel zu gewinnen, überflüssig werden. Dafür wird von einem Spielstand bei $r$ in die Zukunft geschaut und basierend darauf Runden in der Zukunft gesucht, die überflüssig wird. Ist die Gewinnsumme $p_w$ noch nicht erreicht worden, kann auch noch keine Runde überflüssig gewesen sein. Denn ob eine Runde trotz ungewissen Spielausganges im Fall eines Gewinns überflüssig sein kann, entscheidet sich mit jeder gespielten Runde neu. Durch \texttt{Punkte00} mit den Punkten $P = { \ 1, \ 2, \ 3 \ }$ mit $p_w$ lässt sich dies beispielhaft aufzeigen. Ist noch keine Runde gespielt, können alle Runden gewonnen werden, um zum Sieg zu führen. Um zu gewinnen werden jedoch nicht alle Runden gebraucht. Die Kombination Runde 1 und Runde 3 oder Runde 2 und Runde 3 erreichen jeweils $p_w$. Da zu diesem Zeitpunkt jedoch beide Optionen möglich sind, und die potentielle überflüssige Runde im jeweils anderen Fall essentiell für den Gewinn ist, ist die 1. Runde trotzdem noch Spannend anzusehen, da noch nicht klar ist, ob Runde 2 und Runde 3 gewonnen werden. Ist Runde 1 schon entschieden, ändert sich dies jedoch. Wurde Runde 1 gewonnen, ist der Ausgang aus Runde 2 nicht entscheidend für den Gewinn, da $p_0 + p_1 \neq 4$ aber $p_0 + p_2 = 4$. In diesem Fall ist Runde 2 überflüssig zum Zeitpunkt, wo sie gespielt wird und kann als Lösung für diesen Spielstand festgehalten werden. Ist Runde 1 verloren, ist Runde 2 jedoch wieder essentiell für den Gewinn. Deswegen wird jede mögliche Lösung von einer konkreten Ausgangssituation im Spiel abhängig gemacht. Gleichzeitig wird jede Lösung von einem möglichen Spielstand aus berechnet, ohne bereits vergangene Runden neu zu evaluieren.
+
+Damit die präsentierte Siutation eintrifft, müssen folgende Bedingungen für einen Spielstand erfüllt sein.
 \newline
 
 Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sein, da das Spiel sonst bereits vorbei wäre. Daraufhin müssen ausgehend vom Spielstand alle möglichen Spielverläufe gefunden werden, die durch folgende Rundengewinne $p_w$ erreichen. Um diese Spielverläufe zu finden, werden für jede Runde 
@@ -1574,6 +1578,7 @@ last column displays either redundant rounds or none at all, marked by `/`.
 > |       :---:       |          :---:        | :---: |         :---:         | 
 > | playthroughend 1: | points won/ no points |  ...  | points won/ no points | 
 > |        ...        |                       |       |                       |
+
 
 >     redundant rounds       |
 >           :---:            |
