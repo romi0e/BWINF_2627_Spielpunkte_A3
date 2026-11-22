@@ -149,7 +149,7 @@ $\mathcal{O}(2^n)$ ist eine Laufzeit, die bei großen Datenmengen, schnell wäch
 
 \section{Speicheranalyse}
 
-
+Da alle Rundenübergreifenden Daten lediglich als wiederholende Rundenwerte, in Form von \texttt{HashSets} gesammelt werden, kann ihre Speichermenge selbst nach allen Durchläufen für jede Runde nicht $>n$ sein. Somit ist die größte Menge an Daten, die zu einem gegebenen Zeitpunkt gespeichert werden, höchstens ein Vielfaches der Menge an Bit Arrays einer Runde, die im worst case $2^{r_n-1}$ beträgt, da nur über $ r_0 \leq r \leq r_n - 1$ iteriert wird. Somit Beträgt sie vereinfacht $\mathcal{O}(2^n)$ zu jedem gegebenen Zeitpunkt.
 
 \section{Umsetzung}
 
@@ -1561,7 +1561,7 @@ the outcome is still uncertain.
 
 ## How to run
 
-The project is written in Java, only using official Java libraries. To run the project, run Java with the main algorithm ´A3_Spielpunkte.java´ with a ´.txt´ file in the appropriate input format.
+The project is written in Java, only using official Java libraries. To run the project, run Java with the main algorithm 'A3_Spielpunkte.java' with a '.txt' file in the appropriate input format.
 
 ## Input Format
 
