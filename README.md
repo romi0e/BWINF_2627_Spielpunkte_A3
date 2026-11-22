@@ -5,15 +5,15 @@
 A3_Spielpunkte is a contribution to the BWINF 2026/2027 round 1 task 3, with
 corresponding name.
 
-The project receives a List of points given in each consecutive round
-of a gameshow and finds each possible state of the game, where a round becomes 
-redundant for the Future win. The respective round is redundant despite the fact that
-the outcome is still uncertain.
+The project receives a List of points given in each consecutive round of a gameshow and finds each possible state of the game, where a round becomes redundant for the Future win. The respective round is redundant despite the fact that the outcome is still uncertain.
+
+## How to run
+
+The project is written in Java, only using official Java libraries. To run the project, run Java with the main algorithm ´A3_Spielpunkte.java´ with a ´.txt´ file in the appropriate imput format.
 
 ## Input Format
 
-The input is a `.txt` file with information about the specific game with following
-structure:
+The input is a `.txt` file with information about the specific game with following structure:
 
 1. Line: Amount of rounds in the game.
 2. Line: Amount of points of each round if won.
@@ -21,11 +21,9 @@ structure:
 
 ## Output Format
 
-The output from each possible playthroughstate is stored in an object of
-the `outputlog` class and returned in terminal.
+The output from each possible playthroughstate is stored in an object of the `outputlog` class and returned in terminal.
 
-The following output prints out every state of the game, where a round has become completely redundant to reach
-the win sum. Rounds that have not been played yet are marked by `/`.
+The following output prints out every state of the game, where a round has become completely redundant to reach the win sum. Rounds that have not been played yet are marked by `/`.
 
 > current round  
 > current state of game table:
@@ -37,10 +35,7 @@ Additional information about the current state of the game:
 
 > Sum of Points at this state of the game.
 
-Every possible way to reach the win sum is shown in a table with following structure.  
-Rounds that have already been played are marked by `//`, rounds that are lost in a possible
-way to win the game are marked by `/`. Won Rounds display the amount of points won. The
-last column displays either redundant rounds or none at all, marked by ˋ/ˋ.
+Every possible way to reach the win sum is shown in a table with following structure. Rounds that have already been played are marked by `//`, rounds that are lost in a possible way to win the game are marked by `/`. Won Rounds display the amount of points won. The last column displays either redundant rounds or none at all, marked by ˋ/ˋ.
 
 > | round: | 1 | ... | n | redundant rounds |
 > | :---: | :---: | :---: | :---: | :---: |
@@ -51,8 +46,7 @@ Following the table, the redundant round for this playthroughstate is displayed:
 
 > round that is always redundant in this playthroughstate.
 
-Additionally, the last line in terminal before the input data displays whether a round is always redundant independent of the
-way the game has played out until a certain point.
+Additionally, the last line in terminal before the input data displays whether a round is always redundant independent of the way the game has played out until a certain point.
 
 > Displays whether there exists a round that is redundant independent of playthroughstate.
 
