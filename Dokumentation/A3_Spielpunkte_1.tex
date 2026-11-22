@@ -77,11 +77,10 @@
 
 \subsection{Primäre Aufgabe}
 
-Die entwickelte Lösungsidee basiert darauf, dass für jeden Stand den das Spiel, annehmen kann, geprüft wird, ob im folgenden Verlauf eine oder mehrere Runden $r$ für alle Möglichkeiten das Spiel zu gewinnen überflüssig werden. Damit das der Fall ist, müssen folgende Bedingungen für einen Spielstandes erfüllt sein.
+Die entwickelte Lösungsidee basiert darauf, dass jeder mögliche Spielstand, den das Spiel annehmen kann, darauf geprüft wird, ob im folgenden Verlauf eine oder mehrere Runden $r$ für alle Möglichkeiten, das Spiel zu gewinnen, überflüssig werden. Damit diese Bedingung zutrifft, müssen folgende Bedingungen für einen Spielstand erfüllt sein.
 \newline
 
-Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sein, da das Spiel sonst bereits vorbei wäre. Vom Spielstand aus, müssen dann alle möglichen Spielverläufe gefunden werden, die durch folgende Rundengewinne $p_w$ erreichen. Um diese Spielverläufe zu finden, werden für jede Runde 
-\newline
+Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sein, da das Spiel sonst bereits vorbei wäre. Daraufhin müssen ausgehend vom Spielstand alle möglichen Spielverläufe gefunden werden, die durch folgende Rundengewinne $p_w$ erreichen. Um diese Spielverläufe zu finden, werden für jede Runde 
 
 $$r_0 \leq r \leq r_n-1 \ , \ r \in \mathbb{Z}$$ 
 
@@ -93,7 +92,7 @@ $$ \sum_{r=0}^{m} \ \  p_{r} \ = s_p $$
 Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$, die ab diesem Punkt möglich sind, durch mehrfache Rekursion auf die Menge an Spielverläufen $S_{win} \in S$ reduziert werden, die zu einem Gewinn führen.
 \newline
 
-Dazu werden ausgehend von der aktuellen Runde $r$, bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden, dessen Summe $s_R + s_p\geq p_w$. Dabei ist $s_R$ die Summe der Runden, die für das Spielende noch gewonnen werden müssen. Um jede Mögliche  Kombination an Runden zu finden nutzt der DP eine mehrfache Rekursion, um jede Runde einmal zu gewinnen und einmal zu verlieren und dann mit der  Folgerunde $r_{next} = r+1$ erneut zu testen, ob die Bedingungen mit dieser Runde erfüllt werden. Wird eine Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit dem Überschuss der Punktsumme über der Gewinnsumme 
+Dazu werden ausgehend von der aktuellen Runde $r$ bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden, deren Summe $s_R + s_p\geq p_w$. Dabei ist $s_R$ die Summe der Werte der Runden, die für das Spielende noch gewonnen werden müssen. Um jede mögliche  Kombination an Runden zu finden, nutzt der DP eine mehrfache Rekursion, um jede Runde einmal zu gewinnen und einmal zu verlieren und dann mit der  Folgerunde $r_{next} = r+1$ erneut zu testen, ob die Bedingungen mit dieser Runde erfüllt werden. Wird eine Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit dem Überschuss der Punktsumme über der Gewinnsumme 
 \newline
 
 $$k = (s_p + s_R) - p_w$$ 
@@ -101,11 +100,11 @@ $$k = (s_p + s_R) - p_w$$
 gespeichert.
 \newline
 
-Daraus entsteht die Menge an Spielverläufen $S_{win}$ für jeden aktuellen Spielstand. Um zu wissen, ob eine oder mehrere Runden überflüssig für den Gewinn des Spiels mit vorhergehendem Spielverlauf $b$ werden, muss jedes mögliche Spielende $S_e \in S_{win}$ von $b$ auf folgende Bedingungen geprüft werden. Mindestens eines der Spielenden $S_e$  muss eine oder mehrere überflüssige Runden haben. Eine Runde ist überflüssig  wenn $r \in R_{used}$, die Bedingung $p_r \leq k$ erfüllt. Gleichzeitig darf die überflüssige Runde $r_e \notin R_{used}$ von anderen möglichen Spielenden, die ohne $r_e$ gewinnen. Das bedeutet, dass die potentielle überflüssige Runde nicht gewinnbringend in einem anderen möglichen Spielende sein darf. Sonst wäre noch ungewiss, ob sie überflüssig ist oder nicht. Sind alle diese Bedingungen erfüllt, lässt sich sagen, dass diese Runde unabhängig vom Ausgang des Spiels bereits überflüssig sind. Diese Bedingungen können von mehreren Runden zur gleichen Zeit erfüllt werden.
+Daraus entsteht die Menge an Spielverläufen $S_{win}$ für jeden aktuellen Spielstand. Um zu wissen, ob eine oder mehrere Runden überflüssig für den Gewinn des Spiels mit vorhergehendem Spielverlauf $b$ werden, muss jedes mögliche Spielende $S_e \in S_{win}$ von $b$ auf folgende Bedingungen geprüft werden. Mindestens eines der Spielenden $S_e$  muss eine oder mehrere überflüssige Runden haben. Eine Runde ist überflüssig  wenn $r \in R_{used}$ die Bedingung $p_r \leq k$ erfüllt. Gleichzeitig darf die überflüssige Runde $r_e \notin R_{used}$ von anderen möglichen Spielenden, die ohne $r_e$ gewinnen, sein. Das bedeutet, dass die potentielle überflüssige Runde nicht gewinnbringend in einem anderen möglichen Spielende sein darf. Sonst wäre noch ungewiss, ob sie überflüssig ist oder nicht. Ist diese Bedingungen erfüllt, lässt sich sagen, dass diese Runde unabhängig vom Ausgang des Spiels bereits überflüssig sind. Diese Bedingungen können von mehreren Runden zur gleichen Zeit erfüllt werden.
 
 \subsection{Sekundäre Aufgabe}
 
-Damit eine Runde in allen Spieldurchläufen überflüssig wird, müssen zwei Kriterien erfüllt sein. Eine oder mehrere überflüssige Runden $r_e$ aller Spieldurchläufe $S_{win}$ müssen $ r_e \notin R_{used} $ für alle $R_{used}$, die $p_w$ erreichen ohne $r_e$ als überflüssig zu kennzeichnen, erfüllen. Somit darf $r_e$ in keiner Kombination gespielt werden, wo sie nicht überflüssig ist. Zusätzlich darf die Menge aller überflüssigen Runden $R_{redundant}$ nicht leer sein.
+Damit eine Runde in sämtlichen Spieldurchläufen als überflüssig eingestuft werden kann, muss jede Menge $R_{used}$, die $p_w$ erreicht, $r_e$ als überflüssig kennzeichnen. 
 
 \subsection{Anmerkungen}
 
