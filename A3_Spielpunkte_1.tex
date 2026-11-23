@@ -78,9 +78,9 @@
 
 \subsection{Primäre Aufgabe}
 
-Die entwickelte Lösungsidee basiert darauf, dass jeder mögliche Spielstand, den das Spiel annehmen kann, darauf geprüft wird, ob im folgenden Verlauf eine oder mehrere Runden $r$ für alle Möglichkeiten, das Spiel zu gewinnen, überflüssig werden. Dafür wird von einem Spielstand bei $r$ auf die folgenden Runden geschaut und basierend darauf werden Folgerunden gesucht, die schon vor dem Ende des Spiel sicher überflüssig werden. Ist die Gewinnsumme $p_w$ noch nicht erreicht worden, kann auch noch keine Runde überflüssig gewesen sein. Denn ob eine Folgerunde trotz ungewissen Spielausganges überflüssig sein kann, entscheidet sich mit jeder gespielten Runde neu. Durch das Beispiel \texttt{Punkte00} mit den Punkten $P = { \ p_0 = 1, \ p_1 = 2, \ p_2 = 3 \ }$ mit $p_w = 4$ lässt sich dies beispielhaft aufzeigen. Ist noch keine Runde gespielt, können alle Runden gewonnen werden, um den Sieg zu erzielen. Um zu gewinnen werden jedoch nicht alle Runden gebraucht. Die Kombination Runde 1 und Runde 3 oder Runde 2 und Runde 3 erreichen jeweils $p_w$ ohne die ausgelassene Runde. Da zu diesem Zeitpunkt jedoch beide Optionen möglich sind, und die potentielle überflüssige Runde im jeweils anderen Fall essentiell für den Gewinn ist, ist die 1. Runde trotzdem noch Spannend anzusehen, da noch nicht klar ist, ob Runde 2 gewonnen wird. Ist Runde 1 schon entschieden, ändert sich dies jedoch. Wurde Runde 1 gewonnen, ist der Ausgang aus Runde 2 nicht entscheidend für den Gewinn, da $p_0 + p_1 \neq 4$ aber $p_0 + p_2 = 4$. In diesem Fall ist Runde 2 überflüssig zum Zeitpunkt, wo sie gespielt wird und kann als Lösung für diesen Spielstand $b$ festgehalten werden. Ist Runde 1 verloren, wird Runde 2 jedoch essentiell für den Gewinn. Deswegen wird jede mögliche Lösung von einer konkreten Ausgangssituation im Spiel abhängig gemacht. Gleichzeitig wird jede Lösung von einem möglichen Spielstand aus berechnet, ohne bereits vergangene Runden neu zu evaluieren. \\
+Die entwickelte Lösungsidee basiert darauf, dass jeder mögliche Spielstand, den das Spiel annehmen kann, darauf geprüft wird, ob im folgenden Verlauf eine oder mehrere Runden $r$ für alle Möglichkeiten, das Spiel zu gewinnen, überflüssig werden. Dafür wird von einem Spielstand bei $r$ auf die folgenden Runden geschaut und basierend darauf werden Folgerunden gesucht, die schon vor dem Ende des Spiel sicher überflüssig werden. Ist die Gewinnsumme $p_w$ noch nicht erreicht worden, kann auch noch keine Runde überflüssig gewesen sein. Denn ob eine Folgerunde trotz ungewissen Spielausganges überflüssig sein kann, entscheidet sich mit jeder gespielten Runde neu. Durch das Beispiel \texttt{Punkte00} mit den Punkten $P = { \ p_0 = 1, \ p_1 = 2, \ p_2 = 3 \ }$ mit $p_w = 4$ lässt sich dies beispielhaft aufzeigen. Ist noch keine Runde gespielt, können alle Runden gewonnen werden, um den Sieg zu erzielen. Um zu gewinnen werden jedoch nicht alle Runden gebraucht. Die Kombination Runde 1 und Runde 3 oder Runde 2 und Runde 3 erreichen jeweils $p_w$ ohne die ausgelassene Runde. Da zu diesem Zeitpunkt jedoch beide Optionen möglich sind, und die potentielle überflüssige Runde im jeweils anderen Fall essentiell für den Gewinn ist, ist die 1. Runde trotzdem noch Spannend anzusehen, da noch nicht klar ist, ob Runde 2 gewonnen wird. Ist Runde 1 schon entschieden, ändert sich dies jedoch. Wurde Runde 1 gewonnen, ist der Ausgang aus Runde 2 nicht entscheidend für den Gewinn, da $p_0 + p_1 \neq 4$ aber $p_0 + p_2 = 4$. In diesem Fall ist Runde 2 überflüssig zum Zeitpunkt, wo sie gespielt wird und kann als Lösung für diesen Spielstand $b$ festgehalten werden. Ist Runde 1 verloren, wird Runde 2 jedoch essentiell für den Gewinn. Deswegen wird jede mögliche Lösung von einer konkreten Ausgangssituation im Spiel abhängig gemacht. Gleichzeitig wird jede Lösung von einem möglichen Spielstand aus berechnet, ohne bereits vergangene Runden neu zu evaluieren.
 
-Damit die beschriebene Situation eintrifft, müssen folgende Bedingungen für einen Spielstand erfüllt sein: \\
+Damit die beschriebene Situation eintrifft, müssen folgende Bedingungen für einen Spielstand erfüllt sein:
 
 Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sein, da das Spiel sonst bereits vorbei wäre. Daraufhin müssen ausgehend vom Spielstand alle möglichen Spielverläufe gefunden werden, die durch folgende Rundengewinne $p_w$ erreichen. Spielstände, von denen aus kein Gewinn mehr erzielbar ist, können ignoriert werden, da Runden nur im Fall eines Gewinnes überflüssig gewesen sein können. Um diese Spielverläufe zu finden, werden für jede Runde 
 
@@ -88,13 +88,13 @@ Die Gewinnsumme $p_w$ darf durch vorherige Rundengewinne noch nicht erreicht sei
 r_0 \leq r \leq r_n-1 \ , \ r \in \mathbb{Z}
 \]
 
-alle möglichen Kombinationen an Bit Arrays $b \in B$ erstellt, wobei ein Wert $b_r = 1$ für eine gewonnene Runde und der Wert $b_r = 0$ für eine verlorene Runde steht. Jedes Bit Array entspricht einem der möglichen Spielstände bis zur aktuellen Runde $r_m$. Ein Bit Array $b$ kann dann genutzt werden, um die bereits erreichten Punkte $s_p$ für diesen Spielstand zu berechnen. Dabei gilt für jeden Wert $(b_r=1) \in b$ des Bit Arrays mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, \ ... \ , p_n\}$: \\
+alle möglichen Kombinationen an Bit Arrays $b \in B$ erstellt, wobei ein Wert $b_r = 1$ für eine gewonnene Runde und der Wert $b_r = 0$ für eine verlorene Runde steht. Jedes Bit Array entspricht einem der möglichen Spielstände bis zur aktuellen Runde $r_m$. Ein Bit Array $b$ kann dann genutzt werden, um die bereits erreichten Punkte $s_p$ für diesen Spielstand zu berechnen. Dabei gilt für jeden Wert $(b_r=1) \in b$ des Bit Arrays mit der Länge $m$ und der vorgegebenen Liste an Punkten pro Runde $P = \{p_0, \ ... \ , p_n\}$:
 
 \[
 \sum_{r=0}^{m} \ \  p_{r} \ = s_p \ , \ \text{für jede $r$ für die gilt: } b_r = 1.
 \]
 
-Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$, die ab diesem Punkt möglich sind, durch mehrfache Rekursion auf die Menge $S_{win} \in S$ reduziert werden. Diese führen zu einem Gewinn. \\
+Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$, die ab diesem Punkt möglich sind, durch mehrfache Rekursion auf die Menge $S_{win} \in S$ reduziert werden. Diese führen zu einem Gewinn.
 
 
 Dazu werden ausgehend von der aktuellen Runde $r$ bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden, deren Summe $s_R + s_p\geq p_w$ ist. Dabei ist $s_R$ die Summe der Werte der Runden, die für das Spielende $S_e$ noch gewonnen werden müssen. Um jede mögliche Kombination an Runden zu finden, wird eine mehrfache Rekursion genutzt, um jede Runde einmal zu gewinnen und einmal zu verlieren und dann mit der Folgerunde $r_{next} = r+1$ erneut zu testen, ob die Gewinnbedingungen mit dieser Runde erfüllt werden. Wird eine Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit den Überschusspunkten $k$ über der Gewinnsumme gespeichert. Für $k$ gilt: 
@@ -111,18 +111,18 @@ Damit eine Runde in sämtlichen Spielausgängen $S_e$ als überflüssig eingestu
 
 \subsection{Anmerkungen}
 
-Die vorgestellte Lösungsidee erkennt nicht alle Runden, die generell überflüssig in einem Spiel sein können, sondern solche, die für einen gewinnenden Spielverlauf überflüssig waren. Für das Beispiel \enquote{punkte06} mit den Rundenpunkten \\
+Die vorgestellte Lösungsidee erkennt nicht alle Runden, die generell überflüssig in einem Spiel sein können, sondern solche, die für einen gewinnenden Spielverlauf überflüssig waren. Für das Beispiel \enquote{punkte06} mit den Rundenpunkten
 
 \[
 P = \{ \ 20, \ 20, \ 20, \ 20, \ 1, \ 2, \ 2, \ 2, \ 2\}
 \]
 
-mit $p_w=40$, wird ausgegeben, dass es keine überflüssigen Runden nach den Bedingungen der Aufgabenstellung gibt. Dabei sind alle Runden ab Runde $r=5$ in jedem Spielverlauf überflüssig, da ihre Summe $s<20$ ist und die vorherigen Verläufe entweder $s_p=20$ oder einen Gewinn des Spiels ergeben. Somit tauchen keiner der Runden in einer Rundenkombination $R_{used}$ auf, die die Gewinnpunkte erreicht. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als überflüssig erkannt. Der Spielausgang in diesem Fall ohnehin nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt. Diese Aufgabe stellt somit einen besonderen Fall dar, da es einen klaren Cutoff Point gibt, ab dem alle Runden überflüssig werden, sollte das Spiel noch nicht vor ihm gewonnen sein. \\
+mit $p_w=40$, wird ausgegeben, dass es keine überflüssigen Runden nach den Bedingungen der Aufgabenstellung gibt. Dabei sind alle Runden ab Runde $r=5$ in jedem Spielverlauf überflüssig, da ihre Summe $s<20$ ist und die vorherigen Verläufe entweder $s_p=20$ oder einen Gewinn des Spiels ergeben. Somit tauchen keiner der Runden in einer Rundenkombination $R_{used}$ auf, die die Gewinnpunkte erreicht. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als überflüssig erkannt. Der Spielausgang in diesem Fall ohnehin nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt. Diese Aufgabe stellt somit einen besonderen Fall dar, da es einen klaren Cutoff Point gibt, ab dem alle Runden überflüssig werden, sollte das Spiel noch nicht vor ihm gewonnen sein.
 
 \section{Laufzeitanalyse}
 
 %% hilfee
-Für eine Datenmenge mit $n$ Elementen die die Anzahl an Runden $r_n$ repräsentiert, wird zunächst über eine for-Schleife für jeden Wert jede Kombination an Bit Arrays mit Länge des aktuellen Indexwerts erstellt. Somit beträgt die Laufzeit in den ersten zwei Schritten des Programms bereits $\mathcal{O}(n \cdot 2^n)$, da es für jede Runde $2^r$ mögliche Bit Arrays gibt. \\
+Für eine Datenmenge mit $n$ Elementen die die Anzahl an Runden $r_n$ repräsentiert, wird zunächst über eine for-Schleife für jeden Wert jede Kombination an Bit Arrays mit Länge des aktuellen Indexwerts erstellt. Somit beträgt die Laufzeit in den ersten zwei Schritten des Programms bereits $\mathcal{O}(n \cdot 2^n)$, da es für jede Runde $2^r$ mögliche Bit Arrays gibt.
 
 Schreibt man $2^n$ zu $$n^{\frac{n}{log(n)}}$$ um und multipliziert $n$ hinzu, ergibt sich eine Laufzeit von 
 
@@ -130,9 +130,9 @@ Schreibt man $2^n$ zu $$n^{\frac{n}{log(n)}}$$ um und multipliziert $n$ hinzu, e
 n^{\frac{n}{log(n)} + 1}
 \]
 
-Da der Exponent des ersten Terms divergiert, wird der Summand von $+1$ durch den Term $2^n$ dominiert. Somit lässt sich der Term zu diesem Zeitpunkt zu $\mathcal{O}(2^n)$ reduzieren, da der Faktor $n$ insignifikant wird. \\
+Da der Exponent des ersten Terms divergiert, wird der Summand von $+1$ durch den Term $2^n$ dominiert. Somit lässt sich der Term zu diesem Zeitpunkt zu $\mathcal{O}(2^n)$ reduzieren, da der Faktor $n$ insignifikant wird.
 
-Davon ausgehend wird im Laufe des Programm über jedes mögliche Bit Array iteriert, wodurch für alle Folgeoperationen die vereinfachte Eingabe Datenmenge von $2^n$ verwendet werden kann. Da im Laufe des Programmes Verkettungen an for-Schleifen folgen, entsprechen diese Operationen alle einem Faktor oder einem Summanden von maximal $2^n$ und in wenigen Fällen $n$, wenn über die Rundenanzahl iteriert wird. Zusätzlich wird für jeden Durchlauf eine doppelte Rekursion mit $2^n$ Operationen pro Durchlauf durchgeführt. \\
+Davon ausgehend wird im Laufe des Programm über jedes mögliche Bit Array iteriert, wodurch für alle Folgeoperationen die vereinfachte Eingabe Datenmenge von $2^n$ verwendet werden kann. Da im Laufe des Programmes Verkettungen an for-Schleifen folgen, entsprechen diese Operationen alle einem Faktor oder einem Summanden von maximal $2^n$ und in wenigen Fällen $n$, wenn über die Rundenanzahl iteriert wird. Zusätzlich wird für jeden Durchlauf eine doppelte Rekursion mit $2^n$ Operationen pro Durchlauf durchgeführt.
 
 Als Resultat aller Operationen kann sich nur eine Summe aus Termen mit folgendem Schema ergeben:
 
@@ -140,9 +140,9 @@ Als Resultat aller Operationen kann sich nur eine Summe aus Termen mit folgendem
 \sum n^k \cdot 2^{rn + a}
 \]
 
-wobei $k,r$ und $a$ Konstanten sind. Wie im Fall vom Anfang, trägt jeder Faktor $n^k$ nur durch den konstanten Faktor $k$ zum ohnehin divergierenden Exponenten bei, weshalb er in jedem Term insignifikant wird. Durch die Summierung von exponentiellen Termen entstehen ebenfalls lediglich weitere Konstanten nach der Umformung, weshalb auch diese als insignifikant betrachtet werden können. \\
+wobei $k,r$ und $a$ Konstanten sind. Wie im Fall vom Anfang, trägt jeder Faktor $n^k$ nur durch den konstanten Faktor $k$ zum ohnehin divergierenden Exponenten bei, weshalb er in jedem Term insignifikant wird. Durch die Summierung von exponentiellen Termen entstehen ebenfalls lediglich weitere Konstanten nach der Umformung, weshalb auch diese als insignifikant betrachtet werden können.
 
-Damit lässt sich die Laufzeit des Programmes, trotz vielfacher Verkettung auf annäherungsweise $\mathcal{O}(2^n)$ vereinfachen. \\
+Damit lässt sich die Laufzeit des Programmes, trotz vielfacher Verkettung auf annäherungsweise $\mathcal{O}(2^n)$ vereinfachen.
 
 $\mathcal{O}(2^n)$ ist eine Laufzeit, die bei großen Datenmengen, schnell wächst. Jedoch bedingt sie bei den Beispieldatensätzen von maximal $n=15$ Runden kaum eine merkbare Verlangsamung.
 
@@ -177,13 +177,13 @@ Ein Objekt der Klasse \texttt{PlaythroughEnd} speichert eine übergebene \texttt
 Die \texttt{PointsToWinDPtm}\footnote{Die Bezeichnung PointsToWinDPtm stammt daher, dass während der Entwicklung der Lösungsidee das definitiv existente Konzept des "Dynamic Prunings" fiel. Jedoch hat sich mir nach diverser Recherche nicht ergeben, was das sein soll, entsprechend verwirrt bin auch ich mit diesem Namen und seiner Bedeutung. Was in dieser Methode passiert ist ebenfalls kein DP, sondern eher eine Brute Force Herangehensweise. Entsprechend hat dieser Name lediglich einen symbolischen Wert, der als mentale Unterstützung während der Arbeit fungiert hat.} Klasse dient dazu von einem aktuellen Spielstand aus, alle möglichen Gewinnkombinationen $S_{win}$ der Folgerunden, die die Gewinnpunkte erreichen können zu finden und auszuwerten. Dazu werden folgende Daten durch den Konstruktor übergeben: 
 
 \begin{itemize}
-  \item \texttt{pointsPerRound} - Punkte die pro Runde gewonnen werden können als \texttt{int[]}. \\
+  \item \texttt{pointsPerRound} - Punkte die pro Runde gewonnen werden können als \texttt{int[]}.
   \item \texttt{round} - aktuelle Runde als \texttt{int}. \\
   \item \texttt{sumOfWonRounds} - Die Summe an Punkten die im aktuellen Spieldurchlauf schon gewonnen wurden als \texttt{int}. \\
-  \item \texttt{winPoints} - Die Punkte, die insgesamt gewonnen werden müssen, um das Spiel zu gewinnen als \texttt{int}. 
+  \item \texttt{winPoints} - Die Punkte, die insgesamt gewonnen werden müssen, um das Spiel zu gewinnen als \texttt{int}. \\
 \end{itemize}
 
-Die Klasse verfügt über folgende Methoden, um diese Daten zu verarbeiten: \\
+Die Klasse verfügt über folgende Methoden, um diese Daten zu verarbeiten:
 
 Die Methode \texttt{overshoot} nimmt eine in der Methode \texttt{DP} erstellte lokale \texttt{ArrayList<Integer> usedRounds} an und berechnet
 
@@ -191,7 +191,7 @@ Die Methode \texttt{overshoot} nimmt eine in der Methode \texttt{DP} erstellte l
 \sum_{i = 0}^{n} \ \texttt{pointsPerRound(usedRounds}(i)) = s_R
 \]
 
-mit $n \equiv$ \texttt{usedRounds.size()}. Die Differenz $s_R + s_p - winPoints$ stellt den \texttt{overshoot} des Spieldurchlaufes dar und wird von der Methode als \texttt{int} ausgegeben. \\
+mit $n \equiv$ \texttt{usedRounds.size()}. Die Differenz $s_R + s_p - winPoints$ stellt den \texttt{overshoot} des Spieldurchlaufes dar und wird von der Methode als \texttt{int} ausgegeben.
 
 Die Methode \texttt{redundantRounds} nimmt den \texttt{overshoot} und die \texttt{ArrayList<Integer> usedRounds} an und sucht alle Runden des Arrays, die 
 
@@ -199,17 +199,17 @@ Die Methode \texttt{redundantRounds} nimmt den \texttt{overshoot} und die \textt
 \texttt{usedRounds}(i) \leq \texttt{overshoot}
 \]
 
-erfüllen. Diese werden dann als \texttt{ArrayList<Integer>} ausgegeben. Diese Runden waren überflüssig für den Gewinn des Spiels. \\
+erfüllen. Diese werden dann als \texttt{ArrayList<Integer>} ausgegeben. Diese Runden waren überflüssig für den Gewinn des Spiels.
 
-Die Methode \texttt{updateReachedSum} nimmt die aktuelle Runde als \texttt{int} und die \texttt{sumOfWonRounds} an und addiert zu \texttt{sumOfWonRounds} die Punkte der aktuellen Runde \texttt{pointsPerRound(round)}. Das Ergebnis wird als \texttt{int} ausgegeben. \\
+Die Methode \texttt{updateReachedSum} nimmt die aktuelle Runde als \texttt{int} und die \texttt{sumOfWonRounds} an und addiert zu \texttt{sumOfWonRounds} die Punkte der aktuellen Runde \texttt{pointsPerRound(round)}. Das Ergebnis wird als \texttt{int} ausgegeben.
 
-Die Methode \texttt{DP} nimmt die aktuelle Runde, die \texttt{sumOfWonRounds} und eine \texttt{ArrayList<Integer> usedRounds} an und gibt am Ende eine \texttt{ArrayList<PlaythroughEnd>} aus. Diese enthält alle Möglichkeiten, die Gewinnsumme mit verschiedenen Runden zu erreichen. Dafür wird zunächst überprüft, ob die aktuelle Runde die letzte ist oder nicht. Ist sie das, wird die Methode abgebrochen und die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} ausgegeben. \\
+Die Methode \texttt{DP} nimmt die aktuelle Runde, die \texttt{sumOfWonRounds} und eine \texttt{ArrayList<Integer> usedRounds} an und gibt am Ende eine \texttt{ArrayList<PlaythroughEnd>} aus. Diese enthält alle Möglichkeiten, die Gewinnsumme mit verschiedenen Runden zu erreichen. Dafür wird zunächst überprüft, ob die aktuelle Runde die letzte ist oder nicht. Ist sie das, wird die Methode abgebrochen und die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} ausgegeben.
 
-Die DP Methode ruft sich selbst im folgenden Schritt, eine Runde weiter mit gleichem Punktestand rekursiv auf. Dieser Schritt sorgt dafür, dass Pfade, in denen die aktuelle Runde verloren und damit übersprungen wird, erkundet werden. \\
+Die DP Methode ruft sich selbst im folgenden Schritt, eine Runde weiter mit gleichem Punktestand rekursiv auf. Dieser Schritt sorgt dafür, dass Pfade, in denen die aktuelle Runde verloren und damit übersprungen wird, erkundet werden.
 
-Die aktuelle Runde wird danach zu einer \texttt{ArrayList<Integer> usedRounds} hinzugefügt, die alle Runden, die gewonnen wurden speichert. Ebenfalls wird geprüft, ob das addieren der Punkte der aktuellen Runde die Gesamtsumme auf die Gewinnpunkte bringt. Ist das der Fall, wird ein Objekt der \texttt{PlaythroughEnd} Klasse erzeugt. Dieses speichert die Runden \texttt{usedRounds}, die gebraucht wurden, um auf diese Summe zu kommen und speichert mithilfe der \texttt{overshoot} Methode, den Überschuss. \\
+Die aktuelle Runde wird danach zu einer \texttt{ArrayList<Integer> usedRounds} hinzugefügt, die alle Runden, die gewonnen wurden speichert. Ebenfalls wird geprüft, ob das addieren der Punkte der aktuellen Runde die Gesamtsumme auf die Gewinnpunkte bringt. Ist das der Fall, wird ein Objekt der \texttt{PlaythroughEnd} Klasse erzeugt. Dieses speichert die Runden \texttt{usedRounds}, die gebraucht wurden, um auf diese Summe zu kommen und speichert mithilfe der \texttt{overshoot} Methode, den Überschuss.
 
-Wird die Gewinnsumme nicht erreicht ruft der DP sich ebenfalls rekursiv auf. Dabei wird die aktuelle Runde um 1 erhöht und die bereits erreichte Punktzahl wird mithilfe der \texttt{updateReachedSum} Methode mit den Punkten der aktuellen Runde ergänzt. In diesem Pfad wird die Möglichkeit, dass eine Beliebige Runde gewonnen wurde erkundet. Dieser Zyklus wird für alle Möglichkeiten Runden zu gewinnen und zu verlieren wiederholt, um alle Verläufe, die das Spiel gewinnen können zu finden. \\
+Wird die Gewinnsumme nicht erreicht ruft der DP sich ebenfalls rekursiv auf. Dabei wird die aktuelle Runde um 1 erhöht und die bereits erreichte Punktzahl wird mithilfe der \texttt{updateReachedSum} Methode mit den Punkten der aktuellen Runde ergänzt. In diesem Pfad wird die Möglichkeit, dass eine Beliebige Runde gewonnen wurde erkundet. Dieser Zyklus wird für alle Möglichkeiten Runden zu gewinnen und zu verlieren wiederholt, um alle Verläufe, die das Spiel gewinnen können zu finden.
 
 Die Methode \texttt{compareRedundantRounds} nimmt die \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} der DP Methode an und prüft zunächst, ob \texttt{PlaythroughEnd} Objekte vorhanden sind, oder ob die Liste leer ist. Sollte sie leer sein, wird \texttt{false} ausgegeben. Im nächsten Schritt werden alle PlaythroughEnds auf überflüssige Runden evaluiert. Dafür werden alle überflüssigen Runden mit der \texttt{redundantRounds} Methode gefunden. Ist die Liste leer, werden alle \texttt{usedRounds} des PlaythroughEnds in ein lokales \texttt{HashSet<Integer> neededUsedRounds} gespeichert. Gibt es überflüssige Runden, werden diese in ein lokales \texttt{HashSet<Integer> redundantRounds} gespeichert. Im gleichen Schritt wird eine \texttt{Boolean redundantRoundExists} auf \texttt{true} gesetzt. Sollte diese im nächsten Schritt noch \texttt{false} sein, gibt die Methode ebenfalls \texttt{false} aus. Im letzten Schritt wird geprüft, ob \texttt{neededRounds}, Elemente aus \texttt{redundantRounds} enthält. Sollte dies der Fall sein, gibt die Methode ebenfalls \texttt{false} aus, wenn nach dem Prüfen keine überflüssigen Runden über bleiben. Wurde in keinem dieser Schritte \texttt{false} ausgegeben, gibt die Methode nun \texttt{true} aus. In diesem Fall gibt es eine oder mehrere Runden, die in keinem der möglichen Spielenden essenziell für den Gewinn waren. Zusätzlich speichert die Methode die überflüssigen Runden im \texttt{PointsToWinDPtm}.
 
@@ -226,25 +226,25 @@ Die \texttt{OutputLog} Klasse verfügt über zwei Konstruktoren. Mit dem ersten,
   \item \texttt{sumOfWonRounds} - Summe des aktuellen Spielstandes als \texttt{int}. \\
 \end{itemize}
 
-Die Methode \texttt{printInputData} gibt die Eingabedaten im Terminal aus. \\
+Die Methode \texttt{printInputData} gibt die Eingabedaten im Terminal aus.
 
-Die Methode \texttt{printPlaythrough} gibt alle Möglichkeiten das Spiel vom aktuellen Stand aus zu gewinnen und die zugehörigen überflüssigen Runden aus. \\
+Die Methode \texttt{printPlaythrough} gibt alle Möglichkeiten das Spiel vom aktuellen Stand aus zu gewinnen und die zugehörigen überflüssigen Runden aus.
 
-Die Methode \texttt{RedundantRoundToString} nimmt die \texttt{ArrayList<Integer> redundantRounds} und die \texttt{usedRounds} eines \texttt{PlaythroughEnd} Objektes an und gibt, mithilfe der \texttt{StringBuilder} Klasse einen \texttt{String} aus. Dieser enthält die überflüssigen Runden zur erleichterten Ausgabe. \\
+Die Methode \texttt{RedundantRoundToString} nimmt die \texttt{ArrayList<Integer> redundantRounds} und die \texttt{usedRounds} eines \texttt{PlaythroughEnd} Objektes an und gibt, mithilfe der \texttt{StringBuilder} Klasse einen \texttt{String} aus. Dieser enthält die überflüssigen Runden zur erleichterten Ausgabe.
 
-Die Methode \texttt{printAlwaysRedundant} nimmt ein \texttt{HashSet<Integer> alwaysRedundant} an und gibt die überflüssigen Runden, die immer überflüssig sind aus. \\
+Die Methode \texttt{printAlwaysRedundant} nimmt ein \texttt{HashSet<Integer> alwaysRedundant} an und gibt die überflüssigen Runden, die immer überflüssig sind aus.
 
 Ebenfalls verfügt \texttt{OutputLog} über die Methoden \texttt{printAmountOfSolutions} und \texttt{printRuntime}, die Die Menge an Lösungen und die Runtime einer Eingabedatei als Nachricht ausgeben.
 
 \subsubsection{Methoden im Hauptprogramm}
 
-Das Hauptprogramm verfügt über folgende statische Methoden: \\
+Das Hauptprogramm verfügt über folgende statische Methoden:
 
-Die Methode \texttt{intToBitArrays} nimmt die aktuelle Runde an und erstellt jedes mögliche Bit Array in Form einer \texttt{ArrayList<int[]> bitArrays}, wobei jedes \texttt{int[] bitArray} eine mögliche Kombination aus $1$ und $0$ ist. Dieser Prozess wird für jedes Bit Array der Länge der angenommenen \texttt{int round} durchgeführt. Sinngemäß entspricht eine $1$ einer gewonnenen Runde und jede $0$ einer verlorenen Runde. Diese Liste wird ausgegeben. \\
+Die Methode \texttt{intToBitArrays} nimmt die aktuelle Runde an und erstellt jedes mögliche Bit Array in Form einer \texttt{ArrayList<int[]> bitArrays}, wobei jedes \texttt{int[] bitArray} eine mögliche Kombination aus $1$ und $0$ ist. Dieser Prozess wird für jedes Bit Array der Länge der angenommenen \texttt{int round} durchgeführt. Sinngemäß entspricht eine $1$ einer gewonnenen Runde und jede $0$ einer verlorenen Runde. Diese Liste wird ausgegeben.
 
-Die Methode \texttt{sumOfWonRounds} nimmt jeweils ein \texttt{bitArray} und die Liste an Punkten pro Runde an. Sie berechnet dann die Summe aus den Punkten jeder Runde, für die das Bit Array den Wert $1$ annimmt und gibt diese aus. \\
+Die Methode \texttt{sumOfWonRounds} nimmt jeweils ein \texttt{bitArray} und die Liste an Punkten pro Runde an. Sie berechnet dann die Summe aus den Punkten jeder Runde, für die das Bit Array den Wert $1$ annimmt und gibt diese aus.
 
-Die Methode \texttt{allNeededRounds} nimmt die vom \texttt{PointsToWinDPtm} erstellte \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} und die Liste an Punkten pro Runde an. Sie fügt einem lokalen \texttt{HashSet<Integer> usedRounds} alle Runden, die jedes \texttt{PlaythroughEnd} speichert, hinzu. Danach entfernt sie die Runden, die überflüssig für dieses Spielende sind. Am Ende gibt sie ein \texttt{HashSet<>} aus, dass alle Runden enthält, die in einer Kombination gewinnbringend sind. Diese Runden können nicht unabhängig vom Spieldurchlauf überflüssig sein. \\
+Die Methode \texttt{allNeededRounds} nimmt die vom \texttt{PointsToWinDPtm} erstellte \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} und die Liste an Punkten pro Runde an. Sie fügt einem lokalen \texttt{HashSet<Integer> usedRounds} alle Runden, die jedes \texttt{PlaythroughEnd} speichert, hinzu. Danach entfernt sie die Runden, die überflüssig für dieses Spielende sind. Am Ende gibt sie ein \texttt{HashSet<>} aus, dass alle Runden enthält, die in einer Kombination gewinnbringend sind. Diese Runden können nicht unabhängig vom Spieldurchlauf überflüssig sein.
 
 Die Methode \texttt{alwaysRedundant} nimmt das \texttt{HashSet<Integer> neededRounds} und ein \texttt{HashSet<Integer>} 
 \texttt{allRedundantRounds} an. Sollte \texttt{allRedundantRounds} leer sein, wird die leere Liste ausgegeben. Andernfalls wird geprüft, ob Elemente aus beiden Listen sich überschneiden. Überflüssige Runden, die in \texttt{neededRounds} vorhanden sind, können nicht unabhängig vom Spielverlauf überflüssig sein. Am Ende wird eine List an \texttt{Integer} ausgegeben, die entweder leer ist oder die überflüssigen Runden enthält, die nicht in \texttt{neededRounds} enthalten sind. Diese Runden sind immer überflüssig.
@@ -255,9 +255,9 @@ Die Datei wird über args im Terminal übergeben. Die Daten der Datei werden mit
 
 \subsubsection{Hauptalgorithmus}
 
-Der Hauptalgorithmus besteht aus verketteten for-Schleifen, die für jede Runde alle möglichen Spielstände und dessen Lösungen ermitteln. \\
+Der Hauptalgorithmus besteht aus verketteten for-Schleifen, die für jede Runde alle möglichen Spielstände und dessen Lösungen ermitteln.
 
-Dieser hat folgenden groben Aufbau: \\
+Dieser hat folgenden groben Aufbau:
 
 \begin{lstlisting}
 Einlesen der Beispieldatei
@@ -272,29 +272,29 @@ Einlesen der Beispieldatei
   Ausgabe restlicher Daten
 \end{lstlisting}
 
-Die äußerste Schleife zählt von $r=0$ bis zur vorletzten Runde $r=$ \texttt{rounds}$- 1$. Innerhalb dieser Schleife werden für den Betrag der Runde mit der Methode \texttt{intToBitArrays()} alle Bit Arrays erzeugt. \\
+Die äußerste Schleife zählt von $r=0$ bis zur vorletzten Runde $r=$ \texttt{rounds}$- 1$. Innerhalb dieser Schleife werden für den Betrag der Runde mit der Methode \texttt{intToBitArrays()} alle Bit Arrays erzeugt.
 
-Durch die Bit Arrays wird dann ebenfalls über eine for-Schleife iteriert. Für jedes Bit Array wird die Summe der erreichten Punkte mit \texttt{sumOfWonRounds()} berechnet. Sollte die \texttt{sumOfWonRounds} $<$ \texttt{winPoints} sein, wird die \texttt{sumOfWonRounds} der \texttt{PointsToWinDPtm} Klasse übergeben. Diese führt dann \texttt{DP()} aus und die resultierende \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} wird gespeichert. \\
+Durch die Bit Arrays wird dann ebenfalls über eine for-Schleife iteriert. Für jedes Bit Array wird die Summe der erreichten Punkte mit \texttt{sumOfWonRounds()} berechnet. Sollte die \texttt{sumOfWonRounds} $<$ \texttt{winPoints} sein, wird die \texttt{sumOfWonRounds} der \texttt{PointsToWinDPtm} Klasse übergeben. Diese führt dann \texttt{DP()} aus und die resultierende \texttt{ArrayList<PlaythroughEnd> reachesWinPoints} wird gespeichert.
 
-An diesem Punkt werden mithilfe der \texttt{neededRounds} Methode alle nicht überflüssigen Runden gespeichert. Diese Liste wird mithilfe von \texttt{compareRedundantRounds()} verglichen. Sollte diese \texttt{true} ausgeben, werden die überflüssigen Runden dieses Spielstandes in einer lokalen \texttt{ArrayList<Integer> redundantRounds} gespeichert. Zusätzlich werden die überflüssigen Runden in einem separaten \texttt{HashSet<Integer> allRedundantRounds}, das global initialisiert wird, gespeichert. Gleichzeitig wird ein Objekt der Klasse \texttt{OutputLog} erstellt, das alle Daten des Spielstandes annimmt. Dieses wird dann in einer \texttt{ArrayList<OutputLog> outputs} gespeichert. \\
+An diesem Punkt werden mithilfe der \texttt{neededRounds} Methode alle nicht überflüssigen Runden gespeichert. Diese Liste wird mithilfe von \texttt{compareRedundantRounds()} verglichen. Sollte diese \texttt{true} ausgeben, werden die überflüssigen Runden dieses Spielstandes in einer lokalen \texttt{ArrayList<Integer> redundantRounds} gespeichert. Zusätzlich werden die überflüssigen Runden in einem separaten \texttt{HashSet<Integer> allRedundantRounds}, das global initialisiert wird, gespeichert. Gleichzeitig wird ein Objekt der Klasse \texttt{OutputLog} erstellt, das alle Daten des Spielstandes annimmt. Dieses wird dann in einer \texttt{ArrayList<OutputLog> outputs} gespeichert.
 
-Außerhalb der Schleife des spezifischen Spielstandes werden durch \texttt{printPlaythrough()} alle Lösungen für die primäre Aufgabe ausgegeben. Auf dieser Ebene gibt es zusätzlich eine Flag für die Existenz von Überflüssigen Runden, falls es keine geben sollte. Wird diese für keinen Durchlauf der primären for-Schleife auf \texttt{true} gesetzt, wird am Ende ausgegeben, dass es keinen Durchlauf gibt, der das Aufgabenkriterium erfüllt. \\
+Außerhalb der Schleife des spezifischen Spielstandes werden durch \texttt{printPlaythrough()} alle Lösungen für die primäre Aufgabe ausgegeben. Auf dieser Ebene gibt es zusätzlich eine Flag für die Existenz von Überflüssigen Runden, falls es keine geben sollte. Wird diese für keinen Durchlauf der primären for-Schleife auf \texttt{true} gesetzt, wird am Ende ausgegeben, dass es keinen Durchlauf gibt, der das Aufgabenkriterium erfüllt.
 
-Außerhalb der primären for-Schleife für die aktuelle Runde wird das Ergebnis der sekundären Aufgabe ausgegeben. Im Fall, dass es keine Spieldurchläufe mit überflüssigen Runden gibt, wird dies ausgegeben. Dazu wird die Methode \texttt{alwaysRedundant} verwendet. \\
+Außerhalb der primären for-Schleife für die aktuelle Runde wird das Ergebnis der sekundären Aufgabe ausgegeben. Im Fall, dass es keine Spieldurchläufe mit überflüssigen Runden gibt, wird dies ausgegeben. Dazu wird die Methode \texttt{alwaysRedundant} verwendet.
 
 Am Ende werden die Eingabedaten, die Menge an Lösungen und die Laufzeit ausgegeben.
 
 \section{Werkzeuge}
 
-Für die Umsetzung der Lösungsidee wurde Java inklusive Erweiterungen in Visual Studio Code verwendet. Für die Dokumentation wurde \LaTeX, ebenfalls in Visual Studio Code verwendet. Für die Zusammenarbeit im Team, wurden mithilfe von Git und GitHub Korrekturen sowie Fehlermarkierungen durchgeführt. \\
+Für die Umsetzung der Lösungsidee wurde Java inklusive Erweiterungen in Visual Studio Code verwendet. Für die Dokumentation wurde \LaTeX, ebenfalls in Visual Studio Code verwendet. Für die Zusammenarbeit im Team, wurden mithilfe von Git und GitHub Korrekturen sowie Fehlermarkierungen durchgeführt.
 
-KI wurde ausschließlich verwendet, um das 2 stündige suchen von Syntaxfehlern und unbekannten Fehlermeldungen(Alle Fehlermeldungen sind mir unbekannt) zu vermeiden, damit sich auf Logik und Funktion konzentriert werden konnte. Werkzeuge wie GitHub Copilot oder Autocomplete wurden nicht verwendet, um Code zu schreiben, da ich mir nicht von einer KI vorschreiben lasse, wie ich Quote on Quote \" schöneren, effizienteren Code \" schreiben kann. Mein Code ist frei in seiner Lebensgestaltung und wird nicht durch gesellschaftliche Schönheitsideale zum Angleichen an die Gesellschaft gezwungen! \\
+KI wurde ausschließlich verwendet, um das 2 stündige suchen von Syntaxfehlern und unbekannten Fehlermeldungen(Alle Fehlermeldungen sind mir unbekannt) zu vermeiden, damit sich auf Logik und Funktion konzentriert werden konnte. Werkzeuge wie GitHub Copilot oder Autocomplete wurden nicht verwendet, um Code zu schreiben, da ich mir nicht von einer KI vorschreiben lasse, wie ich Quote on Quote \" schöneren, effizienteren Code \" schreiben kann. Mein Code ist frei in seiner Lebensgestaltung und wird nicht durch gesellschaftliche Schönheitsideale zum Angleichen an die Gesellschaft gezwungen!
 
 Das einzige Werkzeug, was diese unheilige Arbeit am Laufen hielt, war mein Spotify Premium Abo, das im Oktober alleine 22,123 Minuten gehörte Musik verzeichnete, was 15/31 Tagen sind. Eine besonders ergiebige Woche erreichte mit 101 Stunden die 4 von 7 Tage Marke. Die Stunden, die nicht als mentale Unterstützung während der Arbeit dienten, wurden genutzt, um den erlittenen psychischen Schaden musikalisch zu verarbeiten. Damit habe ich im Endeffekt 50\% meines Oktobers damit verbracht durch diese Höllenqual zu leiden. 
 
 \section{Beispiele}
 
-Eingabedaten, die Menge an Lösungen und die Laufzeit wird am Ende jedes Beispiels ausgegeben. \\
+Eingabedaten, die Menge an Lösungen und die Laufzeit wird am Ende jedes Beispiels ausgegeben.
 
 Jeder \enquote{New Playthrough} stellt einen möglichen Spielstand da, in dem eine oder mehrere Runden in jeder Gewinnkombination überflüssig werden. Es werden nur Spielverläufe ausgegeben, die überflüssige Runden enthalten, da die Ausgabe sonst zu lang wäre. 
 
