@@ -13,7 +13,9 @@ The project is written in Java, only using standard Java libraries. Therefore a 
 
 To run the program, run:
 
-> java -jar <program-file-path> <input-file-path>
+`java -jar <program-file-path> <input-file-path>`
+
+in Terminal
 
 ## Input Format
 
