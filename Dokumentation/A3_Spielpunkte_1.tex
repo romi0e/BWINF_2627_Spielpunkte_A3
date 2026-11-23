@@ -98,27 +98,27 @@ alle möglichen Kombinationen an Bit Arrays $b \in B$ erstellt, wobei ein Wert $
 Mit der erreichten Summe $s_p$ und der aktuellen Runde $r$ kann die Menge an Spielverläufen $S$, die ab diesem Punkt möglich sind, durch mehrfache Rekursion auf die Menge $S_{win} \in S$ reduziert werden. Diese führen zu einem Gewinn. \\
 
 
-Dazu werden ausgehend von der aktuellen Runde $r$ bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden, deren Summe $s_R + s_p\geq p_w$. Dabei ist $s_R$ die Summe der Werte der Runden, die für das Spielende $S_e$ noch gewonnen werden müssen. Um jede mögliche Kombination an Runden zu finden, wird eine mehrfache Rekursion genutzt, um jede Runde einmal zu gewinnen und einmal zu verlieren und dann mit der Folgerunde $r_{next} = r+1$ erneut zu testen, ob die Gewinnbedingungen mit dieser Runde erfüllt werden. Wird eine Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit den Überschusspunkten $k$ über der Gewinnsumme gespeichert. Für $k$ gilt: 
+Dazu werden ausgehend von der aktuellen Runde $r$ bis zur letzten Runde $r_n$ alle Rundenkombinationen gefunden, deren Summe $s_R + s_p\geq p_w$ ist. Dabei ist $s_R$ die Summe der Werte der Runden, die für das Spielende $S_e$ noch gewonnen werden müssen. Um jede mögliche Kombination an Runden zu finden, wird eine mehrfache Rekursion genutzt, um jede Runde einmal zu gewinnen und einmal zu verlieren und dann mit der Folgerunde $r_{next} = r+1$ erneut zu testen, ob die Gewinnbedingungen mit dieser Runde erfüllt werden. Wird eine Rundenkombination $R_{used}$ gefunden, die die Bedingung erfüllt, wird sie zusammen mit den Überschusspunkten $k$ über der Gewinnsumme gespeichert. Für $k$ gilt: 
 
 \[
 k = (s_p + s_R) - p_w
 \]
 
-Daraus entsteht die Menge an Spielverläufen $S_{win}$ für den aktuellen Spielstand $b$. Um zu wissen, ob eine oder mehrere Runden überflüssig für den Gewinn des Spiels mit vorhergehendem Spielverlauf $b$ werden, muss jedes mögliche Spielende $S_e \in S_{win}$ von $b$ auf folgende Bedingungen geprüft werden: Mindestens eines der Spielenden $S_e$  muss eine oder mehrere überflüssige Runden haben. Eine Runde ist überflüssig wenn eine Runde $r \in R_{used}$ die Bedingung $p_r \leq k$ erfüllt. Gleichzeitig darf die überflüssige Runde $r_e \notin R_{used}$ von anderen möglichen Spielenden, die $r_e$ als gewinnbringende Runde gewinnen, sein. Das bedeutet, dass die potentielle überflüssige Runde nicht gewinnbringend in einem anderen möglichen Spielende sein darf. Sonst wäre noch ungewiss, ob sie überflüssig ist oder nicht. Ist diese Bedingungen erfüllt, lässt sich sagen, dass diese Runden unabhängig vom Ausgang des Spiels bereits überflüssig sind. Diese Bedingungen können von mehreren Runden zur gleichen Zeit erfüllt werden.
+Daraus entsteht die Menge an Spielverläufen $S_{win}$ für den aktuellen Spielstand $b$. Um zu wissen, ob eine oder mehrere Runden überflüssig für den Gewinn des Spiels mit vorhergehendem Spielverlauf $b$ werden, muss jedes mögliche Spielende $S_e \in S_{win}$ von $b$ auf folgende Bedingungen geprüft werden: Mindestens eines der Spielenden $S_e$  muss eine oder mehrere überflüssige Runden haben. Eine Runde ist überflüssig wenn eine Runde $r \in R_{used}$ die Bedingung $p_r \leq k$ erfüllt. Gleichzeitig darf die überflüssige Runde $r_e \notin R_{used}$ von anderen möglichen Spielenden, die $r_e$ als essentielle Runde gewinnen, sein. Das bedeutet, dass die potentielle überflüssige Runde nicht gewinnbringend in einem anderen möglichen Spielende sein darf. Sonst wäre noch ungewiss, ob sie überflüssig ist oder nicht. Ist diese Bedingungen erfüllt, lässt sich sagen, dass diese Runden unabhängig vom Ausgang des Spiels bereits überflüssig sind. Diese Bedingungen können von mehreren Runden zur gleichen Zeit erfüllt werden.
 
 \subsection{Sekundäre Aufgabe}
 
-Damit eine Runde in sämtlichen Spielausgängen $S_e$ als überflüssig eingestuft werden kann, muss jede Menge $R_{used}$, die $p_w$ erreicht, $r_e$ als überflüssig kennzeichnen. 
+Damit eine Runde in sämtlichen Spielausgängen $S_e$ als überflüssig eingestuft werden kann, muss jede Menge $R_{used}$, die $p_w$ erreicht, $r_e$ als überflüssig kennzeichnen oder $r_e$ nicht gewonnen haben. 
 
 \subsection{Anmerkungen}
 
-Die vorgestellte Lösungsidee erkennt nicht alle Runden, die generell überflüssig in einem Spiel sein können, sondern solche, die für einen gewinnenden Spielverlauf überflüssig waren. Für das Beispiel \enquote{punkte06} mit den Rundenpunkten
-\newline
+Die vorgestellte Lösungsidee erkennt nicht alle Runden, die generell überflüssig in einem Spiel sein können, sondern solche, die für einen gewinnenden Spielverlauf überflüssig waren. Für das Beispiel \enquote{punkte06} mit den Rundenpunkten \\
 
-$$P = \{ \ 20, \ 20, \ 20, \ 20, \ 1, \ 2, \ 2, \ 2, \ 2\}$$ 
+\[
+P = \{ \ 20, \ 20, \ 20, \ 20, \ 1, \ 2, \ 2, \ 2, \ 2\}
+\]
 
-mit $p_w=40$, wird ausgegeben, dass es keine überflüssigen Runden nach den Bedingungen der Aufgabenstellung gibt. Dabei sind alle Runden ab Runde $r=5$ in jedem Spielverlauf überflüssig, da ihre Summe $s<20$ ist und die vorherigen Verläufe entweder $s_p=20$ oder einen Gewinn des Spiels ergeben. Somit tauchen keiner der Runden in einer Rundenkombination $R_{used}$ auf, die die Gewinnpunkte erreicht. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als überflüssig erkannt. Der Spielausgang in diesem Fall ohnehin nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt. Diese Aufgabe stellt somit einen besonderen Fall dar, da es einen klaren Cutoff Point gibt, ab dem alle Runden überflüssig werden, sollte das Spiel noch nicht vor ihm gewonnen sein.
-\newline
+mit $p_w=40$, wird ausgegeben, dass es keine überflüssigen Runden nach den Bedingungen der Aufgabenstellung gibt. Dabei sind alle Runden ab Runde $r=5$ in jedem Spielverlauf überflüssig, da ihre Summe $s<20$ ist und die vorherigen Verläufe entweder $s_p=20$ oder einen Gewinn des Spiels ergeben. Somit tauchen keiner der Runden in einer Rundenkombination $R_{used}$ auf, die die Gewinnpunkte erreicht. Die Lösungsidee evaluiert nur Spielverläufe, die die Gewinnsumme erreichen und sucht die überflüssige Runde in diesen. Somit werden diese Runden nicht als überflüssig erkannt. Der Spielausgang in diesem Fall ohnehin nicht mehr ungewiss, weshalb die Überflüssigkeit dieser Runden nicht in die Aufgabenlösung fällt. Diese Aufgabe stellt somit einen besonderen Fall dar, da es einen klaren Cutoff Point gibt, ab dem alle Runden überflüssig werden, sollte das Spiel noch nicht vor ihm gewonnen sein. \\
 
 \section{Laufzeitanalyse}
 
@@ -149,7 +149,7 @@ $\mathcal{O}(2^n)$ ist eine Laufzeit, die bei großen Datenmengen, schnell wäch
 
 \section{Speicheranalyse}
 
-Da alle Rundenübergreifenden Daten lediglich als wiederholende Rundenwerte, in Form von \texttt{HashSets} gesammelt werden, kann ihre Speichermenge selbst nach allen Durchläufen für jede Runde nicht $>n$ sein. Somit ist die größte Menge an Daten, die zu einem gegebenen Zeitpunkt gespeichert werden, höchstens ein Vielfaches der Menge an Bit Arrays einer Runde, die im worst case $2^{r_n-1}$ beträgt, da nur über $ r_0 \leq r \leq r_n - 1$ iteriert wird. Somit Beträgt sie vereinfacht $\mathcal{O}(2^n)$ zu jedem gegebenen Zeitpunkt.
+Da alle Rundenübergreifenden Daten lediglich Rundenwerte enthalten, die in Form von \texttt{HashSets} gesammelt werden, kann ihre Speichermenge selbst nach allen Durchläufen für jede Runde nicht $>r$ sein. Somit ist die größte Menge an Daten, die zu einem gegebenen Zeitpunkt gespeichert werden,  Vielfaches der Menge an Bit Arrays einer Runde, die im worst case $2^{r_n-1}$ beträgt, da nur über $ r_0 \leq r \leq r_n - 1$ iteriert wird. Alle Operationen, die an den gespeicherten Bit Arrays durchgeführt werden, wie die Rekursion von $r$ bis $r_n$, die im worst case $2^{r_n-r}$ Objekte speichert, liegen unter oder auf einer Ebene mit der gespeicherten Menge an Bit Arrays. Somit Beträgt der Speicheraufwand vereinfacht $\mathcal{O}(2^n)$ zu jedem gegebenen Zeitpunkt. 
 
 \section{Umsetzung}
 
@@ -175,11 +175,7 @@ Ein Objekt der Klasse \texttt{PlaythroughEnd} speichert eine übergebene \texttt
 
 \subsubsection{Struktur \enquote{PointsToWinDPtm}}
 
-Die \texttt{PointsToWinDPtm} 
-
-\footnote{Die Bezeichnung PointsToWinDPtm stammt daher, dass während der Entwicklung der Lösungsidee das definitiv existente Konzept des "Dynamic Prunings" fiel. Jedoch hat sich mir nach diverser Recherche nicht ergeben, was das sein soll, entsprechend verwirrt bin auch ich mit diesem Namen und seiner Bedeutung. Was in dieser Methode passiert ist ebenfalls kein DP, sondern eher eine Brute Force Herangehensweise. Entsprechend hat dieser Name lediglich einen symbolischen Wert, der als mentale Unterstützung während der Arbeit fungiert hat.} 
-
-Klasse dient dazu von einem aktuellen Spielstand aus, alle möglichen Gewinnkombinationen $S_{win}$ der Folgerunden, die die Gewinnpunkte erreichen können zu finden und auszuwerten. Dazu werden folgende Daten durch den Konstruktor übergeben: 
+Die \texttt{PointsToWinDPtm}\footnote{Die Bezeichnung PointsToWinDPtm stammt daher, dass während der Entwicklung der Lösungsidee das definitiv existente Konzept des "Dynamic Prunings" fiel. Jedoch hat sich mir nach diverser Recherche nicht ergeben, was das sein soll, entsprechend verwirrt bin auch ich mit diesem Namen und seiner Bedeutung. Was in dieser Methode passiert ist ebenfalls kein DP, sondern eher eine Brute Force Herangehensweise. Entsprechend hat dieser Name lediglich einen symbolischen Wert, der als mentale Unterstützung während der Arbeit fungiert hat.} Klasse dient dazu von einem aktuellen Spielstand aus, alle möglichen Gewinnkombinationen $S_{win}$ der Folgerunden, die die Gewinnpunkte erreichen können zu finden und auszuwerten. Dazu werden folgende Daten durch den Konstruktor übergeben: 
 
 \begin{itemize}
   \item \texttt{pointsPerRound} - Punkte die pro Runde gewonnen werden können als \texttt{int[]}. \\
@@ -187,14 +183,13 @@ Klasse dient dazu von einem aktuellen Spielstand aus, alle möglichen Gewinnkomb
   \item \texttt{sumOfWonRounds} - Die Summe an Punkten die im aktuellen Spieldurchlauf schon gewonnen wurden als \texttt{int}. \\
   \item \texttt{winPoints} - Die Punkte, die insgesamt gewonnen werden müssen, um das Spiel zu gewinnen als \texttt{int}. 
 \end{itemize}
-\hfill \break 
 
 Die Klasse verfügt über folgende Methoden, um diese Daten zu verarbeiten: \\
 
 Die Methode \texttt{overshoot} nimmt eine in der Methode \texttt{DP} erstellte lokale \texttt{ArrayList<Integer> usedRounds} an und berechnet
 
 \[
-\sum_{i = 0}^{n} \texttt{pointsPerRound(usedRounds}(i)) = s_R
+\sum_{i = 0}^{n} \ \texttt{pointsPerRound(usedRounds}(i)) = s_R
 \]
 
 mit $n \equiv$ \texttt{usedRounds.size()}. Die Differenz $s_R + s_p - winPoints$ stellt den \texttt{overshoot} des Spieldurchlaufes dar und wird von der Methode als \texttt{int} ausgegeben. \\
@@ -231,7 +226,6 @@ Die \texttt{OutputLog} Klasse verfügt über zwei Konstruktoren. Mit dem ersten,
   \item \texttt{redundantRounds} - Alle überflüssigen Runden des Spielstandes als \texttt{ArrayList<Integer>}. \\
   \item \texttt{sumOfWonRounds} - Summe des aktuellen Spielstandes als \texttt{int}. \\
 \end{itemize}
-\hfill \break 
 
 Die Methode \texttt{printInputData} gibt die Eingabedaten im Terminal aus. \\
 
@@ -293,13 +287,11 @@ Am Ende werden die Eingabedaten, die Menge an Lösungen und die Laufzeit ausgege
 
 \section{Werkzeuge}
 
-Für die Umsetzung der Lösungsidee wurde Java inklusive Erweiterungen in Visual Studio Code verwendet. Für die Dokumentation wurde \LaTeX, ebenfalls in Visual Studio Code verwendet. Für die Zusammenarbeit im Team, wurden mithilfe von Git und GitHub Korrekturen sowie Fehlermarkierung durchgeführt. \\
+Für die Umsetzung der Lösungsidee wurde Java inklusive Erweiterungen in Visual Studio Code verwendet. Für die Dokumentation wurde \LaTeX, ebenfalls in Visual Studio Code verwendet. Für die Zusammenarbeit im Team, wurden mithilfe von Git und GitHub Korrekturen sowie Fehlermarkierungen durchgeführt. \\
 
-KI wurde ausschließlich verwendet, um das 2 stündige suchen von Syntaxfehlern und unbekannten Fehlermeldungen(Alle Fehlermeldungen sind mir unbekannt) zu vermeiden, damit sich auf Logik und Funktion konzentriert werden konnte. Werkzeuge wie GitHub Copilot oder Autocomplete wurden nicht verwendet, um Code zu schreiben, da ich mir nicht von einer KI vorschreiben lasse, wie ich Quote on Quote " schöneren, effizienteren Code " schreiben kann. Mein Code ist frei in seiner Lebensgestaltung und wird nicht durch gesellschaftliche Schönheitsideale zum Angleichen an die Gesellschaft gezwungen! \\
+KI wurde ausschließlich verwendet, um das 2 stündige suchen von Syntaxfehlern und unbekannten Fehlermeldungen(Alle Fehlermeldungen sind mir unbekannt) zu vermeiden, damit sich auf Logik und Funktion konzentriert werden konnte. Werkzeuge wie GitHub Copilot oder Autocomplete wurden nicht verwendet, um Code zu schreiben, da ich mir nicht von einer KI vorschreiben lasse, wie ich Quote on Quote \" schöneren, effizienteren Code \" schreiben kann. Mein Code ist frei in seiner Lebensgestaltung und wird nicht durch gesellschaftliche Schönheitsideale zum Angleichen an die Gesellschaft gezwungen! \\
 
-Das einzige Werkzeug, was diese unheilige Arbeit am Laufen hielt, war mein Spotify Premium Abo, das im Oktober alleine 22,123 Minuten gehörte Musik verzeichnete, was 15/31 Tagen sind. Eine besonders ergiebige Woche erreichte mit 101 Stunden die 4 von 7 Tage Marke. \\
-
-Die Stunden, die nicht als mentale Unterstützung während der Arbeit dienten, wurden genutzt, um den erlittenen psychischen Schaden musikalisch zu verarbeiten. Damit habe ich im Endeffekt 50\% meines Oktobers damit verbracht durch diese Höllenqual zu leiden. 
+Das einzige Werkzeug, was diese unheilige Arbeit am Laufen hielt, war mein Spotify Premium Abo, das im Oktober alleine 22,123 Minuten gehörte Musik verzeichnete, was 15/31 Tagen sind. Eine besonders ergiebige Woche erreichte mit 101 Stunden die 4 von 7 Tage Marke. Die Stunden, die nicht als mentale Unterstützung während der Arbeit dienten, wurden genutzt, um den erlittenen psychischen Schaden musikalisch zu verarbeiten. Damit habe ich im Endeffekt 50\% meines Oktobers damit verbracht durch diese Höllenqual zu leiden. 
 
 \section{Beispiele}
 
