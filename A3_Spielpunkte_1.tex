@@ -125,27 +125,9 @@ mit $p_w=40$, wird ausgegeben, dass es keine überflüssigen Runden nach den Bed
 %% hilfee
 Für eine Datenmenge mit $n$ Elementen die die Anzahl an Runden $r_n$ repräsentiert, wird zunächst über eine for-Schleife für jeden Wert jede Kombination an Bit Arrays mit Länge des aktuellen Indexwerts erstellt. Somit beträgt die Laufzeit in den ersten zwei Schritten des Programms bereits $\mathcal{O}(n \cdot 2^n)$, da es für jede Runde $2^r$ mögliche Bit Arrays gibt.
 
-Schreibt man $2^n$ zu $$n^{\frac{n}{log(n)}}$$ um und multipliziert $n$ hinzu, ergibt sich eine Laufzeit von 
+Davon ausgehend wird im Laufe des Programms über jedes mögliche Bit Array iteriert, wodurch für alle Folgeoperationen die vereinfachte Eingabe Datenmenge von $2^n$ verwendet werden kann. Da im Laufe des Programmes Verkettungen an for-Schleifen folgen, entsprechen diese Operationen alle einem Faktor oder einem Summanden von maximal $2^n$ Zusätzlich wird für jeden Durchlauf eine doppelte Rekursion mit $2^n$ Operationen pro Durchlauf durchgeführt. Als Resultat werden zum bereits angegebenen Term lediglich Konstanten hinzugefügt, welche insignifikant sind. Damit lässt sich die Laufzeit des Programms, trotz vielfacher Verkettung auf annäherungsweise $\mathcal{O}(n \cdot 2^n)$ vereinfachen.
 
-\[
-n^{\frac{n}{log(n)} + 1}
-\]
-
-Da der Exponent des ersten Terms divergiert, wird der Summand von $+1$ durch den Term $2^n$ dominiert. Somit lässt sich der Term zu diesem Zeitpunkt zu $\mathcal{O}(2^n)$ reduzieren, da der Faktor $n$ insignifikant wird.
-
-Davon ausgehend wird im Laufe des Programm über jedes mögliche Bit Array iteriert, wodurch für alle Folgeoperationen die vereinfachte Eingabe Datenmenge von $2^n$ verwendet werden kann. Da im Laufe des Programmes Verkettungen an for-Schleifen folgen, entsprechen diese Operationen alle einem Faktor oder einem Summanden von maximal $2^n$ und in wenigen Fällen $n$, wenn über die Rundenanzahl iteriert wird. Zusätzlich wird für jeden Durchlauf eine doppelte Rekursion mit $2^n$ Operationen pro Durchlauf durchgeführt.
-
-Als Resultat aller Operationen kann sich nur eine Summe aus Termen mit folgendem Schema ergeben:
-
-\[
-\sum n^k \cdot 2^{rn + a}
-\]
-
-wobei $k,r$ und $a$ Konstanten sind. Wie im Fall vom Anfang, trägt jeder Faktor $n^k$ nur durch den konstanten Faktor $k$ zum ohnehin divergierenden Exponenten bei, weshalb er in jedem Term insignifikant wird. Durch die Summierung von exponentiellen Termen entstehen ebenfalls lediglich weitere Konstanten nach der Umformung, weshalb auch diese als insignifikant betrachtet werden können.
-
-Damit lässt sich die Laufzeit des Programmes, trotz vielfacher Verkettung auf annäherungsweise $\mathcal{O}(2^n)$ vereinfachen.
-
-$\mathcal{O}(2^n)$ ist eine Laufzeit, die bei großen Datenmengen, schnell wächst. Jedoch bedingt sie bei den Beispieldatensätzen von maximal $n=15$ Runden kaum eine merkbare Verlangsamung.
+$\mathcal{O}(n \cdot 2^n)$ ist eine Laufzeit, die bei großen Datenmengen, schnell wächst. Jedoch bedingt sie bei den Beispieldatensätzen von maximal $n=15$ Runden kaum eine merkbare Verlangsamung.
 
 \section{Speicheranalyse}
 
