@@ -31,7 +31,7 @@
         "winpoints",
         "Winpoints"
     ],
-    "workbench.colorTheme": "Dracula Theme Soft",
+    "workbench.colorTheme": "Dracula Theme",
     "files.exclude": {
         "**/.git": true,
         "**/.svn": true,
