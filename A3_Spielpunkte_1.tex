@@ -53,15 +53,14 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
- \title{\textbf{\Huge\Aufgabe}}
-\author{\LARGE Team-ID: \LARGE \TeamId \\\\ 
-  \LARGE Team-Name: \LARGE \TeamName \\\\ 
-  \vspace{1cm}
-  \includegraphics[width=0.22\textwidth]{image.png} \\
-  \vspace{1cm}
-  \LARGE Bearbeiter/-innen: \\ 
-  \LARGE \Bearbeiter\\}
-\date{\LARGE\today}
+\title{\textbf{\Huge \Aufgabe}}
+\author{\large Team-ID: \TeamId\[0.2em]
+        \large Team-Name: \TeamName\[1cm]
+        \includegraphics[width=0.22\textwidth]{image.png}\[1cm]
+        \vspace{0.5cm}
+        \large Bearbeiter/-innen
+        \large \Bearbeiter}
+\date{\today}
 
 \begin{document}
 
@@ -1529,7 +1528,11 @@ the outcome is still uncertain.
 
 ## How to run
 
-The project is written in Java, only using official Java libraries. To run the project, run Java with the main algorithm 'A3_Spielpunkte.java' with a '.txt' file in the appropriate input format.
+The project is written in Java, only using standard Java libraries. Therefore a Java installation is needed.
+
+To run the program, run:
+
+> java -jar <program-file-path> <input-file-path>
 
 ## Input Format
 

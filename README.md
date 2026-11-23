@@ -9,7 +9,11 @@ The project receives a List of points given in each consecutive round of a games
 
 ## How to run
 
-The project is written in Java, only using official Java libraries. To run the project, run Java with the main algorithm ´A3_Spielpunkte.java´ with a ´.txt´ file in the appropriate input format.
+The project is written in Java, only using standard Java libraries. Therefore a Java installation is needed.
+
+To run the program, run:
+
+> java -jar <program-file-path> <input-file-path>
 
 ## Input Format
 
